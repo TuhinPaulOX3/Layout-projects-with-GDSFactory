@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+build/
+.DS_Store
+
+gds/*.gds
+!gds/final_*.gds
