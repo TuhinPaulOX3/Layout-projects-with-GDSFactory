@@ -46,3 +46,23 @@ def tw_electrode(
     c.add_ports(ref.ports)
 
     return c
+
+@gf.cell
+def voa_mzi(length: float = 250) -> gf.Component:
+    """Variable optical attenuator: a heater-tuned balanced MZI.
+
+    A balanced MZI with a heater in one arm is how a silicon VOA is built,
+    so this is a functional equivalent rather than a stand-in. delta_length
+    is zero so the device is transparent when unbiased; any residual arm
+    imbalance would attenuate at zero heater power.
+
+    Four are used: two balancing the polarizations before the transmit
+    combiner, two keeping the receive photodiodes out of saturation.
+    """
+    c = gf.Component()
+    ref = c << gf.components.mzi_phase_shifter(
+        length_x=length,
+        delta_length=0,
+    )
+    c.add_ports(ref.ports)
+    return c
