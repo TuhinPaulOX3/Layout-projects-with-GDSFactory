@@ -140,6 +140,31 @@ def monitor_tap(gap:float=0.5, length:float=30) -> gf.Component:
     c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
     return c
 
+def monitor_tap1(gap:float=0.5, length:float=30, x_offset:float=50, y_offset:float=50) -> gf.Component:
+    """The detector is placed 50 um above the optical axis rather than
+    butt-coupled to the coupler's cross-over port, so its contacts clear
+    the through waveguide and the DC fan-out has room at die level. The tap
+    path is routed rather than butted, which adds a bend and some length."""
+    c = gf.Component()
+    coupler = c << gf.components.coupler(gap=gap, length=length)
+    detector = c << gf.components.ge_detector_straight_si_contacts()
+
+    detector.y = coupler.ports["o3"].center[1] + y_offset
+    detector.x = coupler.xmax + x_offset
+
+    gf.routing.route_single(
+    component=c,
+    port1=coupler.ports['o3'],
+    port2=detector.ports['o1'],
+    cross_section="strip",
+)
+
+    c.add_port(name='o1', port=coupler.ports['o1'])
+    c.add_port(name='o2', port=coupler.ports['o4'])
+    # c.add_port(name='o4', port=coupler.ports['o2'])
+    c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
+    return c
+
 @gf.cell
 def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float = 100, clearance:float=100) -> gf.Component:
     """Nested IQ modulator: two child MZMs in a parent interferometer."""
@@ -187,4 +212,30 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     c.add_ports([p for p in mzm1.ports if p.port_type == "electrical"], prefix="I_")
     c.add_ports([p for p in mzm2.ports if p.port_type == "electrical"], prefix="Q_")
     c.add_ports([p for p in heater.ports if p.port_type == "electrical"], prefix="PS_")
+    return c
+
+@gf.cell
+def tx_branch(arm_length:float = 2500) -> gf.Component:
+    """One polarization branch of the transmitter.
+    Chain: iq_modulator -> monitor_tap -> voa_mzi."""
+
+    # Placement
+    c = gf.Component()
+    
+    ref_iq = c << iq_modulator(arm_length=arm_length)
+    ref_tap = c << monitor_tap1()
+    ref_voa = c << voa_mzi()
+    straight = c << gf.components.straight(length=100)
+
+    # Chaining
+    ref_tap.connect('o1', ref_iq.ports['o2'])
+    straight.connect('o1', ref_tap.ports['o2'])
+    ref_voa.connect('o1', straight.ports['o2'])
+
+    # Defining ports
+    c.add_port(name='o1', port=ref_iq.ports['o1'])
+    c.add_port(name='o2', port=ref_voa.ports['o2'])
+    c.add_ports([p for p in ref_iq.ports if p.port_type == "electrical"], prefix = "MOD_")
+    c.add_ports([p for p in ref_voa.ports if p.port_type == "electrical"], prefix= "VOA_")
+    c.add_ports([p for p in ref_tap.ports if p.port_type == "electrical"])
     return c
