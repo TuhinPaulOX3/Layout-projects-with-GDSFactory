@@ -139,3 +139,52 @@ def monitor_tap(gap:float=0.5, length:float=30) -> gf.Component:
     # c.add_port(name='o4', port=coupler.ports['o2'])
     c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
     return c
+
+@gf.cell
+def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float = 100, clearance:float=100) -> gf.Component:
+    """Nested IQ modulator: two child MZMs in a parent interferometer."""
+    # placement
+    c = gf.Component()
+    mzm1 = c << mzm_child(length = arm_length)
+    mzm2 = c << mzm_child(length = arm_length)
+    mzm1.x = mzm2.x
+    mzm1.y = +spacing/2
+    mzm2.y = -spacing/2
+    heater = c << gf.components.straight_heater_metal(length=quad_length)
+    heater.connect('o1', mzm2.ports['o2'])
+    straight = c << gf.components.straight(length=quad_length)
+    straight.connect('o1', mzm1.ports['o2'])
+    splitter = c << gf.components.mmi1x2()
+    splitter.y = (mzm1.y + mzm2.y)/2
+    splitter.xmax = mzm1.xmin - clearance
+    combiner = c << gf.components.mmi1x2()
+    combiner.rotate(180)
+    combiner.y = splitter.y
+    combiner.xmin = heater.xmax + clearance
+
+    # routing
+    gf.routing.route_bundle(
+    component=c,
+    ports1=[splitter.ports['o2'], splitter.ports['o3']],
+    ports2=[mzm1.ports['o1'], mzm2.ports['o1']],
+    cross_section="strip",
+    separation=10.0,
+    sort_ports=True,
+)
+
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[combiner.ports['o2'], combiner.ports['o3']],
+        ports2=[straight.ports['o2'], heater.ports['o2']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+    )
+
+    # Port definitions
+    c.add_port(name = 'o1', port = splitter.ports['o1'])
+    c.add_port(name = 'o2', port = combiner.ports['o1'])
+    c.add_ports([p for p in mzm1.ports if p.port_type == "electrical"], prefix="I_")
+    c.add_ports([p for p in mzm2.ports if p.port_type == "electrical"], prefix="Q_")
+    c.add_ports([p for p in heater.ports if p.port_type == "electrical"], prefix="PS_")
+    return c
