@@ -239,3 +239,57 @@ def tx_branch(arm_length:float = 2500, quad_length:float = 250, x_offset:float=5
     c.add_ports([p for p in ref_voa.ports if p.port_type == "electrical"], prefix= "VOA_")
     c.add_ports([p for p in ref_tap.ports if p.port_type == "electrical"])
     return c
+
+@gf.cell
+def transmitter(y_clearance:float=500, x_clearance:float=100) -> gf.Component:
+    """Dual-polarization transmit chain.
+
+    Two tx_branch instances, rotated so that light travels east to west
+    through the modulator array. A splitter at the far end divides the
+    carrier between them; a PSR used in reverse rotates one branch from TE
+    to TM and merges the two onto a single waveguide. """
+    
+    # placement
+    c = gf.Component()
+    tx_b1 = c << tx_branch()
+    tx_b2 = c << tx_branch()
+    tx_b1.rotate(180)
+    tx_b2.rotate(180)
+    tx_b1.x = tx_b2.x
+    tx_b1.y = +y_clearance/2
+    tx_b2.y = -y_clearance/2
+
+    splitter_east = c << gf.components.mmi1x2()
+    splitter_east.rotate(180)
+    splitter_east.y = tx_b1.y/2 + tx_b2.y/2
+    splitter_east.xmin = tx_b1.xmax + x_clearance
+
+    pol = c << psr()
+    pol.x = tx_b1.xmin - 2*x_clearance
+    pol.y = splitter_east.y
+
+    # routing
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[splitter_east.ports['o2'], splitter_east.ports['o3']],
+        ports2=[tx_b1.ports['o1'], tx_b2.ports['o1']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+    )
+    
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[pol.ports['o2'], pol.ports['o3']],
+        ports2=[tx_b1.ports['o2'], tx_b2.ports['o2']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+        )
+
+    # port_definition
+    c.add_port(name = 'L', port=splitter_east.ports['o1'])
+    c.add_port(name='T', port=pol.ports['o1'])
+    c.add_ports([p for p in tx_b1.ports if p.port_type == "electrical"], prefix = "X_")
+    c.add_ports([p for p in tx_b2.ports if p.port_type == "electrical"], prefix = "Y_")
+    return c
