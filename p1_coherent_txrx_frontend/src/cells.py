@@ -215,15 +215,15 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     return c
 
 @gf.cell
-def tx_branch(arm_length:float = 2500) -> gf.Component:
+def tx_branch(arm_length:float = 2500, quad_length:float = 250, x_offset:float=50, y_offset:float=50) -> gf.Component:
     """One polarization branch of the transmitter.
     Chain: iq_modulator -> monitor_tap -> voa_mzi."""
 
     # Placement
     c = gf.Component()
     
-    ref_iq = c << iq_modulator(arm_length=arm_length)
-    ref_tap = c << monitor_tap1()
+    ref_iq = c << iq_modulator(arm_length=arm_length, quad_length=quad_length)
+    ref_tap = c << monitor_tap1(x_offset=x_offset, y_offset=y_offset)
     ref_voa = c << voa_mzi()
     straight = c << gf.components.straight(length=100)
 
