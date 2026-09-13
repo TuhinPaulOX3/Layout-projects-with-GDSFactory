@@ -66,3 +66,22 @@ def voa_mzi(length: float = 250) -> gf.Component:
     )
     c.add_ports(ref.ports)
     return c
+
+@gf.cell
+def psr(taper_length:float=10)->gf.Component:
+    c = gf.Component()
+
+    psr = c << gf.components.polarization_splitter_rotator()
+    taper1 = c << gf.components.taper(length=taper_length, width1=0.5, width2=0.54)
+    taper2 = c << gf.components.taper(length=taper_length, width1=0.5, width2=0.54)
+    taper3 = c << gf.components.taper(length=taper_length, width1=0.5, width2=0.54)
+
+    taper1.connect(port='o2', other=psr.ports['o1'])
+    taper2.connect(port='o2', other=psr.ports['o2'])
+    taper3.connect(port='o2', other=psr.ports['o3'])
+
+    c.add_port(name='o1', port=taper1.ports['o1'])
+    c.add_port(name='o2', port=taper2.ports['o1'])
+    c.add_port(name='o3', port=taper3.ports['o1'])
+
+    return c
