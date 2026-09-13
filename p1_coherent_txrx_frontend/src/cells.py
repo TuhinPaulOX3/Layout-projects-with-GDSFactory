@@ -85,3 +85,30 @@ def psr(taper_length:float=10)->gf.Component:
     c.add_port(name='o3', port=taper3.ports['o1'])
 
     return c
+
+@gf.cell
+def hybrid() -> gf.Component:
+    """90-degree optical hybrid: one per polarization on the receive side.
+
+    Thin wrapper around the generic PDK 4x4 MMI. All ports are already
+    0.5 um, so no tapers are needed.
+
+    Port names are kept functional rather than renamed to o1/o2/...
+    They encode which input is the signal and which the local oscillator,
+    and which outputs belong to the I and Q rails. Positional names would
+    destroy that.
+
+    Two facts about this cell govern how it is used downstream. The outputs
+    run I, Q, Q, I from top to bottom, so the I pair is the outer two at
+    7.5 um separation and the Q pair the inner two at 2.5 um. And the two
+    inputs sit at non-mirrored taper positions (+3.75 and -1.25 um), so
+    despite a 4x4 hybrid being reciprocal in principle, signal_in and LO_in
+    are not interchangeable in this implementation.
+
+    This substitutes a 4x4 MMI for the coupler-plus-crossing network shown
+    in the reference design.
+    """
+    c = gf.Component()
+    ref = c << gf.components.mmi_90degree_hybrid()
+    c.add_ports(ref.ports)
+    return c
