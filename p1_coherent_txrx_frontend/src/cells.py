@@ -112,3 +112,16 @@ def hybrid() -> gf.Component:
     ref = c << gf.components.mmi_90degree_hybrid()
     c.add_ports(ref.ports)
     return c
+
+@gf.cell
+def balanced_pair(spacing: float = 30) -> gf.Component:
+    c = gf.Component()
+    pd1 = c << gf.components.ge_detector_straight_si_contacts()
+    pd2 = c << gf.components.ge_detector_straight_si_contacts()
+    pd1.x = pd2.x
+    pd1.y = +spacing/2
+    pd2.y = -spacing/2
+
+    c.add_ports(pd1.ports, prefix="pd1_")
+    c.add_ports(pd2.ports, prefix="pd2_")
+    return c
