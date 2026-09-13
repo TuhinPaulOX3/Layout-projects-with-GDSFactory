@@ -125,3 +125,17 @@ def balanced_pair(spacing: float = 30) -> gf.Component:
     c.add_ports(pd1.ports, prefix="pd1_")
     c.add_ports(pd2.ports, prefix="pd2_")
     return c
+
+@gf.cell
+def monitor_tap(gap:float=0.5, length:float=30) -> gf.Component:
+    c = gf.Component()
+    coupler = c << gf.components.coupler(gap=gap, length=length)
+    detector = c << gf.components.ge_detector_straight_si_contacts()
+
+    detector.connect('o1', coupler.ports['o3'])
+
+    c.add_port(name='o1', port=coupler.ports['o1'])
+    c.add_port(name='o2', port=coupler.ports['o4'])
+    # c.add_port(name='o4', port=coupler.ports['o2'])
+    c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
+    return c
