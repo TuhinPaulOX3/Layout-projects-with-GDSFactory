@@ -410,3 +410,52 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     c.add_ports([p for p in tap1.ports if p.port_type == "electrical"], prefix = "RX_1_")
     c.add_ports([p for p in tap2.ports if p.port_type == "electrical"], prefix = "RX_2_")
     return c
+
+@gf.cell
+def optical_assembly(v_offset:float=500) -> gf.Component:
+    c = gf.Component()
+    # Referencing
+    tx = c << transmitter()
+    rx = c << receiver()
+    gc_array = c << gf.components.grating_coupler_array(n=20, rotation=-90, mirror_grating_coupler = True)
+    strt_tx = c << gf.components.straight(100)
+    strt_rx = c << gf.components.straight(tx.xsize - rx.xsize)
+    splitter = c << gf.components.mmi1x2()
+    gc_array.rotate(90)
+    # Placement
+    gc_array.xmin = c.xmin
+    gc_array.y = c.y
+    strt_tx.connect('o1', gc_array.ports['o15'])
+    tx.connect('T', strt_tx.ports['o2'])
+    strt_rx.connect('o1', gc_array.ports['o3'])
+    rx.connect('R', strt_rx.ports['o2'])
+    splitter.connect('o1', gc_array.ports['o9'])
+    # Routing
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[splitter.ports['o2']],
+        ports2=[tx.ports['S']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=False,)
+
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[splitter.ports['o3']],
+        ports2=[rx.ports['Cross_o2']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=False,)
+
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[rx.ports['Cross_o4']],
+        ports2=[rx.ports['L']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=False,)
+    # Exposing ports
+    c.add_ports(gc_array.ports)
+    c.add_ports(tx.ports, prefix='TX_')
+    c.add_ports(rx.ports, prefix='RX_')
+    return c
