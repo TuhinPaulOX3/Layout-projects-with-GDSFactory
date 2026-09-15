@@ -248,7 +248,7 @@ def transmitter(y_clearance:float=500, x_clearance:float=100) -> gf.Component:
     through the modulator array. A splitter at the far end divides the
     carrier between them; a PSR used in reverse rotates one branch from TE
     to TM and merges the two onto a single waveguide. """
-    
+
     # placement
     c = gf.Component()
     tx_b1 = c << tx_branch()
@@ -292,4 +292,121 @@ def transmitter(y_clearance:float=500, x_clearance:float=100) -> gf.Component:
     c.add_port(name='T', port=pol.ports['o1'])
     c.add_ports([p for p in tx_b1.ports if p.port_type == "electrical"], prefix = "X_")
     c.add_ports([p for p in tx_b2.ports if p.port_type == "electrical"], prefix = "Y_")
+    return c
+
+@gf.cell
+def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
+    # Create the canvas
+    c = gf.Component()
+    # Referencing
+    pol = c << psr()
+    voa1 = c << voa_mzi()
+    voa2 = c << voa_mzi()
+    hybrid1 = c << optical_hybrid()
+    hybrid2 = c << optical_hybrid()
+    balanced_pd1 = c << balanced_pair(spacing=200)
+    balanced_pd2 = c << balanced_pair(spacing=100)
+    balanced_pd3 = c << balanced_pair(spacing=200)
+    balanced_pd4 = c << balanced_pair(spacing=100)
+    lo_splitter = c << gf.components.mmi1x2()
+    tap1 = c << monitor_tap()
+    tap2 = c << monitor_tap()
+    strt1 = c << gf.components.straight(length=50)
+    strt2 = c << gf.components.straight(length=50)
+
+    # Placement
+    voa1.x = voa2.x
+    voa1.y = + y_spacing/2
+    voa2.y = - y_spacing/2
+
+    pol.y = (voa1.y + voa2.y)/2
+    pol.xmax = voa1.xmin - x_spacing
+
+    hybrid2.mirror(p1=(0, 0), p2=(1, 0))
+    hybrid1.x = hybrid2.x
+    hybrid1.y = + y_spacing
+    hybrid2.y = - y_spacing
+    hybrid1.xmin = voa1.xmax + 2*x_spacing
+    hybrid2.xmin = voa2.xmax + 2*x_spacing 
+
+    balanced_pd1.xmin = hybrid1.xmax + 1.5*x_spacing
+    balanced_pd2.xmin = hybrid1.xmax + 1.5*x_spacing
+    balanced_pd3.xmin = hybrid1.xmax + 1.5*x_spacing
+    balanced_pd4.xmin = hybrid1.xmax + 1.5*x_spacing
+
+    balanced_pd1.y = hybrid1.y
+    balanced_pd2.y = hybrid1.y 
+    balanced_pd3.y = hybrid2.y 
+    balanced_pd4.y = hybrid2.y 
+
+    lo_splitter.x = (voa1.ports['o2'].center[0] + hybrid1.ports['LO_in'].center[0])/2 
+    lo_splitter.movex(50)
+    lo_splitter.y = (hybrid1.ports['LO_in'].center[1] + hybrid2.ports['LO_in'].center[1])/2
+
+    tap1.connect('o1', voa1.ports['o2'])
+    tap2.connect('o1', voa2.ports['o2'], mirror=True)
+
+    strt1.connect('o1', tap1.ports['o2'])
+    strt2.connect('o1', tap2.ports['o2'])
+    
+    # Routing
+    # Polarization splitter rotator -> VOA
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[pol.ports['o2'], pol.ports['o3']],
+        ports2=[voa1.ports['o1'], voa2.ports['o1']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+        )
+    # VOA -> Optical hybrid
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[strt1.ports['o2'], strt2.ports['o2']],
+        ports2=[hybrid1.ports['signal_in'], hybrid2.ports['signal_in']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+            )
+
+    # LO_splitter -> Optical hybrid
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[lo_splitter.ports['o2'], lo_splitter.ports['o3']],
+        ports2=[hybrid1.ports['LO_in'], hybrid2.ports['LO_in']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+                )
+
+    # hybrids -> balanced_pds
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[hybrid1.ports['I_out1'], hybrid1.ports['Q_out1'], hybrid1.ports['Q_out2'], hybrid1.ports['I_out2']],
+        ports2=[balanced_pd1.ports['pd1_o1'], balanced_pd2.ports['pd1_o1'], balanced_pd2.ports['pd2_o1'], balanced_pd1.ports['pd2_o1']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=False,)
+                
+
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[hybrid2.ports['I_out2'], hybrid2.ports['Q_out2'], hybrid2.ports['Q_out1'], hybrid2.ports['I_out1']],
+        ports2=[balanced_pd3.ports['pd1_o1'], balanced_pd4.ports['pd1_o1'], balanced_pd4.ports['pd2_o1'], balanced_pd3.ports['pd2_o1']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=False,)
+                
+
+    # port_definition
+    c.add_port(name = 'L', port=lo_splitter.ports['o1'])
+    c.add_port(name='R', port=pol.ports['o1'])
+    c.add_ports([p for p in balanced_pd1.ports if p.port_type == "electrical"], prefix = "Pair1_")
+    c.add_ports([p for p in balanced_pd2.ports if p.port_type == "electrical"], prefix = "Pair2_")
+    c.add_ports([p for p in balanced_pd3.ports if p.port_type == "electrical"], prefix = "Pair3_")
+    c.add_ports([p for p in balanced_pd4.ports if p.port_type == "electrical"], prefix = "Pair4_")
+    c.add_ports([p for p in voa1.ports if p.port_type == "electrical"], prefix = "RX_VOA_1_")
+    c.add_ports([p for p in voa2.ports if p.port_type == "electrical"], prefix = "RX_VOA_2_")
+    c.add_ports([p for p in tap1.ports if p.port_type == "electrical"], prefix = "RX_1_")
+    c.add_ports([p for p in tap2.ports if p.port_type == "electrical"], prefix = "RX_2_")
     return c
