@@ -87,7 +87,7 @@ def psr(taper_length:float=10)->gf.Component:
     return c
 
 @gf.cell
-def hybrid() -> gf.Component:
+def optical_hybrid() -> gf.Component:
     """90-degree optical hybrid: one per polarization on the receive side.
 
     Thin wrapper around the generic PDK 4x4 MMI. All ports are already
@@ -311,6 +311,7 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     lo_splitter = c << gf.components.mmi1x2()
     tap1 = c << monitor_tap()
     tap2 = c << monitor_tap()
+    cross = c << gf.components.crossing()
     strt1 = c << gf.components.straight(length=50)
     strt2 = c << gf.components.straight(length=50)
 
@@ -348,6 +349,10 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
 
     strt1.connect('o1', tap1.ports['o2'])
     strt2.connect('o1', tap2.ports['o2'])
+
+    dy = cross.ports['o1'].center[1] - hybrid2.ports['signal_in'].center[1]
+    cross.movey(dy)
+    cross.x = (tap1.xmax + hybrid1.xmin)/2 - 50
     
     # Routing
     # Polarization splitter rotator -> VOA
@@ -359,11 +364,29 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
         separation=10.0,
         sort_ports=True,
         )
-    # VOA -> Optical hybrid
+    # VOA -> tap -> straight -> crossing 
     gf.routing.route_bundle(
         component=c,
-        ports1=[strt1.ports['o2'], strt2.ports['o2']],
-        ports2=[hybrid1.ports['signal_in'], hybrid2.ports['signal_in']],
+        ports1=[strt1.ports['o2']],
+        ports2=[cross.ports['o1']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+                )
+    # Crossing -> hybrid
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[cross.ports['o3']],
+        ports2=[hybrid1.ports['signal_in']],
+        cross_section="strip",
+        separation=10.0,
+        sort_ports=True,
+                    )
+    # VOA -> tap -> straight -> Optical hybrid
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[strt2.ports['o2']],
+        ports2=[hybrid2.ports['signal_in']],
         cross_section="strip",
         separation=10.0,
         sort_ports=True,
@@ -401,6 +424,7 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     # port_definition
     c.add_port(name = 'L', port=lo_splitter.ports['o1'])
     c.add_port(name='R', port=pol.ports['o1'])
+    c.add_ports(cross.ports, prefix="Cross_")
     c.add_ports([p for p in balanced_pd1.ports if p.port_type == "electrical"], prefix = "Pair1_")
     c.add_ports([p for p in balanced_pd2.ports if p.port_type == "electrical"], prefix = "Pair2_")
     c.add_ports([p for p in balanced_pd3.ports if p.port_type == "electrical"], prefix = "Pair3_")
