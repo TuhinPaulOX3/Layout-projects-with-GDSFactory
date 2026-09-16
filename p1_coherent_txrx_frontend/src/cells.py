@@ -48,6 +48,21 @@ def tw_electrode(
     return c
 
 @gf.cell
+def mzm_twe(arm_length:float=2500) -> gf.Component:
+    c = gf.Component()
+    mzm = c << mzm_child(length = arm_length)
+    twe = c << tw_electrode(length = arm_length-20, signal_width = 43.25, gap = 2, ground_width= 10)
+    rails = [p for p in mzm.ports if p.width > 100.0]
+    twe.x = rails[0].center[0]
+    twe.y = mzm.y
+
+    c.add_ports(mzm.ports, prefix='mzm_')
+    c.add_ports(twe.ports, prefix='twe_')
+    return c
+
+
+
+@gf.cell
 def voa_mzi(length: float = 250) -> gf.Component:
     """Variable optical attenuator: a heater-tuned balanced MZI.
 
@@ -167,18 +182,17 @@ def monitor_tap1(gap:float=0.5, length:float=30, x_offset:float=50, y_offset:flo
 
 @gf.cell
 def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float = 100, clearance:float=100) -> gf.Component:
-    """Nested IQ modulator: two child MZMs in a parent interferometer."""
     # placement
     c = gf.Component()
-    mzm1 = c << mzm_child(length = arm_length)
-    mzm2 = c << mzm_child(length = arm_length)
+    mzm1 = c << mzm_twe()
+    mzm2 = c << mzm_twe()
     mzm1.x = mzm2.x
     mzm1.y = +spacing/2
     mzm2.y = -spacing/2
     heater = c << gf.components.straight_heater_metal(length=quad_length)
-    heater.connect('o1', mzm2.ports['o2'])
+    heater.connect('o1', mzm2.ports['mzm_o2'])
     straight = c << gf.components.straight(length=quad_length)
-    straight.connect('o1', mzm1.ports['o2'])
+    straight.connect('o1', mzm1.ports['mzm_o2'])
     splitter = c << gf.components.mmi1x2()
     splitter.y = (mzm1.y + mzm2.y)/2
     splitter.xmax = mzm1.xmin - clearance
@@ -191,7 +205,7 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     gf.routing.route_bundle(
     component=c,
     ports1=[splitter.ports['o2'], splitter.ports['o3']],
-    ports2=[mzm1.ports['o1'], mzm2.ports['o1']],
+    ports2=[mzm1.ports['mzm_o1'], mzm2.ports['mzm_o1']],
     cross_section="strip",
     separation=10.0,
     sort_ports=True,
