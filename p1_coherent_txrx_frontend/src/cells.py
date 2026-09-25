@@ -1,52 +1,68 @@
+# Cell 0 Import the libraries, activate the PDK
 import gdsfactory as gf
-
+import inspect
+import numpy as np
 gf.gpdk.PDK.activate()
+print("gdsfactory", gf.__version__)
 
+# Cell 0 Function to inspect the elements
+def inspect_component(name):
+    f = getattr(gf.components, name)
+    try:
+    # 1. signature - every paramaeter and its default
+        for p, v in inspect.signature(f).parameters.items():
+            print(f"{p} = {v.default}")
+    except Exception as e:
+        print("signature unavailable:", e)
 
+    # 2. what it actually builds at default
+    c = f()
+    print("size:", c.xsize, c.ysize)
+
+    # 3. ports - names, positions, orientations, widths, types
+    for p in c.ports:
+        print(f"  {p.name:12s} ({p.center[0]:8.3f}, {p.center[1]:8.3f}) "
+              f"{p.orientation:5.1f} w={p.width}  {p.port_type}" )
+
+    # 4. layers - to see how many polygons on which layers
+    for layer, polys in c.get_polygons().items():
+        print("  layer", layer, "->", len(polys))
+
+inspect_component("mzi_phase_shifter")
+
+# Cell 1 MZM
 @gf.cell
-def mzm_child(length: float = 2500) -> gf.Component:
+def mzm_child(length:float=2500)->gf.Component:
     c = gf.Component()
     ref = c << gf.components.mzi_phase_shifter(
-        length_x=length,
-        delta_length=0,
-        straight_x_top="straight_pn",
-        straight_x_bot="straight_pn",
+        length_x = length,
+        delta_length = 0,
+        straight_x_top = "straight_pn",
+        straight_x_bot = "straight_pn",
     )
     c.add_ports(ref.ports)
     return c
 
+
+# Cell 2 Travelling Wave Electrode
 @gf.cell
-def tw_electrode(
-    length: float = 2500,
-    signal_width: float = 20,
-    gap: float = 5,
-    ground_width: float = 50,
-) -> gf.Component:
+def tw_electrode(length:float = 2500, 
+                 signal_width:float = 30,
+                 gap:float = 30,
+                 ground_width:float = 30
+                )->gf.Component:
     c = gf.Component()
-    ground_offset = signal_width / 2 + gap + ground_width / 2
-
-    signal = gf.Section(
-        width=signal_width, offset=0, layer="M3",
-        port_names=("s_l", "s_r"),
-        port_types=("electrical", "electrical"),
-    )
-    ground_top = gf.Section(
-        width=ground_width, offset=-ground_offset, layer="M3",
-        port_names=("g_t_l", "g_t_r"),
-        port_types=("electrical", "electrical"),
-    )
-    ground_bot = gf.Section(
-        width=ground_width, offset=+ground_offset, layer="M3",
-        port_names=("g_b_l", "g_b_r"),
-        port_types=("electrical", "electrical"),
-    )
-
-    xs = gf.CrossSection(sections=(signal, ground_top, ground_bot))
-    ref = c << gf.components.straight(length=length, cross_section=xs)
-    c.add_ports(ref.ports)
-
+    ground_offset = signal_width/2 + gap + ground_width/2
+    s0 = gf.Section(width=signal_width, offset=  0,              layer='M3', port_names=("s_l", "s_r"), port_types=("electrical", "electrical"))
+    s1 = gf.Section(width=ground_width, offset=-ground_offset,   layer='M3', port_names=("g_t_l", "g_t_r"), port_types=("electrical", "electrical"))
+    s2 = gf.Section(width=ground_width, offset=+ground_offset,   layer='M3', port_names=("g_b_l", "g_b_r"), port_types=("electrical", "electrical"))
+    x = gf.CrossSection(sections=(s0, s1, s2))
+    gsg = c << gf.components.straight(length=length, cross_section=x)
+    c.add_ports(gsg.ports)
+    #c.draw_ports()
     return c
 
+# Cell 2.5 MZM + TWE
 @gf.cell
 def mzm_twe(arm_length:float=2500) -> gf.Component:
     c = gf.Component()
@@ -60,28 +76,15 @@ def mzm_twe(arm_length:float=2500) -> gf.Component:
     c.add_ports(twe.ports, prefix='twe_')
     return c
 
-
-
+# Cell 3 Variable Optical Attenuator
 @gf.cell
-def voa_mzi(length: float = 250) -> gf.Component:
-    """Variable optical attenuator: a heater-tuned balanced MZI.
-
-    A balanced MZI with a heater in one arm is how a silicon VOA is built,
-    so this is a functional equivalent rather than a stand-in. delta_length
-    is zero so the device is transparent when unbiased; any residual arm
-    imbalance would attenuate at zero heater power.
-
-    Four are used: two balancing the polarizations before the transmit
-    combiner, two keeping the receive photodiodes out of saturation.
-    """
+def voa_mzi(length_x:float=250, delta_length:float=0 )->gf.Component:
     c = gf.Component()
-    ref = c << gf.components.mzi_phase_shifter(
-        length_x=length,
-        delta_length=0,
-    )
-    c.add_ports(ref.ports)
+    voa = c << gf.components.mzi_phase_shifter(length_x = length_x, delta_length = delta_length)
+    c.add_ports(voa.ports)
     return c
 
+# Cell 4 Polarization Splitter Rotator
 @gf.cell
 def psr(taper_length:float=10)->gf.Component:
     c = gf.Component()
@@ -101,33 +104,15 @@ def psr(taper_length:float=10)->gf.Component:
 
     return c
 
+# Cell 5 Optical hybrid
 @gf.cell
-def optical_hybrid() -> gf.Component:
-    """90-degree optical hybrid: one per polarization on the receive side.
-
-    Thin wrapper around the generic PDK 4x4 MMI. All ports are already
-    0.5 um, so no tapers are needed.
-
-    Port names are kept functional rather than renamed to o1/o2/...
-    They encode which input is the signal and which the local oscillator,
-    and which outputs belong to the I and Q rails. Positional names would
-    destroy that.
-
-    Two facts about this cell govern how it is used downstream. The outputs
-    run I, Q, Q, I from top to bottom, so the I pair is the outer two at
-    7.5 um separation and the Q pair the inner two at 2.5 um. And the two
-    inputs sit at non-mirrored taper positions (+3.75 and -1.25 um), so
-    despite a 4x4 hybrid being reciprocal in principle, signal_in and LO_in
-    are not interchangeable in this implementation.
-
-    This substitutes a 4x4 MMI for the coupler-plus-crossing network shown
-    in the reference design.
-    """
+def optical_hybrid()->gf.Component:
     c = gf.Component()
-    ref = c << gf.components.mmi_90degree_hybrid()
-    c.add_ports(ref.ports)
+    hybrid = c << gf.components.mmi_90degree_hybrid()
+    c.add_ports(hybrid.ports)
     return c
 
+# Cell 6 Balanced Pair
 @gf.cell
 def balanced_pair(spacing: float = 30) -> gf.Component:
     c = gf.Component()
@@ -141,31 +126,15 @@ def balanced_pair(spacing: float = 30) -> gf.Component:
     c.add_ports(pd2.ports, prefix="pd2_")
     return c
 
+# Cell 7 Monitor Tap
 @gf.cell
-def monitor_tap(gap:float=0.5, length:float=30) -> gf.Component:
-    c = gf.Component()
-    coupler = c << gf.components.coupler(gap=gap, length=length)
-    detector = c << gf.components.ge_detector_straight_si_contacts()
-
-    detector.connect('o1', coupler.ports['o3'])
-
-    c.add_port(name='o1', port=coupler.ports['o1'])
-    c.add_port(name='o2', port=coupler.ports['o4'])
-    # c.add_port(name='o4', port=coupler.ports['o2'])
-    c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
-    return c
-
-def monitor_tap1(gap:float=0.5, length:float=30, x_offset:float=50, y_offset:float=50) -> gf.Component:
-    """The detector is placed 50 um above the optical axis rather than
-    butt-coupled to the coupler's cross-over port, so its contacts clear
-    the through waveguide and the DC fan-out has room at die level. The tap
-    path is routed rather than butted, which adds a bend and some length."""
+def monitor_tap(gap:float=0.5, length:float=30, x_offset:float=50, y_offset:float=50) -> gf.Component:
     c = gf.Component()
     coupler = c << gf.components.coupler(gap=gap, length=length)
     detector = c << gf.components.ge_detector_straight_si_contacts()
 
     detector.y = coupler.ports["o3"].center[1] + y_offset
-    detector.x = coupler.xmax + x_offset
+    detector.x = coupler.x
 
     gf.routing.route_single(
     component=c,
@@ -180,8 +149,9 @@ def monitor_tap1(gap:float=0.5, length:float=30, x_offset:float=50, y_offset:flo
     c.add_ports([p for p in detector.ports if p.port_type=="electrical"], prefix="tap_")
     return c
 
+# Cell 8 IQ Modulator
 @gf.cell
-def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float = 100, clearance:float=100) -> gf.Component:
+def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float = 300, clearance:float=100) -> gf.Component:
     # placement
     c = gf.Component()
     mzm1 = c << mzm_twe()
@@ -189,17 +159,22 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     mzm1.x = mzm2.x
     mzm1.y = +spacing/2
     mzm2.y = -spacing/2
-    heater = c << gf.components.straight_heater_metal(length=quad_length)
-    heater.connect('o1', mzm2.ports['mzm_o2'])
-    straight = c << gf.components.straight(length=quad_length)
-    straight.connect('o1', mzm1.ports['mzm_o2'])
+    heater1 = c << gf.components.straight_heater_metal(length=quad_length)
+    heater2 = c << gf.components.straight_heater_metal(length=quad_length)
+    offset1 = c << gf.components.straight(length=quad_length + clearance)
+    offset2 = c << gf.components.straight(length=quad_length + clearance)
     splitter = c << gf.components.mmi1x2()
+    combiner = c << gf.components.mmi1x2()
+
+    offset1.connect('o1', mzm1.ports['mzm_o2'])
+    offset2.connect('o1', mzm2.ports['mzm_o2'])
+    heater1.connect('o1', offset1.ports['o2'])
+    heater2.connect('o1', offset2.ports['o2'])
     splitter.y = (mzm1.y + mzm2.y)/2
     splitter.xmax = mzm1.xmin - clearance
-    combiner = c << gf.components.mmi1x2()
     combiner.rotate(180)
     combiner.y = splitter.y
-    combiner.xmin = heater.xmax + clearance
+    combiner.xmin = heater1.xmax + clearance
 
     # routing
     gf.routing.route_bundle(
@@ -214,7 +189,7 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     gf.routing.route_bundle(
         component=c,
         ports1=[combiner.ports['o2'], combiner.ports['o3']],
-        ports2=[straight.ports['o2'], heater.ports['o2']],
+        ports2=[heater1.ports['o2'], heater2.ports['o2']],
         cross_section="strip",
         separation=10.0,
         sort_ports=True,
@@ -225,19 +200,18 @@ def iq_modulator(arm_length:float = 2500, quad_length:float = 250, spacing:float
     c.add_port(name = 'o2', port = combiner.ports['o1'])
     c.add_ports([p for p in mzm1.ports if p.port_type == "electrical"], prefix="I_")
     c.add_ports([p for p in mzm2.ports if p.port_type == "electrical"], prefix="Q_")
-    c.add_ports([p for p in heater.ports if p.port_type == "electrical"], prefix="PS_")
+    c.add_ports([p for p in heater1.ports if p.port_type == "electrical"], prefix="PS1_")
+    c.add_ports([p for p in heater2.ports if p.port_type == "electrical"], prefix="PS2_")
     return c
 
+# Cell 9 TX Branch 
 @gf.cell
-def tx_branch(arm_length:float = 2500, quad_length:float = 250, x_offset:float=50, y_offset:float=50) -> gf.Component:
-    """One polarization branch of the transmitter.
-    Chain: iq_modulator -> monitor_tap -> voa_mzi."""
-
+def tx_branch(arm_length:float = 2500) -> gf.Component:
     # Placement
     c = gf.Component()
     
-    ref_iq = c << iq_modulator(arm_length=arm_length, quad_length=quad_length)
-    ref_tap = c << monitor_tap1(x_offset=x_offset, y_offset=y_offset)
+    ref_iq = c << iq_modulator(arm_length=arm_length)
+    ref_tap = c << monitor_tap()
     ref_voa = c << voa_mzi()
     straight = c << gf.components.straight(length=100)
 
@@ -254,15 +228,9 @@ def tx_branch(arm_length:float = 2500, quad_length:float = 250, x_offset:float=5
     c.add_ports([p for p in ref_tap.ports if p.port_type == "electrical"])
     return c
 
+# Cell 10 Transmitter
 @gf.cell
-def transmitter(y_clearance:float=500, x_clearance:float=100) -> gf.Component:
-    """Dual-polarization transmit chain.
-
-    Two tx_branch instances, rotated so that light travels east to west
-    through the modulator array. A splitter at the far end divides the
-    carrier between them; a PSR used in reverse rotates one branch from TE
-    to TM and merges the two onto a single waveguide. """
-
+def transmitter(y_clearance:float=600, x_clearance:float=100) -> gf.Component:
     # placement
     c = gf.Component()
     tx_b1 = c << tx_branch()
@@ -302,12 +270,13 @@ def transmitter(y_clearance:float=500, x_clearance:float=100) -> gf.Component:
         )
 
     # port_definition
-    c.add_port(name = 'L', port=splitter_east.ports['o1'])
+    c.add_port(name = 'S', port=splitter_east.ports['o1'])
     c.add_port(name='T', port=pol.ports['o1'])
     c.add_ports([p for p in tx_b1.ports if p.port_type == "electrical"], prefix = "X_")
     c.add_ports([p for p in tx_b2.ports if p.port_type == "electrical"], prefix = "Y_")
     return c
 
+# Cell 11 Receiver
 @gf.cell
 def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     # Create the canvas
@@ -449,6 +418,7 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     c.add_ports([p for p in tap2.ports if p.port_type == "electrical"], prefix = "RX_2_")
     return c
 
+# Cell 12 Optical Assembly
 @gf.cell
 def optical_assembly(v_offset:float=500) -> gf.Component:
     c = gf.Component()
@@ -463,7 +433,7 @@ def optical_assembly(v_offset:float=500) -> gf.Component:
     # Placement
     gc_array.xmin = c.xmin
     gc_array.y = c.y
-    strt_tx.connect('o1', gc_array.ports['o15'])
+    strt_tx.connect('o1', gc_array.ports['o14'])
     tx.connect('T', strt_tx.ports['o2'])
     strt_rx.connect('o1', gc_array.ports['o3'])
     rx.connect('R', strt_rx.ports['o2'])
@@ -497,3 +467,595 @@ def optical_assembly(v_offset:float=500) -> gf.Component:
     c.add_ports(tx.ports, prefix='TX_')
     c.add_ports(rx.ports, prefix='RX_')
     return c
+
+# Cell 13_1 DC Pad
+@gf.cell
+def pad_north(span:float = 1000, pitch:float=100, pad_size:float=80) -> gf.Component:
+    c = gf.Component()
+    n = int(np.ceil(span/pitch))
+    for i in range(n):
+        pad_n = c << gf.components.pad(size=(pad_size, pad_size))
+        pad_n.x = i*pitch
+        pad_n.y = 0
+        c.add_port(name=f"N{i}", port=pad_n.ports["e4"]) # points downward
+    return c
+
+@gf.cell
+def pad_south(span:float = 1000, pitch:float=100, pad_size:float=80) -> gf.Component:
+    c = gf.Component()
+    n = int(np.ceil(span/pitch))
+    for i in range(n):
+        pad_s = c << gf.components.pad(size=(pad_size, pad_size))
+        pad_s.x = i*pitch
+        pad_s.y = 0
+        c.add_port(name=f"S{i}", port=pad_s.ports["e2"]) # points upward
+    return c
+
+@gf.cell
+def pad_east(span:float = 500, pitch:float=100, pad_size:float=80) -> gf.Component:
+    c = gf.Component()
+    n = int(np.ceil(span/pitch)) + 2
+    for i in range(n):
+        pad_e = c << gf.components.pad(size=(pad_size, pad_size))
+        pad_e.y = i*pitch
+        pad_e.x = 0
+        c.add_port(name=f"E{i}", port=pad_e.ports["e1"]) # point left
+    return c
+
+# Cell 13_2 RF Pad
+@gf.cell
+def gsg_triplet(pitch:float=100, pad_size:float=80, facing: str = "west") -> gf.Component:
+    c = gf.Component()
+    names = ["g_b", "s", "g_t"]
+    if facing == "west":
+        for i in range(3):
+            p1 = c << gf.components.pad(size=(pad_size, pad_size))
+            p1.y = i*pitch
+            c.add_port(name = names[i], port = p1.ports['e1'])
+    elif facing == "east":
+        for i in range(3):
+            p2 = c << gf.components.pad(size=(pad_size, pad_size))
+            p2.y = i*pitch
+            c.add_port(name = names[i], port = p2.ports['e3'])
+    return c
+
+# Cell 13_3 Electrical Pad Placement
+@gf.cell
+def pad_frame_placement(margin:float=100) -> gf.Component:
+    c = gf.Component()
+    oa = c << optical_assembly()
+    n =  c << pad_north(span=oa.xsize)
+    s =  c << pad_south(span=oa.xsize)
+    e =  c << pad_east(span=oa.ysize)
+    gsg_w1 = c << gsg_triplet(facing = "west")
+    gsg_w2 = c << gsg_triplet(facing = "west")
+    gsg_w3 = c << gsg_triplet(facing = "west")
+    gsg_w4 = c << gsg_triplet(facing = "west")
+    gsg_e1 = c << gsg_triplet(facing = "east")
+    gsg_e2 = c << gsg_triplet(facing = "east")
+    gsg_e3 = c << gsg_triplet(facing = "east")
+    gsg_e4 = c << gsg_triplet(facing = "east")
+
+    n.xmin = oa.xmin + margin
+    n.ymin = oa.ymax + margin
+
+    s.xmin = oa.xmin + margin
+    s.ymax = oa.ymin - margin
+
+    e.y = oa.y
+    e.xmin = oa.xmax + 3*margin
+
+    gsg_w1.y = oa.ports["TX_X_MOD_Q_twe_s_l"].center[1]
+    gsg_w1.x = oa.ports["TX_X_MOD_Q_twe_s_l"].center[0] + margin
+
+    gsg_w2.y = oa.ports["TX_X_MOD_I_twe_s_l"].center[1]
+    gsg_w2.x = oa.ports["TX_X_MOD_I_twe_s_l"].center[0] + margin
+
+    gsg_w3.y = oa.ports["TX_Y_MOD_Q_twe_s_l"].center[1]
+    gsg_w3.x = oa.ports["TX_Y_MOD_Q_twe_s_l"].center[0] + margin
+
+    gsg_w4.y = oa.ports["TX_Y_MOD_I_twe_s_l"].center[1]
+    gsg_w4.x = oa.ports["TX_Y_MOD_I_twe_s_l"].center[0] + margin
+
+    gsg_e1.y = oa.ports["TX_X_MOD_Q_twe_s_r"].center[1]
+    gsg_e1.x = oa.ports["TX_X_MOD_Q_twe_s_r"].center[0] - margin
+    
+    gsg_e2.y = oa.ports["TX_X_MOD_I_twe_s_r"].center[1]
+    gsg_e2.x = oa.ports["TX_X_MOD_I_twe_s_r"].center[0] - margin
+    
+    gsg_e3.y = oa.ports["TX_Y_MOD_Q_twe_s_r"].center[1]
+    gsg_e3.x = oa.ports["TX_Y_MOD_Q_twe_s_r"].center[0] - margin
+    
+    gsg_e4.y = oa.ports["TX_Y_MOD_I_twe_s_r"].center[1]
+    gsg_e4.x = oa.ports["TX_Y_MOD_I_twe_s_r"].center[0] - margin
+
+    c.add_ports(oa.ports)
+    c.add_ports(n.ports)
+    c.add_ports(s.ports)
+    c.add_ports(e.ports)
+
+    triplets_w = [gsg_w1, gsg_w2, gsg_w3, gsg_w4]
+    triplets_e = [gsg_e1, gsg_e2, gsg_e3, gsg_e4]
+
+    for i,t in enumerate(triplets_w, start=1):
+        c.add_ports(t.ports, prefix=f"RFW{i}_")
+
+    for i,t in enumerate(triplets_e, start=1):
+        c.add_ports(t.ports, prefix=f"RFE{i}_")
+
+    return c
+
+# Cell 14 Electrical Routing
+@gf.cell
+def metal_routing() -> gf.Component:
+    c = gf.Component()
+    ref = c << pad_frame_placement()
+
+
+    # Making the RF routings
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFW1_g_b"], ref.ports["RFW1_s"], ref.ports["RFW1_g_t"]],
+        ports2 = [ref.ports["TX_X_MOD_Q_twe_g_t_l"], ref.ports["TX_X_MOD_Q_twe_s_l"], ref.ports["TX_X_MOD_Q_twe_g_b_l"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = False,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFW2_g_b"], ref.ports["RFW2_s"], ref.ports["RFW2_g_t"]],
+        ports2 = [ref.ports["TX_X_MOD_I_twe_g_b_l"], ref.ports["TX_X_MOD_I_twe_s_l"], ref.ports["TX_X_MOD_I_twe_g_t_l"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFW3_g_b"], ref.ports["RFW3_s"], ref.ports["RFW3_g_t"]],
+        ports2 = [ref.ports["TX_Y_MOD_Q_twe_g_b_l"], ref.ports["TX_Y_MOD_Q_twe_s_l"], ref.ports["TX_Y_MOD_Q_twe_g_t_l"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFW4_g_b"], ref.ports["RFW4_s"], ref.ports["RFW4_g_t"]],
+        ports2 = [ref.ports["TX_Y_MOD_I_twe_g_b_l"], ref.ports["TX_Y_MOD_I_twe_s_l"], ref.ports["TX_Y_MOD_I_twe_g_t_l"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFE1_g_b"], ref.ports["RFE1_s"], ref.ports["RFE1_g_t"]],
+        ports2 = [ref.ports["TX_X_MOD_Q_twe_g_b_r"], ref.ports["TX_X_MOD_Q_twe_s_r"], ref.ports["TX_X_MOD_Q_twe_g_t_r"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFE2_g_b"], ref.ports["RFE2_s"], ref.ports["RFE2_g_t"]],
+        ports2 = [ref.ports["TX_X_MOD_I_twe_g_b_r"], ref.ports["TX_X_MOD_I_twe_s_r"], ref.ports["TX_X_MOD_I_twe_g_t_r"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFE3_g_b"], ref.ports["RFE3_s"], ref.ports["RFE3_g_t"]],
+        ports2 = [ref.ports["TX_Y_MOD_Q_twe_g_b_r"], ref.ports["TX_Y_MOD_Q_twe_s_r"], ref.ports["TX_Y_MOD_Q_twe_g_t_r"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RFE4_g_b"], ref.ports["RFE4_s"], ref.ports["RFE4_g_t"]],
+        ports2 = [ref.ports["TX_Y_MOD_I_twe_g_b_r"], ref.ports["TX_Y_MOD_I_twe_s_r"], ref.ports["TX_Y_MOD_I_twe_g_t_r"] ],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = True,
+
+    )
+
+    # Connecting the detector arrays to the east side pads
+    gf.routing.route_bundle_electrical(
+        component = c,
+        ports1 = [ref.ports["RX_Pair1_pd1_top"], 
+                ref.ports["RX_Pair1_pd1_bot"], 
+                ref.ports["RX_Pair2_pd1_top"], 
+                ref.ports["RX_Pair2_pd1_bot"],
+                ref.ports["RX_Pair2_pd2_top"], 
+                ref.ports["RX_Pair2_pd2_bot"], 
+                ref.ports["RX_Pair1_pd2_top"], 
+                ref.ports["RX_Pair1_pd2_bot"],
+                ref.ports["RX_Pair3_pd1_top"], 
+                ref.ports["RX_Pair3_pd1_bot"], 
+                ref.ports["RX_Pair4_pd1_top"], 
+                ref.ports["RX_Pair4_pd1_bot"],
+                ref.ports["RX_Pair4_pd2_top"], 
+                ref.ports["RX_Pair4_pd2_bot"], 
+                ref.ports["RX_Pair3_pd2_top"], 
+                ref.ports["RX_Pair3_pd2_bot"]],
+        ports2 = [ref.ports["E20"], 
+              ref.ports["E19"], 
+              ref.ports["E18"], 
+              ref.ports["E17"], 
+              ref.ports["E16"], 
+              ref.ports["E15"], 
+              ref.ports["E14"], 
+              ref.ports["E13"],
+              ref.ports["E12"],
+              ref.ports["E11"],
+              ref.ports["E10"],
+              ref.ports["E9"], 
+              ref.ports["E8"], 
+              ref.ports["E7"], 
+              ref.ports["E6"], 
+              ref.ports["E5"]],
+        cross_section = "metal_routing",
+        separation = 10.0,
+        bend = "wire_corner",
+        sort_ports = False,
+
+)
+    
+
+    # PS1_Y_sig
+    gf.routing.route_single(
+    component=c,
+    port1=ref.ports["TX_Y_MOD_PS1_l_e4"],
+    port2=ref.ports["N17"],
+    steps=[
+        {"dy": 10},
+        {"x": -2550},
+        {"y": 1200},
+        {"x": ref.ports["N17"].center[0]},
+    ],
+    cross_section="metal_routing",
+    bend="wire_corner",
+)
+    # PS2_Y_sig
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_MOD_PS2_l_e4"],
+        port2=ref.ports["N16"],
+        steps=[
+            {"dy": 10},
+            {"x": -2570},
+            {"y": 1220},
+            {"x": ref.ports["N16"].center[0]},
+        ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+    )
+    # PS1_X_sig
+    gf.routing.route_single(
+            component=c,
+            port1=ref.ports["TX_X_MOD_PS1_l_e4"],
+            port2=ref.ports["N15"],
+            steps=[
+                {"dy": 10},
+                {"x": -2590},
+                {"y": 1240},
+                {"x": ref.ports["N15"].center[0]},
+            ],
+            cross_section="metal_routing",
+            bend="wire_corner",
+        )
+    # PS2_X_sig
+    gf.routing.route_single(
+                component=c,
+                port1=ref.ports["TX_X_MOD_PS2_l_e4"],
+                port2=ref.ports["N14"],
+                steps=[
+                    {"dy": 10},
+                    {"x": -2610},
+                    {"y": 1260},
+                    {"x": ref.ports["N14"].center[0]},
+                ],
+                cross_section="metal_routing",
+                bend="wire_corner",
+            )
+    # PS2_X_gnd
+    gf.routing.route_single(
+                    component=c,
+                    port1=ref.ports["TX_X_MOD_PS2_r_e4"],
+                    port2=ref.ports["N12"],
+                    steps=[
+                        {"y": 1090},
+                        {"x": ref.ports["N12"].center[0]},
+                    ],
+                    cross_section="metal_routing",
+                    bend="wire_corner",
+                )
+    # PS1_X_gnd
+    gf.routing.route_single(
+                    component=c,
+                    port1=ref.ports["TX_X_MOD_PS1_r_e3"],
+                    port2=ref.ports["N11"],
+                    steps=[
+                        {"dx":-10},
+                        {"y": 1110},
+                        {"x": ref.ports["N11"].center[0]},
+                    ],
+                    cross_section="metal_routing",
+                    bend="wire_corner",
+                )
+    # PS2_Y_gnd
+    gf.routing.route_single(
+                    component=c,
+                    port1=ref.ports["TX_Y_MOD_PS2_r_e3"],
+                    port2=ref.ports["N10"],
+                    steps=[
+                        {"dx": -30},
+                        {"y": 1130},
+                        {"x": ref.ports["N10"].center[0]},
+                    ],
+                    cross_section="metal_routing",
+                    bend="wire_corner",
+                    )
+    # PS1_Y_gnd
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_MOD_PS1_r_e3"],
+        port2=ref.ports["N9"],
+        steps=[
+            {"dx": -50},
+            {"y": 1150},
+            {"x": ref.ports["N9"].center[0]},
+                    ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                )
+
+
+    # TX_X_TAP_bot
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_X_tap_bot"],
+        port2=ref.ports["N8"],
+        steps=[
+                {"dx": -10},
+                {"y": 1190},
+                {"x": ref.ports["N8"].center[0]},
+                        ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                    )
+    # TX_X_TAP_top
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_X_tap_top"],
+        port2=ref.ports["N7"],
+        steps=[
+                {"dx": -30},
+                {"y": 1210},
+                {"x": ref.ports["N7"].center[0]},
+                        ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                        )
+    # TX_Y_TAP_bot
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_tap_bot"],
+        port2=ref.ports["N6"],
+        steps=[
+                {"dx": -50},
+                {"y": 1190},
+                {"x": ref.ports["N6"].center[0]},
+                        ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                        )
+    # TX_Y_TAP_top
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_tap_top"],
+        port2=ref.ports["N5"],
+        steps=[
+                {"dx": -70},
+                {"y": 1170},
+                {"x": ref.ports["N5"].center[0]},
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                            )
+
+    # TX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_VOA_e1"],
+        port2=ref.ports["N4"],
+        steps=[
+                {"dx": 30},
+                {"y": 1150},
+                {"x": ref.ports["N4"].center[0]},
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+
+    # TX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_X_VOA_e7"],
+        port2=ref.ports["N2"],
+        steps=[
+        #        {"dx": 10},
+                {"y": 1110},
+                {"x": ref.ports["N2"].center[0]},
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+
+
+    # TX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_Y_VOA_e5"],
+        port2=ref.ports["N1"],
+        steps=[
+                {"dx": -20},
+                {"y": 1090},
+                {"x": ref.ports["N1"].center[0]},
+                                ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+    
+    # TX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["TX_X_VOA_e1"],
+        port2=ref.ports["N3"],
+        steps=[
+                {"dx": 10},
+                {"y": 1130},
+                {"x": ref.ports["N3"].center[0]},
+                                ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+
+ #--------------------------------- Receiver -------------------------------------------------------- #
+    # RX_X_TAP_bot
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_1_tap_bot"],
+        port2=ref.ports["S35"],
+        steps=[
+                {"dx": +10},
+                {"dy": -200},
+                {"x": ref.ports["S35"].center[0]}
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                        )
+    # TX_X_TAP_top
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_1_tap_top"],
+        port2=ref.ports["S36"],
+        steps=[
+                 {"dx": +30},
+                 {"dy": -180},
+                 {"x": ref.ports["S36"].center[0]}
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                            )
+    # RX_Y_TAP_bot
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_2_tap_bot"],
+        port2=ref.ports["S34"],
+        steps=[
+                {"dx": +30},
+                {"dy": -180},
+                {"x": ref.ports["S34"].center[0]},
+                            ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                            )
+    # RX_Y_TAP_top
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_2_tap_top"],
+        port2=ref.ports["S33"],
+        steps=[
+                {"dx": +10},
+                {"dy": -200},
+                {"x": ref.ports["S33"].center[0]},
+                                ],
+        cross_section="metal_routing",
+        bend="wire_corner",
+                                )
+    
+    # RX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_VOA_1_e3"],
+        port2=ref.ports["S28"],
+        steps=[
+                {"dy": 20},
+                {"x": ref.ports["S28"].center[0]},
+                                ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+    
+    # RX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_VOA_1_e4"],
+        port2=ref.ports["S27"],
+        steps=[
+            #   {"dx": 10},
+                {"dy": 40},
+                {"x": ref.ports["S27"].center[0]},
+                                ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+    
+    
+    # RX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_VOA_2_e8"],
+        port2=ref.ports["S30"],
+        steps=[
+            #    {"dx": -20},
+                {"y": -1250},
+                {"x": ref.ports["S30"].center[0]},
+                                    ],
+        cross_section="metal_routing",
+        bend="wire_corner",)
+        
+    # RX_Y_VOA_e1
+    gf.routing.route_single(
+        component=c,
+        port1=ref.ports["RX_RX_VOA_2_e7"],
+        port2=ref.ports["S31"],
+        steps=[
+            #    {"dx": 10},
+                {"y": -1230},
+                {"x": ref.ports["S31"].center[0]},
+                                    ],
+            cross_section="metal_routing",
+            bend="wire_corner",)
+
+    c.add_ports(ref.ports)
+    return c
+
+# Cell 15 Die frame 
+@gf.cell
+def die_frame(margin: float = 200) -> gf.Component:
+    c = gf.Component()
+    core = c << metal_routing()
+    
+    frame = c << gf.components.die(
+        size=(core.xsize + 2*margin, core.ysize + 2*margin),
+        street_width=100,
+        die_name="P1_DPIQ",
+        text_size = 50.0,
+    )
+    frame.x = core.x
+    frame.y = core.y
+    
+    c.add_ports(core.ports)
+    return c
+
