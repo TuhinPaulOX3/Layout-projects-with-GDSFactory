@@ -28,7 +28,6 @@ def inspect_component(name):
     for layer, polys in c.get_polygons().items():
         print("  layer", layer, "->", len(polys))
 
-inspect_component("mzi_phase_shifter")
 
 # Cell 1 MZM
 @gf.cell
@@ -328,7 +327,7 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     lo_splitter.y = (hybrid1.ports['LO_in'].center[1] + hybrid2.ports['LO_in'].center[1])/2
 
     tap1.connect('o1', voa1.ports['o2'])
-    tap2.connect('o1', voa2.ports['o2'], mirror=True)
+    tap2.connect('o1', voa2.ports['o2'], mirror=True) # makes the lower path's tap geometry match the upper path's
 
     strt1.connect('o1', tap1.ports['o2'])
     strt2.connect('o1', tap2.ports['o2'])
@@ -412,10 +411,10 @@ def receiver(y_spacing:float=200, x_spacing:float=200) -> gf.Component:
     c.add_ports([p for p in balanced_pd2.ports if p.port_type == "electrical"], prefix = "Pair2_")
     c.add_ports([p for p in balanced_pd3.ports if p.port_type == "electrical"], prefix = "Pair3_")
     c.add_ports([p for p in balanced_pd4.ports if p.port_type == "electrical"], prefix = "Pair4_")
-    c.add_ports([p for p in voa1.ports if p.port_type == "electrical"], prefix = "RX_VOA_1_")
-    c.add_ports([p for p in voa2.ports if p.port_type == "electrical"], prefix = "RX_VOA_2_")
-    c.add_ports([p for p in tap1.ports if p.port_type == "electrical"], prefix = "RX_1_")
-    c.add_ports([p for p in tap2.ports if p.port_type == "electrical"], prefix = "RX_2_")
+    c.add_ports([p for p in voa1.ports if p.port_type == "electrical"], prefix = "VOA_1_")
+    c.add_ports([p for p in voa2.ports if p.port_type == "electrical"], prefix = "VOA_2_")
+    c.add_ports([p for p in tap1.ports if p.port_type == "electrical"], prefix = "1_")
+    c.add_ports([p for p in tap2.ports if p.port_type == "electrical"], prefix = "2_")
     return c
 
 # Cell 12 Optical Assembly
@@ -427,7 +426,7 @@ def optical_assembly(v_offset:float=500) -> gf.Component:
     rx = c << receiver()
     gc_array = c << gf.components.grating_coupler_array(n=20, rotation=-90, mirror_grating_coupler = True)
     strt_tx = c << gf.components.straight(100)
-    strt_rx = c << gf.components.straight(tx.xsize - rx.xsize)
+    strt_rx = c << gf.components.straight(length = tx.xsize - rx.xsize)
     splitter = c << gf.components.mmi1x2()
     gc_array.rotate(90)
     # Placement
@@ -494,7 +493,7 @@ def pad_south(span:float = 1000, pitch:float=100, pad_size:float=80) -> gf.Compo
 @gf.cell
 def pad_east(span:float = 500, pitch:float=100, pad_size:float=80) -> gf.Component:
     c = gf.Component()
-    n = int(np.ceil(span/pitch)) + 2
+    n = int(np.ceil(span/pitch)) + 2 # The additional 2 is for making the pad array span full height
     for i in range(n):
         pad_e = c << gf.components.pad(size=(pad_size, pad_size))
         pad_e.y = i*pitch
@@ -936,7 +935,7 @@ def metal_routing() -> gf.Component:
     # RX_X_TAP_bot
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_1_tap_bot"],
+        port1=ref.ports["RX_1_tap_bot"],
         port2=ref.ports["S35"],
         steps=[
                 {"dx": +10},
@@ -949,7 +948,7 @@ def metal_routing() -> gf.Component:
     # TX_X_TAP_top
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_1_tap_top"],
+        port1=ref.ports["RX_1_tap_top"],
         port2=ref.ports["S36"],
         steps=[
                  {"dx": +30},
@@ -962,7 +961,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_TAP_bot
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_2_tap_bot"],
+        port1=ref.ports["RX_2_tap_bot"],
         port2=ref.ports["S34"],
         steps=[
                 {"dx": +30},
@@ -975,7 +974,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_TAP_top
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_2_tap_top"],
+        port1=ref.ports["RX_2_tap_top"],
         port2=ref.ports["S33"],
         steps=[
                 {"dx": +10},
@@ -989,7 +988,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_VOA_e1
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_VOA_1_e3"],
+        port1=ref.ports["RX_VOA_1_e3"],
         port2=ref.ports["S28"],
         steps=[
                 {"dy": 20},
@@ -1001,7 +1000,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_VOA_e1
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_VOA_1_e4"],
+        port1=ref.ports["RX_VOA_1_e4"],
         port2=ref.ports["S27"],
         steps=[
             #   {"dx": 10},
@@ -1015,7 +1014,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_VOA_e1
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_VOA_2_e8"],
+        port1=ref.ports["RX_VOA_2_e8"],
         port2=ref.ports["S30"],
         steps=[
             #    {"dx": -20},
@@ -1028,7 +1027,7 @@ def metal_routing() -> gf.Component:
     # RX_Y_VOA_e1
     gf.routing.route_single(
         component=c,
-        port1=ref.ports["RX_RX_VOA_2_e7"],
+        port1=ref.ports["RX_VOA_2_e7"],
         port2=ref.ports["S31"],
         steps=[
             #    {"dx": 10},

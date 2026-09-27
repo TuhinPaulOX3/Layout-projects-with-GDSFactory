@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>p1_generic_drc DRC</description>
+ <original-file/>
+ <generator>drc: script='p1_coherent_txrx_frontend\\src\\p1_generic_drc.lydrc'</generator>
+ <top-cell>die_frame_M200</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>WG width 0.15um</name>
+   <description>WG width 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>WG space 0.15um</name>
+   <description>WG space 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 width 1.0um</name>
+   <description>M3 width 1.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 space 1.5um</name>
+   <description>M3 space 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>die_frame_M200</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M200</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-3863.999,-1479.587;-3864.211,-1479.587)|(-3864.149,-1479.437;-3863.999,-1479.587)</value>
+   </values>
+  </item>
+ </items>
+</report-database>
