@@ -7,7 +7,7 @@ reproducing published circuit architectures at layout level.
 
 | # | Circuit | Domain | Status |
 |---|---------|--------|--------|
-| 1 | Dual-polarization IQ coherent transceiver front-end | Telecom | in progress |
+| 1 | Dual-polarization IQ coherent transceiver front-end | Telecom | Complete |
 
 ## Running
 
@@ -24,4 +24,4 @@ Each project folder contains:
 - `src/` — importable modules; the deliverable
 - `notebooks/` — exploratory build work
 - `gds/` — final die
-- `docs/` — reference document
+- `docs/` — reference document: p1_coherent_txrx_frontend/docs/P1_Reference_Document.docx
