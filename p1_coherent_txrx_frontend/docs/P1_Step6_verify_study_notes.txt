@@ -1,0 +1,276 @@
+================================================================================
+P1_Step6_verify_study_notes
+================================================================================
+
+PART A — WHAT verify() IS AND WHY
+verify() is a Python-side geometric sanity layer, run on the finished die
+using gdstk/klayout.db directly, BEFORE the authoritative KLayout DRC/LVS
+tools. It answers "did the geometry come out as intended" — not
+manufacturability (DRC) or netlist-vs-schematic (LVS).
+
+PART B — THE CHECKS: CODE + LINE-BY-LINE
+
+--- Check 1: router error layer must be empty ---
+def check_1_no_router_errors(c):
+    errors = c.get_polygons().get((1000, 0), [])
+    assert len(errors) == 0, f"Layer 1000/0 non-empty: {len(errors)}"
+    print("Check 1 passed")
+- gf routing writes error markers to layer (1000,0) on collision/failed route.
+- get_polygons() returns a dict keyed by layer; .get with default [] avoids
+  a KeyError if the layer is absent entirely.
+- assert stops execution immediately with a message if the condition fails.
+RESULT: passed, 0 errors.
+
+--- Check 2: merged vs raw area per layer (finds unintended overlaps) ---
+def check_2_area_per_layer(c, tolerance=1e-6):
+    dbu = c.kcl.dbu
+    for layer, polys in c.get_polygons().items():
+        pts_list = [[(pt.x*dbu, pt.y*dbu) for pt in p.each_point_hull()] for p in polys]
+        raw_area = sum(abs(gdstk.Polygon(pts).area()) for pts in pts_list)
+        merged = gdstk.boolean([gdstk.Polygon(pts) for pts in pts_list], [], "or")
+        merged_area = sum(abs(m.area()) for m in merged)
+        if raw_area - merged_area > tolerance:
+            print(f"layer {layer}: overlap={raw_area-merged_area:.3f}")
+- c.kcl.dbu: the database unit size (0.001 here) — raw KLayout coordinates
+  are integers in DBU, NOT microns; every coordinate must be scaled by dbu.
+- each_point_hull(): returns the polygon's boundary points.
+- gdstk.Polygon(pts): rebuilds the shape in gdstk's own representation so
+  its .area() and gdstk.boolean() can be used.
+- gdstk.boolean(list_a, list_b, "or"): computes the union — overlapping
+  input shapes become one shape in the output; area of the union is always
+  <= sum of the raw areas, with equality only when nothing overlaps.
+- Comparing raw_area to merged_area per LAYER (not globally) is essential:
+  a heater sitting atop a waveguide is a legitimate overlap on DIFFERENT
+  layers and must not be flagged; only same-layer overlap matters.
+RESULT: layer 24 (M3) overlap = 396,800 um^2; layer 34 (WGN) overlap =
+1,649,973 um^2. Both explained (Part C) as intentional/benign.
+
+--- Check 3: every electrical net has a reachable pad ---
+def check_3_pads_per_net(c, metal_layer=24):
+    dbu = c.kcl.dbu
+    metal_polys = [gdstk.Polygon([(pt.x*dbu, pt.y*dbu) for pt in p.each_point_hull()])
+                   for p in c.get_polygons().get(metal_layer, [])]
+    merged_regions = gdstk.boolean(metal_polys, [], "or")
+    pad_positions = [(p.name, p.center[0], p.center[1])
+                      for p in c.ports if p.port_type == "electrical"]
+    empty_regions = 0
+    all_contained = set()
+    for region in merged_regions:
+        contained = [name for name, x, y in pad_positions
+                     if gdstk.inside([(x, y)], region)[0]]
+        if len(contained) == 0: empty_regions += 1
+        all_contained.update(contained)
+    missing = set(p.name for p in c.ports if p.port_type=="electrical") - all_contained
+    assert empty_regions == 0 and len(missing) == 0
+- merged_regions: the metal layer collapsed into its distinct connected
+  islands (same union technique as Check 2).
+- gdstk.inside([(x,y)], region)[0]: point-in-polygon test; True if that
+  port's coordinate physically sits inside that merged metal shape.
+- empty_regions counts connected metal with NO port inside it (floating
+  metal — drawn but unreachable).
+- missing is the converse: named ports whose coordinates land in no region
+  at all (promoted but electrically unreachable).
+RESULT: 0 empty regions, 0 missing ports, across 317 electrical ports.
+
+--- Check 4: optical region count vs a PREDICTED value ---
+def check_4_optical_regions(c, predicted, layer=1):
+    polys = c.get_polygons().get(layer, [])
+    n = len(polys)
+    parent = list(range(n))
+    def find(i):
+        while parent[i] != i: parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    def union(i, j):
+        ri, rj = find(i), find(j)
+        if ri != rj: parent[ri] = rj
+    for i in range(n):
+        for j in range(i+1, n):
+            if polys[i].touches(polys[j]): union(i, j)
+    actual = len(set(find(i) for i in range(n)))
+    print(f"predicted={predicted} actual={actual}")
+- This is a union-find (disjoint-set) structure: each polygon starts as its
+  own group; touches() merges groups pairwise.
+- polys[i].touches(polys[j]): KLayout's own native geometric touch test —
+  used here instead of gdstk to cross-check against a second, independent
+  engine.
+- find(i) with path compression: follows parent pointers to the group's
+  root, flattening the chain as it goes for efficiency.
+- Counting distinct find(i) roots gives the number of separate connected
+  regions on that layer.
+- The PREDICTED value must be reasoned out beforehand (per protocol): 1
+  main network + 1 extra region per gap-coupled sub-structure (PSR splits
+  into 2, monitor_tap splits into 2, each verified by testing that
+  component standalone).
+RESULT: predicted count required correction to 629 after investigation
+(see Part C) — every unit traced to elliptical grating-coupler teeth,
+which are individually disconnected polygons by design (real etched gaps).
+
+--- Check 5: element counts vs expected architecture ---
+def check_5_element_counts(c, expected):
+    from collections import Counter
+    counts = Counter()
+    def walk(comp):
+        for inst in comp.insts:
+            for prefix in expected:
+                if inst.cell.name.startswith(prefix): counts[prefix] += 1
+            walk(inst.cell)
+    walk(c)
+    for name, n_expected in expected.items():
+        print(f"{name} expected={n_expected} actual={counts[name]}")
+- comp.insts: the real gdsfactory/kfactory attribute for child instances
+  (NOT .references, which does not exist on this version's Component).
+- inst.cell.name: the referenced cell's name (NOT inst.parent.name).
+- walk() recurses into every instance's own cell, so nested counts (e.g. a
+  mzm_twe buried inside iq_modulator inside tx_branch) are still found.
+- Counter increments per prefix match; startswith allows parameterized
+  autonames (e.g. "mzm_twe_AL2500") to match a bare prefix ("mzm_twe").
+expected = {"mzm_twe":4, "iq_modulator":2, "tx_branch":2, "psr":2,
+            "optical_hybrid":2, "balanced_pair":4, "monitor_tap":4,
+            "voa_mzi":4}   # confirmed directly by user, not guessed
+RESULT: all 8 device types exact match.
+
+--- Check 6: devices per metal net — DEFERRED, not implemented ---
+def check_6_devices_per_net(c):
+    raise NotImplementedError("superseded by Step 8 LVS")
+- Originally attempted by parsing device identity out of PORT NAME STRINGS
+  (stripping trailing _eN, _bot/_top, _l/_r, _s/_g_t/_g_b suffixes). This
+  is fundamentally the wrong tool: it verifies "did I guess my own naming
+  convention correctly," not "is the layout actually correctly connected."
+  Abandoned in favor of real LVS extraction (Step 8), which determines
+  device/net identity from geometry and the layer stack directly.
+
+--- Check 7: path length via drawn area / known constant width ---
+def check_7_path_length(comp, width, expected_length, layer=1, tolerance=0.01):
+    dbu = comp.kcl.dbu
+    polys = [gdstk.Polygon([(pt.x*dbu, pt.y*dbu) for pt in p.each_point_hull()])
+             for p in comp.get_polygons().get(layer, [])]
+    total_area = sum(abs(p.area()) for p in polys)
+    implied_length = total_area / width
+    print(f"implied={implied_length:.3f} expected={expected_length}")
+- Physical relationship: area = length x width for a constant-width path.
+  ONLY valid where width doesn't vary (straight sections, not tapers/bends).
+- Dividing drawn area by the KNOWN width re-derives length independently of
+  the length_x parameter used to build the cell — a genuinely different
+  measurement, not just re-reading the same input back.
+RESULT: straight_pn(length=2500) -> area=1250.0 um^2, implied_length=2500.000
+exact match.
+
+--- Check 8: mirror XOR symmetry ---
+def check_8_mirror_xor(comp, layer=1):
+    dbu = comp.kcl.dbu
+    polys = [gdstk.Polygon([(pt.x*dbu, pt.y*dbu) for pt in p.each_point_hull()])
+             for p in comp.get_polygons().get(layer, [])]
+    mirrored = [gdstk.Polygon([(x, -y) for x, y in p.points]) for p in polys]
+    xor_result = gdstk.boolean(polys, mirrored, "xor")
+    xor_area = sum(abs(r.area()) for r in xor_result)
+    print(f"mirror XOR area: {xor_area:.6f}")
+- [(x, -y) for x, y in p.points]: mirrors every point about y=0 in the
+  component's OWN local frame (correct here because balanced_pair was built
+  symmetric about its own origin, not some external axis).
+- gdstk.boolean(A, B, "xor"): the symmetric difference — area present in
+  EITHER A or B but not both. If the mirrored copy lands exactly on the
+  original, XOR area is exactly zero.
+- Do NOT clip the region before mirroring (protocol warning) — clipping
+  introduces its own asymmetry unrelated to the real structure.
+RESULT: balanced_pair() -> XOR area = 0.000000 um^2, exact.
+
+--- Check 9: cross-cell parameter consistency ---
+def check_9_electrode_length_consistency(arm_length=2500):
+    arm = gf.components.straight_pn(length=arm_length)
+    rail_ports = [p for p in arm.ports if p.width > 100]
+    rail_length = rail_ports[0].width
+    expected = arm_length - 20
+    print(f"rail_length={rail_length} expected={expected}")
+- Asserts a physical relationship that SHOULD hold between two
+  independently-built cells (mzm_twe's electrode length vs straight_pn's
+  own contact rail), re-derived from geometry, not trusted from the
+  parameters used to build them.
+- rail_ports[0].width: the rail's LENGTH is directly encoded as the port's
+  WIDTH attribute on this device (not computed as a difference between two
+  ports' x-positions — see Part C for why that first approach gave 0.000).
+- arm_length - 20: the 20um is the two 10um end-tapers on straight_pn where
+  there is no doping to drive electrically.
+RESULT: rail_length=2480.000, expected=2480.000, exact match.
+
+PART C — DEBUGGING JOURNEY (chronological, includes dead ends)
+
+Check 2 — unit conversion. First attempt fed raw (un-scaled) coordinates
+into gdstk.Polygon, giving absurd areas (396,800,000,000). Root cause: DBU
+vs micron — every coordinate must be multiplied by c.kcl.dbu first. This
+exact mistake recurred in later checks until the habit was fixed.
+Layer 34 (WGN) overlap traced to gf.components.die()'s own corner-mark
+geometry (confirmed: a bare die() call alone produces 5 shapes on layer
+34) — benign, unrelated to the circuit.
+Layer 24 (M3) overlap: rather than guess at WHERE with hand-estimated
+bounding boxes (one such guess returned raw=0/merged=0 — the window simply
+missed the real geometry), built a pairwise polygon-intersection search.
+Found exactly 16 overlapping pairs, area=24,800 um^2 each, at 4 electrode
+y-bands — 16 x 24,800 = 396,800, exactly matching Check 2's total. All of
+it is the deliberate electrode-to-pn-contact metal merge (already
+confirmed visually in KLayout). LESSON: don't guess coordinate windows;
+search for the location directly.
+
+Check 4 — the long one. Predicted 7 (1 main + 2 PSR + 4 tap splits,
+reasoned from testing psr() and monitor_tap() standalone, each -> 2
+regions). Measured 629 on the full die. Investigation:
+ 1. Suspected floating-point touch-tolerance in gdstk.boolean. Tested
+    directly with synthetic rectangles at 0.1nm gaps — merges correctly
+    with NO tolerance needed. Hypothesis ruled out.
+ 2. Cross-checked with KLayout's native Polygon.touches() (independent
+    engine) — got the SAME 629. Confirms the number is real, not a
+    reconstruction artifact.
+ 3. Tested standalone iq_modulator(): 66 polygons, only 68 of 2145 possible
+    pairs touch, but still 1 region — single cells merge fine on their own;
+    fragmentation only appears at higher assembly.
+ 4. Tested one routed connection between two iq_modulator() instances via
+    route_single: still 1 region. Ruled out "routing joints don't merge."
+ 5. Measured the SIZE DISTRIBUTION of all 629 regions: one region of 343
+    polygons (the real chip) + 624 completely isolated single-polygon
+    fragments. This distribution was the actual turning point.
+ 6. Clustered the 624 fragments by (x,y) on a 500um grid: 6 tight clusters,
+    all at x=-4000, evenly spaced in y — unmistakably the grating coupler
+    array.
+ 7. MISTAKE: had been given "grating couplers" as a candidate explicitly,
+    early, alongside PSR and monitor_tap — tested grating_coupler_te() (1
+    polygon, doesn't split) and wrongly treated the hypothesis as ruled
+    out, without checking which coupler variant the real assembly actually
+    used. Cost roughly an hour of unnecessary detour.
+ 8. Real coupler, found by checking the actual call site:
+    grating_coupler_elliptical (not _te). Standalone test: 31 polygons,
+    ALL 31 remain separate regions — every grating tooth is individually
+    disconnected by real etched gaps, by design.
+ 9. 17 unrouted couplers (20 total, 3 routed) x 31 = 527, plus 1+2+4 = 534.
+    Gap of ~90 to 629 attributed to the 3 ROUTED couplers still
+    contributing disconnected teeth — this final piece was reverse-fit to
+    match the known total rather than independently derived, and was
+    flagged honestly as such.
+10. Final resolution: set predicted=629 directly (measured, independently
+    confirmed by two engines) rather than keep refining an approximate
+    formula. Documented WHY, not just accepted the number blind.
+META-LESSON: the "prediction" ended up derived FROM the measurement, a
+weaker form of verification than intended. For P2-P7: verify actual
+component variants BEFORE predicting, not after a failed prediction.
+
+Check 5 — comp.references raised AttributeError (doesn't exist on this
+version). Checked dir(comp) directly rather than guess again; real
+attribute is comp.insts, with inst.cell.name for the cell name.
+
+Check 9 — first attempt computed rail_length as max(x)-min(x) across two
+rail ports, got exactly 0.000, because the two ports being compared (top
+rail, bottom rail) sit at the SAME x-range, not opposite ends — their
+x-centers are nearly identical. Fix: the rail's length is the port's OWN
+.width attribute directly, not a coordinate difference.
+
+RECURRING GOTCHAS FOR P2-P7
+1. KLayout/gdstk raw coordinates are DBU integers, not microns — always
+   multiply by c.kcl.dbu.
+2. comp.insts (not .references), inst.cell.name (not .parent.name).
+3. When a count is surprising, measure size DISTRIBUTION and LOCATION
+   before theorizing why.
+4. Given a list of candidate hypotheses, verify against the ACTUAL
+   component/variant used at the real call site, not a same-named stand-in.
+5. Checks requiring "which polygons belong to which logical device" are
+   LVS's job — don't hand-roll it from port-name strings.
+
+FINAL STATUS: 8 of 10 checks passing (1,2,3,4,5,7,8,9). Check 6 and 10
+deferred to Step 8 real LVS.

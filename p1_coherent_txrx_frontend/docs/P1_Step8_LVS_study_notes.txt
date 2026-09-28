@@ -1,0 +1,199 @@
+================================================================================
+P1_Step8_LVS_study_notes
+================================================================================
+
+PART A — WHAT LVS IS HERE
+Real netlist extraction from geometry, using the layer/via stack to
+determine which shapes are electrically joined — independent of anything
+declared in cells.py. Compares against design intent to check the layout
+actually implements what the code claims.
+
+PART B — CODE + LINE-BY-LINE, IN THE ORDER RUN
+
+--- 8.1: materialize the technology file ---
+import gdsfactory as gf, pathlib
+gf.gpdk.PDK.activate()
+tech_dir = pathlib.Path("<abs path>/klayout_tech")
+tech_dir.mkdir(parents=True, exist_ok=True)
+pdk = gf.get_active_pdk()
+pdk.klayout_technology.write_tech(tech_dir)
+- KEY DISCOVERY, made by inspecting get_l2n's signature BEFORE writing
+  anything: get_l2n accepts klayout_tech_path=None, and if omitted,
+  auto-generates one from exactly this same write_tech() call. This meant
+  the "hand-write a KLayout technology file from scratch" task (originally
+  planned as the hardest part of Step 8) was unnecessary — the generic PDK
+  ALREADY carries a real connectivity model:
+    pdk.klayout_technology.connectivity =
+      [('NPP','VIAC','M1'), ('PPP','VIAC','M1'),
+       ('M1','VIA1','M2'), ('M2','VIA2','M3')]
+  a genuine doped-contact -> M1 -> M2 -> M3 stack via named vias.
+- write_tech(tech_dir) serializes the PDK's layer map, layer views, layer
+  stack (thicknesses/z-positions), and connectivity list into KLayout's own
+  file formats.
+RESULT: layers.lyp, d25/generic.lyd25, tech.lyt (6,248 bytes) — all
+generated directly from the PDK, nothing hand-authored.
+NOTE for real foundry PDKs: mechanics identical, but the connectivity data
+becomes proprietary/NDA-gated and far more detailed (real via resistances,
+PCM-measured thicknesses); you generally trust it as a black box rather
+than freely inspect it as done here.
+
+--- 8.2: run extraction ---
+from gplugins.klayout.get_netlist import get_l2n
+l2n = get_l2n(gdspath="<abs path to gds>",
+              klayout_tech_path="<abs path to tech.lyt>",
+              include_labels=True)
+netlist = l2n.netlist()
+for circuit in netlist.each_circuit():
+    n_nets = sum(1 for _ in circuit.each_net())
+    print(circuit.name, circuit.pin_count(), n_nets)
+- get_l2n(...) returns a LayoutToNetlist object; .netlist() retrieves the
+  actual Netlist.
+- include_labels=True: GDS text labels (e.g. port names) help identify and
+  name nets, rather than relying purely on anonymous shape geometry.
+- each_circuit(): one Circuit object per CELL in the hierarchy that
+  contains extractable geometry — a properly hierarchical design naturally
+  produces one circuit per cell, all the way down to individual waveguide
+  segments. This is normal, expected behavior, not an error.
+- Circuit has NO net_count() method — count by summing each_net() as an
+  iterator, same idiom as counting each_circuit() itself.
+- circuit.pin_count(): external connection points (ports) on that circuit.
+RESULT: 219 circuits total. Real, sensible per-cell numbers throughout
+(e.g. mzm_child_L2500: pins=5 nets=5; transmitter_YC600_XC100: pins=29
+nets=29). But die_frame_M200 ITSELF never appears in the list, despite
+being confirmed as the file's genuine single top cell.
+
+--- 8.3/8.4: locate and diagnose the missing top-level circuit ---
+import klayout.db as kdb
+layout = kdb.Layout(); layout.read(gds_path)
+top = layout.top_cells()[0]
+print(top.child_instances())                                  # 2
+print(sum(top.shapes(li).size() for li in layout.layer_indexes()))  # 0
+print([inst.cell.name for inst in top.each_inst()])
+    # ['metal_routing', 'die_...die_S5250p694_3199p174...']
+- Drops to klayout.db directly (bypassing gplugins entirely) for
+  unambiguous ground truth about file structure.
+- top.shapes(layer_index).size(), summed across ALL layer indices, counts
+  shapes belonging DIRECTLY to this cell (not its children). Result: 0.
+ROOT CAUSE: die_frame_M200 is a pure container — two child instances
+(metal_routing, and a die() frame component), ZERO shapes of its own at
+its own level. KLayout correctly produces no circuit for a cell with
+nothing to extract from. This is expected tool behavior, not a bug.
+CONSEQUENCE: the die's complete, real netlist lives ONE LEVEL DOWN, inside
+metal_routing (52 nets) — because that's where all actual routing happens;
+die_frame() performs no electrical connection of its own, it only wraps an
+already-complete chip in a cosmetic dicing/label frame.
+
+--- 8.3 continued: why port count vs net count was the wrong comparison ---
+Extracted summary of key circuits:
+  metal_routing               pins=0   nets=52
+  pad_frame_placement_M100    pins=116 nets=116
+  optical_assembly_VO500      pins=52  nets=53
+  transmitter_YC600_XC100     pins=29  nets=29
+  receiver_YS200_XS200        pins=25  nets=25
+None matches the die's total PORT count (345 = 317 electrical + 28
+optical, from verify()'s survey). CORRECTED UNDERSTANDING: port count and
+net count are genuinely different quantities — multiple ports can
+legitimately share one net (e.g. the shared VOA heater ground-return net,
+built deliberately in Step 4/5: two VOA heaters' grounds tied to ONE
+shared pad rather than each getting an independent one). Comparing total
+port count against any single circuit's net count compared the wrong two
+numbers from the start, independent of the empty-top-cell finding.
+Rejected fix: drawing a meaningless dummy shape inside die_frame() just to
+force top.is_empty() false — would satisfy the tool mechanically with no
+real connectivity meaning.
+
+--- 8.5: declared status ---
+STATUS: "LVS-lite by geometric containment" (retrograde protocol §5's
+explicit fallback for exactly this situation — extraction genuinely
+succeeds but doesn't resolve to one flat top-level netlist comparable to a
+simple expected-count number).
+Formal record entry:
+"Extraction succeeded across the full 219-circuit hierarchy using the
+PDK's own connectivity model. die_frame_M200 produces no circuit because
+it contains no shapes at its own level (a pure container); the complete
+electrical netlist resides in metal_routing (52 nets). Net-count
+comparison against total port count was invalid regardless, since ports
+and nets are different quantities. Connectivity confidence rests on this
+successful extraction plus verify() Checks 1-5, 7-9 and DRC's clean M3
+result."
+Deferred explicitly to post-project: (1) whether a different top-cell
+convention would let a thin wrapper still receive a circuit entry — worth
+resolving before P3's much deeper 8x8-switch hierarchy; (2) an
+independently-derived expected LOGICAL net count for metal_routing's 52,
+completing what Check 10 was meant to verify.
+
+PART C — DEBUGGING JOURNEY
+
+Multi-circuit error: netlist.top_circuit() raised "Netlist contains more
+than a single top circuit" — top_circuit() requires exactly one parentless
+circuit. First circuit printed was a VIA's own internal cell name,
+suggesting (a reasonable but ultimately incomplete guess) that vias were
+being treated as independent top-level circuits.
+
+Full 219-circuit listing requested: revealed the REAL, much more mundane
+picture — every cell in the hierarchy legitimately gets its own circuit;
+this is normal. The actual anomaly, once properly read, was narrower:
+die_frame_M200 itself absent from the list.
+
+Contamination dead end (separate from the eventual root cause): a
+name-collision warning during a fresh top_cells() check ("Renaming
+Unnamed_1593 ... would cause it to be named the same as: die_frame_M200")
+plus a direct top-cell count of 37 (not 1) — with the extra 36 being
+individually-recognizable STANDALONE TEST components built throughout many
+earlier sessions (a specific 100x100/street-width-10 test die() from Step
+6's WGN investigation, balanced_pair_S30, etc.). ROOT CAUSE: gdsfactory/
+kfactory caches every component ever built in a session's shared library;
+across many sessions of standalone "inspect before building" testing (good
+practice, established from Step 4 onward), the kernel that eventually
+wrote the original final_P1_DPIQ.gds had accumulated dozens of orphaned
+test components, and .write_gds() apparently wrote the ENTIRE accumulated
+library, not just die_frame()'s own reference tree. FIX: re-export from a
+genuinely fresh, single-purpose Python process
+(`python -c "from ...cells import die_frame; die_frame().write_gds(...)"`)
+importing/building nothing else. Confirmed: exactly 1 top cell on the
+clean file. This validated the clean-process-run discipline established
+since Step 0, now shown to matter for FINAL EXPORTS specifically, not only
+mid-build sanity checks.
+
+IMPORTANT: fixing the contamination did NOT fix the missing-circuit issue
+— re-ran extraction on the clean file, still 219 circuits, die_frame_M200
+still absent. These were two SEPARATE problems that initially looked like
+they might be the same thing. The real root cause (empty top-level shape
+count) was only found afterward, by dropping to klayout.db directly rather
+than continuing to debug at the gplugins/get_l2n wrapper level.
+
+Explicit discussion on whether declaring LVS-lite status was "cutting a
+corner": concluded no — a corner-cut would mean declaring LVS passed
+WITHOUT running real extraction. What happened was the opposite: real
+extraction ran successfully across the full hierarchy; the one open
+question is narrow and explicitly named rather than hidden. Test applied:
+"can you write an honest sentence about what was verified and what remains
+open?" — yes, cleanly, which is the actual test for a genuine partial
+result versus a corner-cut.
+
+RECURRING GOTCHAS FOR P2-P7
+1. Check gf.get_active_pdk().klayout_technology FIRST — it may already
+   carry a complete, real connectivity model via write_tech(), before
+   assuming a technology file must be hand-authored.
+2. netlist.top_circuit() requires exactly one parentless circuit; a
+   RuntimeError here needs each_circuit() investigation, not an assumption
+   the layout is broken.
+3. Circuit has no net_count() — use sum(1 for _ in circuit.each_net()).
+4. A cell can be the genuine single top_cells()[0] and still produce no
+   LVS circuit, if it has zero shapes of its own (only child instances).
+   Confirm via klayout.db: sum(top.shapes(li).size() for li in
+   layout.layer_indexes()).
+5. Port count and net count are NEVER directly comparable — shared-return
+   nets make total ports != total nets by design.
+6. Long-running notebook sessions contaminate FINAL exports with every
+   orphaned standalone test component ever built in that kernel. Any file
+   meant as a final deliverable must be written from a fresh, single-
+   purpose process.
+7. When a gplugins-level wrapper result is confusing, drop to klayout.db
+   directly for unambiguous ground truth about file structure.
+
+FINAL STATUS: tech.lyt + layers.lyp + generic.lyd25 at
+src/klayout_tech/. Corrected GDS at gds/final_P1_DPIQ.gds (single top
+cell, confirmed). 219-circuit extraction succeeded. Status: LVS-lite by
+geometric containment. Runnable via lvs.py. Two items deferred to
+post-project study.

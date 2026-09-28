@@ -1,0 +1,164 @@
+================================================================================
+P1_Step7_DRC_study_notes
+================================================================================
+
+PART A — WHAT DRC IS AND THE TOOL LAYERING
+gplugins is a SEPARATE package from gdsfactory (own pip dependency). Its
+gplugins.klayout.drc submodule does NOT run DRC itself — it WRITES a
+.lydrc macro (KLayout's Ruby DSL, embedded as XML). Actual checking is done
+by the standalone KLayout application (klayout_app.exe), invoked as a
+subprocess. Layering: gdsfactory (build) -> gplugins (translate) ->
+KLayout (real engine, separate compiled app).
+
+PART B — CODE + LINE-BY-LINE, IN THE ORDER RUN
+
+--- 7.1: write the rules deck ---
+from gplugins.klayout.drc import write_drc
+from gdsfactory.gpdk import LAYER
+
+rules = [
+    write_drc.check_width(value=0.15, layer="WG"),
+    write_drc.check_space(value=0.15, layer="WG"),
+    write_drc.check_width(value=1.0, layer="M3"),
+    write_drc.check_space(value=1.5, layer="M3"),
+]
+deck_path = write_drc.write_drc_deck_macro(
+    rules=rules, layers=LAYER, name="p1_generic_drc",
+    filepath="<absolute path>/p1_generic_drc.lydrc",
+)
+- check_width(value, layer, angle_limit=90.0) -> str: returns one rule
+  line, e.g. "WG.width(0.15, angle_limit(90.0)).output(...)".
+- check_space(...): same shape, minimum spacing between separate shapes.
+- write_drc_deck_macro(rules, layers, name, filepath, ...): assembles all
+  rule strings plus, CRITICALLY, layer declarations from `layers=` (each
+  entry becomes a line like "WG = input(1, 0)") into one .lydrc file.
+  Omitting layers= silently produces NO declarations at all — the deck
+  then fails at RUN time, not write time, with "uninitialized constant".
+- Generated deck by default has NO source()/report(...,$output) wiring —
+  it is written for KLayout's INTERACTIVE GUI workflow (c.show(), then
+  press the deck's shortcut inside the running GUI; violations show in the
+  Marker Browser). For headless/batch use, two lines must be hand-patched
+  into the generated <text> block:
+    source($input)
+    report("p1_generic_drc DRC", $output)
+  ($input / $output are Ruby globals populated by KLayout's -rd flags.)
+
+--- 7.2: run it against the die ---
+klayout_app.exe -b -r p1_generic_drc.lydrc \
+    -rd input=<abs path to final_P1_DPIQ.gds> \
+    -rd output=<abs path to p1_drc_results.rdb> \
+    > drc_run.txt 2>&1
+- -b: batch mode (no GUI). -r <file>: run this script.
+- -rd name=value: sets a Ruby global $name inside the script; useless
+  unless the script text itself references $name (see the patched lines
+  above).
+- klayout_app.exe is a Qt GUI-subsystem binary: with no explicit
+  redirection it prints NOTHING to the console even on success, exit code
+  0 either way — redirection to a file is mandatory to see real output.
+- Relative paths for -rd output=... resolve relative to the INPUT gds's
+  folder, not the terminal cwd — use absolute paths for both input and
+  output to avoid silent path-duplication.
+RESULT on success: file contains only "run time 1.217 seconds" (the
+script's own print statement) — silence otherwise means success.
+
+--- 7.3: triage the findings ---
+from gplugins.klayout.drc import count_drc
+results = count_drc.count_drc(rdb_path="<abs path>/p1_drc_results.rdb")
+- Reads the .rdb via klayout.rdb.ReportDatabase internally.
+- Returns dict[str,int]: rule name -> violation count. A rule with ZERO
+  violations does not appear as a key at all.
+RESULT: {'WG width 0.15um': 1, 'total': 1} — one violation; M3 width and
+M3 space rules absent entirely (zero metal-layer violations).
+
+Locating the one violation (count_drc gives count only, not location):
+import klayout.rdb as rdb
+db = rdb.ReportDatabase(); db.load(rdb_path)
+for item in db.each_item():
+    cat = db.category_by_id(item.category_id())
+    print(cat.name(), db.cell_by_id(item.cell_id()).name())
+    for v in item.each_value(): print(v.to_s())
+- each_item()/each_value(): walks individual violation markers and their
+  geometric edge-pair coordinates directly.
+RESULT: located at x=-3864, y=-1479.6 (southwest corner, near the grating
+coupler array). Measuring the actual polygon there (checked directly, not
+guessed): a normal 40x50um shape — identified, then visually confirmed via
+a KLayout screenshot, as the letter "Q" of the "P1_DPIQ" die label, drawn
+on BOTH WG and WGN layers by gf.components.die()'s text rendering. The
+letter's descender stroke narrows below 0.15um at one point along its
+curve — an ordinary consequence of rendering small text as GDS polygons.
+
+--- 7.4: fix or document ---
+DECISION: accept, do not alter geometry. Formal finding written into the
+project record:
+"One DRC violation: WG width 0.15um, in die_frame_M200, at the 'Q' of the
+die label (layer 1/WG). Cosmetic label text, not part of the circuit, does
+not affect device performance. Accepted without correction."
+
+PART C — DEBUGGING JOURNEY
+
+Finding the KLayout binary: `where klayout` found nothing (not on PATH).
+Guessed Program Files — wrong. Real location, found via Start Menu shortcut
+Properties -> Target: C:\Users\tuhin\AppData\Roaming\KLayout\klayout_app.exe
+(a per-user AppData install, not Program Files).
+
+Silent binary: `-h` and `-b -v` produced no console text at all, exit code
+0 either way — genuinely ambiguous success/failure. Resolved only by
+explicit redirection (`> output.txt 2>&1`, then `type output.txt`) — a
+one-line Ruby test script confirmed batch execution genuinely works once
+output is captured to a file.
+
+Missing WG layer declaration, three-part detour:
+ 1. First write_drc_deck_macro call omitted layers=LAYER entirely -> no
+    layer lines at all in the deck -> later run-time error "uninitialized
+    constant DRC::DRCEngine::WG". Fixed by adding layers=LAYER.
+ 2. After that fix, WG STILL appeared missing when the file was re-read.
+    Chased this into LAYER's actual type (an aenum class, not plain tuple
+    attributes — hasattr/getattr against a raw tuple silently fails to
+    match an enum member), then into write_drc.py's own source
+    (write_layer_definition doing str(layer)/tuple(layer)), then tested
+    that function in ISOLATION and found it correctly produces
+    'WG = input(1, 0)' among 47 lines — the function was never broken.
+ 3. REAL explanation: the file being read was STALE — an old copy written
+    before layers=LAYER was added, sitting at the same path due to a
+    working-directory mismatch (see below), never actually overwritten by
+    the "successful" write. Deleting and regenerating fresh immediately
+    showed WG correctly present.
+ LESSON: the correct first move when isolated-tested-correct code doesn't
+ match what's on disk is "is this file actually fresh?" (delete +
+ regenerate), before theorizing about library internals.
+
+Working-directory / path duplication (recurring theme): the Jupyter kernel
+had its OWN cwd fixed at start, based on the .ipynb's own folder
+(.../notebooks/), independent of the terminal. Relative filepath=
+arguments were silently resolving there, producing files nested at
+notebooks/p1_coherent_txrx_frontend/src/... rather than the intended
+p1_coherent_txrx_frontend/src/.... Adopted fix: absolute paths everywhere
+in notebook file-writing cells (user's explicit preference over
+os.chdir()).
+
+Batch-mode source/report wiring not obvious from official docs: gdsfactory's
+own training notebook only demonstrates the INTERACTIVE GUI workflow
+(c.show() + press shortcut inside KLayout). The source($input)/
+report(...,$output) pattern for headless use was found via a KLayout
+user-forum reference (web search), not the official docs.
+
+RECURRING GOTCHAS FOR P2-P7
+1. gplugins submodules are empty at package level — use
+   pkgutil.iter_modules(pkg.__path__) to find real names, then
+   inspect.signature/getsource before writing code against them.
+2. write_drc_deck_macro REQUIRES layers=LAYER or layer lines are silently
+   omitted (fails later, not immediately).
+3. Generated deck needs manual source($input)/report(name,$output)
+   patching for headless/batch use — it is GUI-workflow-oriented by
+   default.
+4. klayout_app.exe on Windows: ALWAYS redirect stdout/stderr to a file;
+   never trust silent + exit-0 as confirmation.
+5. -rd values: use absolute paths for both input and output.
+6. Notebook kernel cwd is fixed at the .ipynb's own location — prefer
+   absolute paths in file-writing cells.
+7. If tested-correct isolated code disagrees with a file on disk, check
+   staleness (delete + regenerate) before deeper theorizing.
+
+FINAL STATUS: deck at src/p1_generic_drc.lydrc, results at
+src/p1_drc_results.rdb. 1 violation (die label text), documented and
+accepted. 0 violations on any M3 rule. Runnable via drc.py.
