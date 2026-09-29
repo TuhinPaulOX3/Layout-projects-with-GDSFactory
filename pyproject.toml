@@ -1,0 +1,17 @@
+[project]
+name = "photonic-layout-portfolio"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "shared",
+    "p1_coherent_txrx_frontend",
+    "p1_coherent_txrx_frontend.src",
+    "p2_wdm4_transceiver",
+    "p2_wdm4_transceiver.src",
+]
