@@ -5,4 +5,5 @@ build/
 .DS_Store
 
 gds/*.gds
-!gds/final_*.gds
+!gds/final_*.gds.~lock.*
+.~lock.*
