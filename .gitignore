@@ -7,3 +7,4 @@ build/
 gds/*.gds
 !gds/final_*.gds.~lock.*
 .~lock.*
+*.egg-info/
