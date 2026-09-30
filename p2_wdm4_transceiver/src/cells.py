@@ -1,0 +1,155 @@
+
+# Cell 1 Inspecting generic foundry components
+import inspect
+import gdsfactory as gf
+
+gf.gpdk.PDK.activate()
+
+targets = ["coupler",   "mmi1x2",    "straight_pn",   "straight_heater_metal",
+           "ge_detector_straight_si_contacts",  "edge_coupler_silicon", "edge_coupler_array",
+           "terminator", "via_stack_heater_m3",]
+
+for name in targets:
+    try:
+        f = getattr(gf.components, name)
+        sig = inspect.signature(f)
+        print(f"--- {name} ---")
+        print(sig)
+        print()
+    except AttributeError:
+        print(f"--- {name} --- NOT FOUND")
+        print()
+
+
+
+
+
+
+
+# Cell 2 Mode Analysis with femwell for Si wg with width 0.4 nm @1310 nm
+import numpy as np
+
+def n_si(lam):
+    """ Refractive index of crystalline silicon Salzberg-Villa Sellmeier. lam in um."""
+    l2 = lam**2
+    return np.sqrt(11.6858 + 0.939816 / l2 + 0.00810461 * l2 / (l2 - 1.1071))
+
+def n_sio2(lam):
+    """ Refractive index of crystalline silicon Salzberg-Villa Sellmeier. lam in um."""
+    l2 = lam**2
+    n2 = (1
+          + 0.6961663 * l2 / (l2 - 0.0684043**2)
+          + 0.4079426 * l2 / (l2 - 0.1162414**2)
+          + 0.8974794 * l2 / (l2 - 9.896161**2))
+    return np.sqrt(n2)
+
+import skfem
+
+def graded(a, b, n, dense_at):
+    """n points from a to b, clustered toward one end ('start' or 'end')."""
+    t = np.linspace(0, 1, n)
+    # raising t to a power > 1 squashes points toward 0.
+    # to get the mirror image, apply the same squash to 1-t, then flip back.
+    t = t**1.6 if dense_at == "start" else 1 - (1 - t)**1.6
+    return a + (b - a) * t
+
+
+def build_mesh(w, h=0.22, pad_x=1.6, pad_y=1.4):
+    xc = np.concatenate([
+        graded(-pad_x - w/2, -w/2, 26, "end")[:-1],  # drop its last point (-w/2)
+        np.linspace(-w/2, w/2, 61),                 # keeps both its own endpoints
+        graded(w/2, pad_x + w/2, 26, "start")[1:],  # drop its first point (w/2)
+
+    ])
+    yc = np.concatenate([
+        graded(-pad_y, 0, 26, "end")[:-1],
+        np.linspace(0, h, 25),
+        graded(h, h+pad_y, 26, "start")[1:],
+
+    ])
+    return skfem.MeshTri.init_tensor(xc, yc)
+
+mesh = build_mesh(0.400, 0.220)
+# print(mesh.p.shape)
+# print(mesh.t.shape)
+
+from skfem import Basis, ElementTriP0
+
+from skfem import ElementTriP1
+from femwell.maxwell.waveguide import compute_modes
+
+def solve(w, h, lam, num_modes=2):
+    mesh = build_mesh(w, h)
+
+    triangle_corner_indices = mesh.t
+    triangle_corner_coords = mesh.p[:, triangle_corner_indices]
+    centroids = triangle_corner_coords.mean(axis=1)
+    cx, cy = centroids[0], centroids[1]
+
+    be = Basis(mesh, ElementTriP0())
+    eps = be.zeros(dtype=complex)
+    core = (np.abs(cx) <= w/2) & (cy >= 0.0) & (cy <= h)
+    eps[:] = n_sio2(lam)**2
+    eps[core] = n_si(lam)**2
+
+    modes = compute_modes(be, eps, wavelength=lam, num_modes=num_modes,
+                          order=1, n_guess=n_si(lam))
+    return sorted([float(np.real(m.n_eff)) for m in modes], reverse=True)
+
+
+# print(solve(0.500, 0.220, 1.55))   # expect ~2.4452, validation case
+# print(solve(0.400, 0.220, 1.301))  # expect ~2.5692, our O-band target
+
+def group_index(w, h, lam0, dl=0.010):
+    ne_minus = solve(w, h, lam0 - dl, num_modes=1)[0]
+    ne_0     = solve(w, h, lam0,      num_modes=1)[0]
+    ne_plus  = solve(w, h, lam0 + dl, num_modes=1)[0]
+
+    dn_dlam = (ne_plus - ne_minus) / (2 * dl)
+    ng = ne_0 - lam0 * dn_dlam
+    return ne_0, ng
+
+print(group_index(0.500, 0.220, 1.55))     # expect n_g ~ 4.2, literature consensus
+print(group_index(0.400, 0.220, 1.301))    # the number lattice_stage needs
+
+
+
+
+
+# Cell 3 Defining and registering a new cross section
+pdk = gf.get_active_pdk()
+
+from gdsfactory.cross_section import xsection
+@xsection
+def strip_ob(
+    width:float = 0.4, 
+    radius:float=10, 
+    radius_min:float=5,
+    **kwargs,
+) -> gf.CrossSection:
+    return gf.cross_section.strip(width=width, radius=radius, radius_min=radius_min)
+
+
+pdk.cross_sections["strip_ob"] =  strip_ob    # registration side
+
+
+from functools import partial
+@xsection
+def strip_heater_ob(
+    width:float = 0.4,
+    radius:float = 10,
+    min_radius:float = 5,
+) -> gf.CrossSection:
+    return gf.cross_section.strip_heater_metal(width=width, radius=radius, radius_min=min_radius)
+    
+pdk.cross_sections["strip_heater_ob"] = strip_heater_ob
+
+heater_ob = partial(gf.components.straight_heater_metal,
+                    cross_section="strip_ob",
+                    cross_section_waveguide_heater="strip_heater_ob")
+
+xs = gf.get_cross_section("strip_ob")
+print(xs.name, xs.width, xs.radius, xs.radius_min)
+
+xs2 = gf.get_cross_section("strip_heater_ob")
+print(xs2.name, xs2.width, xs2.radius)
