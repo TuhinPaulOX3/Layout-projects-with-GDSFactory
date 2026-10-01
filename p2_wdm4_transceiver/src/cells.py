@@ -1,5 +1,6 @@
 
-# Cell 1 Inspecting generic foundry components
+# Cell 0 Inspecting generic foundry components
+
 import inspect
 import gdsfactory as gf
 
@@ -20,13 +21,25 @@ for name in targets:
         print(f"--- {name} --- NOT FOUND")
         print()
 
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
 
+# Cell 1 Design Parameters
 
+WL_CENTER     = 1.301  # um
+CHANNELS      = (1.271, 1.291, 1.311, 1.331) # um
+CH_SPACING    = 0.020  # um
+CORE_WIDTH    = 0.400  # um
+BEND_RADIUS   = 10.0   # um
+RADIUS_MIN    = 5.0    # um
+FIBER_PITCH   = 127.0  # um
+PROBE_PITCH   = 150.0  # um
+DC_PITCH      = 100.0  # um
 
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
 
-
-
-# Cell 2 Mode Analysis with femwell for Si wg with width 0.4 nm @1310 nm
+# Cell 2 Mode Analysis with femwell for Si wg with width 0.4 nm @1301 nm
 import numpy as np
 
 def n_si(lam):
@@ -109,16 +122,17 @@ def group_index(w, h, lam0, dl=0.010):
     ng = ne_0 - lam0 * dn_dlam
     return ne_0, ng
 
-print(group_index(0.500, 0.220, 1.55))     # expect n_g ~ 4.2, literature consensus
-print(group_index(0.400, 0.220, 1.301))    # the number lattice_stage needs
+N_G = group_index(0.400, 0.220, 1.301)[1]
 
-
-
-
+# FSR = (Wavelength)^2/(group_index * delta_l)
+def delta_l(fsr, wl = WL_CENTER, n_g=N_G):
+    """Path imbalance for a target FSR. All lengths in micrometers"""
+    return wl**2/(n_g*fsr)
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
 
 # Cell 3 Defining and registering a new cross section
 pdk = gf.get_active_pdk()
-
 from gdsfactory.cross_section import xsection
 @xsection
 def strip_ob(
@@ -149,7 +163,72 @@ heater_ob = partial(gf.components.straight_heater_metal,
                     cross_section_waveguide_heater="strip_heater_ob")
 
 xs = gf.get_cross_section("strip_ob")
-print(xs.name, xs.width, xs.radius, xs.radius_min)
+# print(xs.name, xs.width, xs.radius, xs.radius_min)
 
 xs2 = gf.get_cross_section("strip_heater_ob")
-print(xs2.name, xs2.width, xs2.radius)
+# print(xs2.name, xs2.width, xs2.radius)
+
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
+
+# Cell 4: Asymmetric MZI (a single stage)
+@gf.cell
+def single_stage(fsr: float = 2*CH_SPACING,
+                 gap:float = 0.2,
+                 coupler_length:float = 20,
+                 radius:float = BEND_RADIUS,
+                 strt_length:float = 10,
+                 ) -> gf.Component:
+
+
+    c = gf.Component()
+    Delta_L = delta_l(fsr)
+    # The two arms of the AMZI
+    P1 = gf.Path()
+    P1 += gf.path.straight(length=strt_length)
+    P1 += gf.path.euler(radius=radius, angle=90)
+    P1 += gf.path.straight(length=Delta_L/2)
+    P1 += gf.path.euler(radius=radius, angle=-90)
+    P1 += gf.path.straight(length=2*strt_length)
+    P1 += gf.path.euler(radius=radius, angle=-90)
+    P1 += gf.path.straight(length=Delta_L/2)
+    P1 += gf.path.euler(radius=radius, angle=90)
+    P1 += gf.path.straight(length=strt_length)
+
+    P2 = gf.Path()
+    P2 += gf.path.straight(length=strt_length)
+    P2 += gf.path.euler(radius=radius, angle=-90)
+    P2 += gf.path.straight(length=0)
+    P2 += gf.path.euler(radius=radius, angle=+90)
+    P2 += gf.path.straight(length=2*strt_length)
+    P2 += gf.path.euler(radius=radius, angle=+90)
+    P2 += gf.path.straight(length=0)
+    P2 += gf.path.euler(radius=radius, angle=-90)
+    P2 += gf.path.straight(length=strt_length)
+
+    imbalance = P1.length() - P2.length()
+    print(imbalance)
+
+    long_arm = gf.path.extrude(P1, cross_section="strip_ob")
+    short_arm = gf.path.extrude(P2, cross_section="strip_ob")
+
+    # The input and the output couplers of the AMZI
+    in_coupler = c << gf.components.coupler(gap=gap, length=coupler_length, cross_section="strip_ob")
+    out_coupler = c << gf.components.coupler(gap=gap, length=coupler_length, cross_section="strip_ob")
+
+    la = c << long_arm
+    sa = c << short_arm
+    la.connect("o1", in_coupler.ports["o3"])
+    sa.connect("o1", in_coupler.ports["o4"])
+    out_coupler.connect("o2", la.ports['o2'])
+
+    c.add_port("o1", port=in_coupler.ports["o1"])
+    c.add_port("o2", port=in_coupler.ports["o2"])
+    c.add_port("o3", port=out_coupler.ports["o3"])
+    c.add_port("o4", port=out_coupler.ports["o4"])
+
+    return c
+
+
+
+
