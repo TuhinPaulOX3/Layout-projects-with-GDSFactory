@@ -207,14 +207,14 @@ def single_stage(fsr: float = 2*CH_SPACING,
     P2 += gf.path.straight(length=strt_length)
 
     imbalance = P1.length() - P2.length()
-    print(imbalance)
+    assert abs(imbalance - Delta_L) < 1e-3, f"imbalance {imbalance} != target {Delta_L}"
 
-    long_arm = gf.path.extrude(P1, cross_section="strip_ob")
-    short_arm = gf.path.extrude(P2, cross_section="strip_ob")
+    long_arm  =  gf.path.extrude(P1, cross_section="strip_heater_ob")
+    short_arm =  gf.path.extrude(P2, cross_section="strip_ob")
 
     # The input and the output couplers of the AMZI
-    in_coupler = c << gf.components.coupler(gap=gap, length=coupler_length, cross_section="strip_ob")
-    out_coupler = c << gf.components.coupler(gap=gap, length=coupler_length, cross_section="strip_ob")
+    in_coupler  = c << gf.components.coupler(gap=gap,  length=coupler_length, cross_section="strip_ob")
+    out_coupler = c << gf.components.coupler(gap=gap,  length=coupler_length, cross_section="strip_ob")
 
     la = c << long_arm
     sa = c << short_arm
@@ -226,6 +226,8 @@ def single_stage(fsr: float = 2*CH_SPACING,
     c.add_port("o2", port=in_coupler.ports["o2"])
     c.add_port("o3", port=out_coupler.ports["o3"])
     c.add_port("o4", port=out_coupler.ports["o4"])
+    c.add_port("e1", port=la.ports["e1"])
+    c.add_port("e2", port=la.ports["e2"])
 
     return c
 
