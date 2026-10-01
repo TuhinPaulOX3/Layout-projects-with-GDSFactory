@@ -231,6 +231,56 @@ def single_stage(fsr: float = 2*CH_SPACING,
 
     return c
 
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
+
+# Cell 5 Multiplexer/Demultiplexer
+@gf.cell
+def mux_tree() -> gf.Component:
+
+    c = gf.Component()
+
+    # Instantiating
+    interleaver = c << single_stage(fsr=2*CH_SPACING)
+    splitter1   = c << single_stage(fsr=4*CH_SPACING)
+    splitter2   = c << single_stage(fsr=4*CH_SPACING)
+
+    # Placement
+    splitter1.ymin   = splitter2.ymax + 100
+    splitter1.x      = splitter2.x
+    interleaver.xmax = splitter1.xmin - 100
+    interleaver.y    = (splitter1.y + splitter2.y)/2
+
+    # Connection
+    gf.routing.route_bundle(
+        component=c,
+        ports1=[interleaver.ports["o3"], interleaver.ports["o4"]],
+        ports2=[splitter1.ports["o1"], splitter2.ports["o1"]],
+        cross_section="strip_ob",
+        separation=10.0,
+        sort_ports=True,
+    )
+
+    # Terminate the unconnected ports
+    terminator = gf.components.terminator(cross_section_input="strip_ob")
+    t1 = c << terminator
+    t1.connect("o1", splitter1.ports["o2"])
+
+    t2 = c << terminator
+    t2.connect("o1", splitter2.ports["o2"])
+    
+    t3 = c << terminator
+    t3.connect("o1", interleaver.ports["o2"])
+
+    # Exposing the ports
+    c.add_port(name="in", port=interleaver.ports["o1"])
+    c.add_port(name="ch1", port=splitter1.ports["o3"])
+    c.add_port(name="ch2", port=splitter1.ports["o4"])
+    c.add_port(name="ch3", port=splitter2.ports["o3"])
+    c.add_port(name="ch4", port=splitter2.ports["o4"])
+
+    return c
+
 
 
 
