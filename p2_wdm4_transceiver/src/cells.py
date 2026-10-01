@@ -236,7 +236,7 @@ def single_stage(fsr: float = 2*CH_SPACING,
 
 # Cell 5 Multiplexer/Demultiplexer
 @gf.cell
-def mux_tree() -> gf.Component:
+def mux_tree(x_spacing:float=100, y_spacing:float=100) -> gf.Component:
 
     c = gf.Component()
 
@@ -246,9 +246,9 @@ def mux_tree() -> gf.Component:
     splitter2   = c << single_stage(fsr=4*CH_SPACING)
 
     # Placement
-    splitter1.ymin   = splitter2.ymax + 100
+    splitter1.ymin   = splitter2.ymax + y_spacing
     splitter1.x      = splitter2.x
-    interleaver.xmax = splitter1.xmin - 100
+    interleaver.xmax = splitter1.xmin - x_spacing
     interleaver.y    = (splitter1.y + splitter2.y)/2
 
     # Connection
@@ -281,6 +281,67 @@ def mux_tree() -> gf.Component:
 
     return c
 
+#------------------------------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------#
 
+# Cell 6: Single MZM
+@gf.cell
+def mzm_single(x_spacing:float=100, y_spacing:float=100, arm_length:float=2000, heater_length:float=100) -> gf.Component:
+    c = gf.Component()
 
+    # Instantiating all the component cells
+    splitter         =    c << gf.components.mmi1x2(cross_section="strip_ob")
+    combiner         =    c << gf.components.mmi1x2(cross_section="strip_ob")
+    pn_up            =    c << gf.components.straight_pn(length=arm_length)
+    pn_down          =    c << gf.components.straight_pn(length=arm_length)
+    taper_up_left    =    c << gf.components.taper(width1=0.4, width2=0.5, length=10, cross_section="strip_ob")
+    taper_up_right   =    c << gf.components.taper(width1=0.4, width2=0.5, length=10, cross_section="strip_ob")
+    taper_down_left  =    c << gf.components.taper(width1=0.4, width2=0.5, length=10, cross_section="strip_ob")
+    taper_down_right =    c << gf.components.taper(width1=0.4, width2=0.5, length=10, cross_section="strip_ob")
+    heater           =    c << gf.components.straight_heater_metal(length=heater_length, cross_section="strip_ob", cross_section_waveguide_heater="strip_heater_ob",)
+    straight         =    c << gf.components.straight(length=heater.xsize, cross_section="strip_ob")
 
+    # Placing the components relative to one another (1/2)
+    pn_up.x = pn_down.x
+    pn_up.y = pn_down.y + y_spacing
+
+    # Connecting the component cells
+    taper_up_left.connect("o2", pn_up.ports["o1"])
+    taper_up_right.connect("o2", pn_up.ports["o2"])
+    taper_down_left.connect("o2", pn_down.ports["o1"])
+    taper_down_right.connect("o2", pn_down.ports["o2"])
+    heater.connect("o1", taper_up_right.ports["o1"])
+    straight.connect("o1", taper_down_right.ports["o1"])
+
+    # Placing the components relative to one another (2/2)
+    splitter.xmax = taper_up_left.xmin - x_spacing
+    splitter.y = (pn_up.y + pn_down.y)/2
+    combiner.rotate(180)
+    combiner.y = splitter.y
+    combiner.xmin = heater.xmax + x_spacing
+
+    gf.routing.route_bundle(
+            component=c,
+            ports1=[taper_up_left.ports["o1"], taper_down_left.ports["o1"]],
+            ports2=[splitter.ports["o2"], splitter.ports["o3"]],
+            cross_section="strip_ob",
+            separation=10.0,
+            sort_ports=True,
+        )
+
+    gf.routing.route_bundle(
+            component=c,
+            ports1=[heater.ports["o2"], straight.ports["o2"]],
+            ports2=[combiner.ports["o2"], combiner.ports["o3"]],
+            cross_section="strip_ob",
+            separation=10.0,
+            sort_ports=True,
+            )
+
+    c.add_port(name="o1",  port=splitter.ports["o1"])
+    c.add_port(name="o2",  port=combiner.ports["o1"])
+    c.add_ports([p for p in pn_up.ports if p.port_type == "electrical"], prefix="arm1_")
+    c.add_ports([p for p in pn_down.ports if p.port_type == "electrical"], prefix="arm2_")
+    c.add_ports([p for p in heater.ports if p.port_type == "electrical"], prefix="bias_")
+    print(heater.xsize)
+    return c
