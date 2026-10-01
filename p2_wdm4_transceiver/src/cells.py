@@ -343,5 +343,40 @@ def mzm_single(x_spacing:float=100, y_spacing:float=100, arm_length:float=2000, 
     c.add_ports([p for p in pn_up.ports if p.port_type == "electrical"], prefix="arm1_")
     c.add_ports([p for p in pn_down.ports if p.port_type == "electrical"], prefix="arm2_")
     c.add_ports([p for p in heater.ports if p.port_type == "electrical"], prefix="bias_")
-    print(heater.xsize)
+    
+    return c
+
+
+
+# Cell 7 Modulator Bank
+@gf.cell
+def modulator_bank(pitch:float=750) -> gf.Component:
+
+    c = gf.Component()
+
+    mod1 = c << mzm_single()
+    mod2 = c << mzm_single()
+    mod3 = c << mzm_single()
+    mod4 = c << mzm_single()
+
+    mod1.x = mod2.x = mod3.x = mod4.x
+    mod2.y = mod1.y + pitch
+    mod3.y = mod2.y + pitch
+    mod4.y = mod3.y + pitch
+
+    c.add_port(name="in_1", port=mod1.ports["o1"])
+    c.add_port(name="in_2", port=mod2.ports["o1"])
+    c.add_port(name="in_3", port=mod3.ports["o1"])
+    c.add_port(name="in_4", port=mod4.ports["o1"])
+
+    c.add_port(name="out_1", port=mod1.ports["o2"])
+    c.add_port(name="out_2", port=mod2.ports["o2"])
+    c.add_port(name="out_3", port=mod3.ports["o2"])
+    c.add_port(name="out_4", port=mod4.ports["o2"])
+    
+    c.add_ports([p for p in mod1.ports if p.port_type=="electrical"], prefix="lane1_")
+    c.add_ports([p for p in mod2.ports if p.port_type=="electrical"], prefix="lane2_")
+    c.add_ports([p for p in mod3.ports if p.port_type=="electrical"], prefix="lane3_")
+    c.add_ports([p for p in mod4.ports if p.port_type=="electrical"], prefix="lane4_")
+
     return c
