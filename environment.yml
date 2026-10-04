@@ -9,3 +9,11 @@ dependencies:
       - gplugins[klayout]
       - jupyter
       - matplotlib
+      - femwell
+      - scikit-fem
+
+
+# After creating the environment, run once:
+# python -m pip install --no-deps scipy==1.16.3
+# SciPy 1.17.1 crashes in ARPACK on the Windows development machine; 1.16.3 does not.
+# pip check will then report kfactory wanting scipy>=1.17. The smoke test passes regardless.
