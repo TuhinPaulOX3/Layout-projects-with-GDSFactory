@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>p2_generic_drc DRC</description>
+ <original-file/>
+ <generator>drc: script='C:\\Users\\tuhin\\Layout-Portfolio-with-GDSFactory\\photonic-layout-portfolio\\p2_wdm4_transceiver\\src\\p2_generic_drc.lydrc'</generator>
+ <top-cell>die_frame_M100</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>WG width 0.15um</name>
+   <description>WG width 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>WG space 0.15um</name>
+   <description>WG space 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 width 1.0um</name>
+   <description>M3 width 1.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 space 1.5um</name>
+   <description>M3 space 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>die_frame_M100</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-444.7;99.85,-444.7)|(100,-444.55;100,-444.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-444.3;100,-444.3)|(100,-444.3;100,-444.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-317.7;99.85,-317.7)|(100,-317.55;100,-317.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-317.3;100,-317.3)|(100,-317.3;100,-317.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-190.7;99.85,-190.7)|(100,-190.55;100,-190.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-190.3;100,-190.3)|(100,-190.3;100,-190.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-63.7;99.85,-63.7)|(100,-63.55;100,-63.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-63.3;100,-63.3)|(100,-63.3;100,-63.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-952.7;99.85,-952.7)|(100,-952.55;100,-952.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-952.3;100,-952.3)|(100,-952.3;100,-952.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-825.7;99.85,-825.7)|(100,-825.55;100,-825.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-825.3;100,-825.3)|(100,-825.3;100,-825.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-698.7;99.85,-698.7)|(100,-698.55;100,-698.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-698.3;100,-698.3)|(100,-698.3;100,-698.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,-571.7;99.85,-571.7)|(100,-571.55;100,-571.7)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,-571.3;100,-571.3)|(100,-571.3;100,-571.45)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,63.3;99.85,63.3)|(100,63.45;100,63.3)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,63.7;100,63.7)|(100,63.7;100,63.55)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,190.3;99.85,190.3)|(100,190.45;100,190.3)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,190.7;100,190.7)|(100,190.7;100,190.55)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,317.3;99.85,317.3)|(100,317.45;100,317.3)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,317.7;100,317.7)|(100,317.7;100,317.55)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (100,444.3;99.85,444.3)|(100,444.45;100,444.3)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'WG width 0.15um'</category>
+   <cell>die_frame_M100</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (99.85,444.7;100,444.7)|(100,444.7;100,444.55)</value>
+   </values>
+  </item>
+ </items>
+</report-database>

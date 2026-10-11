@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>p2_generic_drc DRC</description>
+ <version/>
+ <category>drc</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <shortcut>Ctrl+Shift+D</shortcut>
+ <show-in-menu>true</show-in-menu>
+ <group-name>drc_scripts</group-name>
+ <menu-path>tools_menu.drc.end</menu-path>
+ <interpreter>dsl</interpreter>
+ <dsl-interpreter-name>drc-dsl-xml</dsl-interpreter-name>
+ <text># p2_generic_drc DRC
+
+# Read about Klayout DRC scripts in the User Manual under "Design Rule Check (DRC)"
+# Based on https://gdsfactory.github.io/gdsfactory/notebooks/_2_klayout.html#Klayout-DRC
+# and https://gdsfactory.github.io/gdsfactory/api.html#klayout-drc
+
+source($input)
+report("p2_generic_drc DRC", $output)
+time_start = Time.now
+
+threads(4)
+tiles(500)
+
+WAFER = input(999, 0)
+WG = input(1, 0)
+WGCLAD = input(111, 0)
+SLAB150 = input(2, 0)
+SHALLOW_ETCH = input(2, 6)
+SLAB90 = input(3, 0)
+DEEP_ETCH = input(3, 6)
+DEEPTRENCH = input(4, 0)
+GE = input(5, 0)
+UNDERCUT = input(6, 0)
+WGN = input(34, 0)
+WGN_CLAD = input(36, 0)
+WG_ABSTRACT = input(1, 5)
+N = input(20, 0)
+NP = input(22, 0)
+NPP = input(24, 0)
+P = input(21, 0)
+PP = input(23, 0)
+PPP = input(25, 0)
+GEN = input(26, 0)
+GEP = input(27, 0)
+HEATER = input(47, 0)
+M1 = input(41, 0)
+M2 = input(45, 0)
+M3 = input(49, 0)
+M3_ABSTRACT = input(49, 1)
+VIAC = input(40, 0)
+VIA1 = input(44, 0)
+VIA2 = input(43, 0)
+PADOPEN = input(46, 0)
+DICING = input(100, 0)
+NO_TILE_SI = input(71, 0)
+PADDING = input(67, 0)
+DEVREC = input(68, 0)
+FLOORPLAN = input(64, 0)
+TEXT = input(66, 0)
+PORT = input(1, 10)
+PORTE = input(1, 11)
+PORTH = input(70, 0)
+SHOW_PORTS = input(1, 12)
+LABEL_INSTANCE = input(206, 0)
+LABEL_SETTINGS = input(202, 0)
+TE = input(203, 0)
+TM = input(204, 0)
+DRC_MARKER = input(205, 0)
+SOURCE = input(110, 0)
+MONITOR = input(101, 0)
+
+WG.width(0.15, angle_limit(90.0)).output('WG width 0.15um', 'WG width 0.15um')
+WG.space(0.15, angle_limit(90.0)).output('WG space 0.15um', 'WG space 0.15um')
+M3.width(1.0, angle_limit(90.0)).output('M3 width 1.0um', 'M3 width 1.0um')
+M3.space(1.5, angle_limit(90.0)).output('M3 space 1.5um', 'M3 space 1.5um')
+time_end = Time.now
+print "run time #{(time_end-time_start).round(3)} seconds \n"
+</text>
+</klayout-macro>
