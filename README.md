@@ -8,6 +8,7 @@ reproducing published circuit architectures at layout level.
 | # | Circuit | Domain | Status |
 |---|---------|--------|--------|
 | 1 | Dual-polarization IQ coherent transceiver front-end | Telecom | Complete |
+| 2 | 4-channel O-band WDM transceiver (400GBASE-FR4), full die | Telecom | Complete |
 
 ## Running
 
@@ -15,6 +16,7 @@ reproducing published circuit architectures at layout level.
 conda env create -f environment.yml
 conda activate photonics
 python p1_coherent_txrx_frontend/src/assembly.py
+python p2_wdm4_transceiver/src/export_final.py
 ```
 
 ## Structure
@@ -24,4 +26,7 @@ Each project folder contains:
 - `src/` — importable modules; the deliverable
 - `notebooks/` — exploratory build work
 - `gds/` — final die
-- `docs/` — reference document: p1_coherent_txrx_frontend/docs/P1_Reference_Document.docx
+- `docs/` — reference document (for example `p2_wdm4_transceiver/docs/P2_Reference_Document.docx`)
+
+P2 also has its own README with verification results and scope:
+[`p2_wdm4_transceiver/README.md`](p2_wdm4_transceiver/README.md).
