@@ -2,7 +2,7 @@
 import gdsfactory as gf
 gf.gpdk.PDK.activate()
 
-# Cell 1
+# Cell 1 (Switch Element)
 @gf.cell
 def switch_element(length_x: float = 200.0, 
                    coupler_gap: float = 0.236, 
@@ -18,3 +18,14 @@ def switch_element(length_x: float = 200.0,
 
     c.add_ports(mzi.ports)
     return c
+
+
+# Cell 2 (Crossing)
+@gf.cell
+def crossing_cell(port_spacing: float = 40.0) -> gf.Component:
+    c = gf.Component()
+    cross = c << gf.components.crossing45(port_spacing=port_spacing)
+
+    c.add_ports(cross.ports)
+    return c
+
