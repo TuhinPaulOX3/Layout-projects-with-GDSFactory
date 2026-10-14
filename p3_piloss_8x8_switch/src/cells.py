@@ -29,3 +29,43 @@ def crossing_cell(port_spacing: float = 40.0) -> gf.Component:
     c.add_ports(cross.ports)
     return c
 
+
+# Cell 3 (Unit cell)
+@gf.cell
+def unit_cell() -> gf.Component:
+    c = gf.Component()
+    cross = c << crossing_cell()
+    switch1 = c << switch_element()
+    switch2 = c << switch_element()
+    switch1.xmin = 0
+    switch1.y = -50
+    switch2.xmin = 0
+    switch2.y = +50
+    cross.xmin = switch1.xmax + 100/2
+    cross.y = (switch1.ports["o3"].center[1] + switch2.ports["o4"].center[1])/2
+
+    gf.routing.route_single(
+    component=c,
+    port1=switch1.ports["o3"],
+    port2=cross.ports["o2"],
+    cross_section="strip",
+)   
+
+    gf.routing.route_single(
+    component=c,
+    port1=switch2.ports["o4"],
+    port2=cross.ports["o4"],
+    cross_section="strip",
+    )
+
+    c.add_port(name="l_o1", port=switch1.ports["o1"])
+    c.add_port(name="l_o2", port=switch1.ports["o2"])
+    c.add_port(name="l_o4", port=switch1.ports["o4"])
+    c.add_port(name="u_o1", port=switch2.ports["o1"])
+    c.add_port(name="u_o2", port=switch2.ports["o2"])
+    c.add_port(name="u_o3", port=switch2.ports["o3"])
+    c.add_port(name="c_o1", port=cross.ports["o1"])
+    c.add_port(name="c_o3", port=cross.ports["o3"])
+    c.add_ports([p for p in switch1.ports if p.port_type == "electrical"], prefix="l_")
+    c.add_ports([p for p in switch2.ports if p.port_type == "electrical"], prefix="u_")
+    return c
