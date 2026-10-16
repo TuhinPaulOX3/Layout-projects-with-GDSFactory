@@ -173,3 +173,58 @@ def matrix() -> gf.Component:
 
    
     return c
+
+
+# Cell 5 Optical inputs/outputs
+@gf.cell
+def edge_coupler_array(side: str = "east", coupler_pitch: float = 127.0) -> gf.Component:
+    c = gf.Component()
+    if side not in ("east", "west"):
+        raise ValueError(f"side must be 'east' or 'west', got {side!r}")
+    for i in range(16):
+        if side == "east":
+            ec = c << gf.components.edge_coupler_silicon()
+            ec.xmin = 0
+            ec.y = (i - 7.5) * coupler_pitch
+            c.add_port(name=f'o1_{i}', port=ec.ports["o1"])
+            c.add_port(name=f'fe_{i}', port=ec.ports["o2"])
+        elif side == "west":
+            ec = c << gf.components.edge_coupler_silicon()
+            ec.rotate(180)
+            ec.xmax = 0
+            ec.y = (i - 7.5) * coupler_pitch
+            c.add_port(name=f'o1_{i}', port=ec.ports["o1"])
+            c.add_port(name=f'fw_{i}', port=ec.ports["o2"])
+    return c
+
+# Cell 6 Optical Assembly
+@gf.cell
+def optical_assembly(fanout_length: float = 200.0) -> gf.Component: 
+    c = gf.Component()
+
+    main_ = c << matrix()
+    
+    ec_east = c << edge_coupler_array(side="east")
+    ec_west = c << edge_coupler_array(side="west")
+
+    ec_west.dmove((main_.xmin - fanout_length - ec_west.ports["o1_0"].center[0], main_.y - ec_west.y))
+    ec_east.dmove((main_.xmax + fanout_length - ec_east.ports["o1_0"].center[0], main_.y - ec_east.y))
+    
+    west_in  = [p for p in main_.ports if p.port_type == "optical" and p.orientation == 180]
+    west_ec  = [p for p in ec_west.ports if p.port_type == "optical"]
+    east_out = [p for p in main_.ports if p.port_type == "optical" and p.orientation == 0]
+    east_ec  = [p for p in ec_east.ports if p.port_type == "optical"]
+
+    gf.routing.route_bundle(
+        component=c, ports1=west_in, ports2=west_ec,
+        cross_section="strip", separation=5.0, sort_ports=True, on_collision="error",
+    )
+    gf.routing.route_bundle(
+        component=c, ports1=east_out, ports2=east_ec,
+        cross_section="strip", separation=5.0, sort_ports=True, on_collision="error",
+    )
+
+    c.add_ports([p for p in main_.ports if p.port_type == "electrical"])
+    c.add_ports([p for p in ec_west.ports if p.port_type == "edge_coupler"], prefix="w_")
+    c.add_ports([p for p in ec_east.ports if p.port_type == "edge_coupler"], prefix="e_")
+    return c
