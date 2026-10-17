@@ -228,3 +228,30 @@ def optical_assembly(fanout_length: float = 200.0) -> gf.Component:
     c.add_ports([p for p in ec_west.ports if p.port_type == "edge_coupler"], prefix="w_")
     c.add_ports([p for p in ec_east.ports if p.port_type == "edge_coupler"], prefix="e_")
     return c
+
+# Cell 7 Electrical Pads
+@gf.cell
+def pad_row(side: str = "south",
+            stage_pitch: float = 502.51,
+            n_stages: int = 8, 
+            signal_pads: int = 4,
+            pad_pitch: float = 100.0) -> gf.Component:
+    c = gf.Component()
+    if side not in ("north", "south"):
+            raise ValueError(f"side must be 'north' or 'south', got {side!r}")
+    for k in range(n_stages):
+        for j in range(signal_pads + 1):
+            pad = c << gf.components.pad_small()
+            pad.y = 0
+            pad.x = k * stage_pitch + j * pad_pitch
+            if side == "north":
+                if j < signal_pads:
+                    c.add_port(name=f"s{k}_sig{j}", port=pad.ports["e4"])
+                else:
+                    c.add_port(name=f"s{k}_gnd", port=pad.ports["e4"])
+            elif side == "south":
+                 if j < signal_pads:
+                    c.add_port(name=f"s{k}_sig{j}", port=pad.ports["e2"])
+                 else:
+                    c.add_port(name=f"s{k}_gnd", port=pad.ports["e2"])
+    return c
