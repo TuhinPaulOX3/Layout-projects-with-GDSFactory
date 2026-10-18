@@ -255,3 +255,72 @@ def pad_row(side: str = "south",
                  else:
                     c.add_port(name=f"s{k}_gnd", port=pad.ports["e2"])
     return c
+
+# Cell 8 Electrical Pads
+@gf.cell
+def pad_row(side: str = "north",
+            stage_pitch: float = 502.51,
+            n_stages: int = 8, 
+            signal_pads: int = 4,
+            pad_pitch: float = 100.0) -> gf.Component:
+    c = gf.Component()
+    if side not in ("north", "south"):
+            raise ValueError(f"side must be 'north' or 'south', got {side!r}")
+    for k in range(n_stages):
+        for j in range(signal_pads + 1):
+            pad = c << gf.components.pad_small()
+            pad.y = 0
+            pad.x = k * stage_pitch + j * pad_pitch
+            if side == "north":
+                if j < signal_pads:
+                    c.add_port(name=f"n{k+1}_sig{j+1}", port=pad.ports["e4"])
+                else:
+                    c.add_port(name=f"n{k+1}_gnd", port=pad.ports["e4"])
+            elif side == "south":
+                 if j < signal_pads:
+                    c.add_port(name=f"s{k+1}_sig{j+1}", port=pad.ports["e2"])
+                 else:
+                    c.add_port(name=f"s{k+1}_gnd", port=pad.ports["e2"])
+    return c
+
+# Cell 9 Metal Routing 
+@gf.cell
+def metal_routing(fanout_length=300.0, pad_gap=50.0) -> gf.Component:
+    c = gf.Component()
+    base = c << optical_assembly(fanout_length=fanout_length)
+    stage_pitch = base.ports["c2_s1_e4"].center[0] - base.ports["c1_s1_e4"].center[0]
+    south = c << pad_row(side="south", stage_pitch=stage_pitch)
+    north = c << pad_row(side="north", stage_pitch=stage_pitch)
+    g = south.ports["s1_gnd"].center
+    south.dmove((base.ports["c1_s1_e4"].center[0] - g[0], base.ymin - pad_gap - g[1]))
+    g = north.ports["n1_gnd"].center
+    north.dmove((base.ports["c1_s1_e4"].center[0] - g[0], base.ymax + pad_gap - g[1]))
+    #north.ymax = base.ymax + pad_gap
+    #south.ymin = base.ymin - pad_gap
+    for k in range(1,9):
+        for l in range(1,8):
+            gf.routing.route_single(
+                component = c,
+                port1 = base.ports[f"c{k}_s{l}_e4"],
+                port2 = base.ports[f"c{k}_s{l+1}_e7"],
+                cross_section = "metal_routing",
+                on_error = "error",
+            )
+        gf.routing.route_single(
+        component = c,
+        port1 = base.ports[f"c{k}_s1_e4"],
+        port2 = north.ports[f"n{k}_gnd"],
+        cross_section = "metal_routing",
+        on_error = "error",
+        )
+        gf.routing.route_single(
+        component = c,
+        port1 = base.ports[f"c{k}_s8_e7"],
+        port2 = south.ports[f"s{k}_gnd"],
+        cross_section = "metal_routing",
+        on_error = "error",
+        )
+    c.add_ports(base.ports)
+    c.add_ports(south.ports, prefix="ps_")
+    c.add_ports(north.ports, prefix="pn_")
+    return c
