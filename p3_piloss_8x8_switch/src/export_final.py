@@ -7,7 +7,7 @@ from cells import die_frame
 
 gf.gpdk.PDK.activate()
 
-OUT = Path(__file__).resolve().parent.parent/ "gds" / "final_P3_PILOSS.gds"
+OUT = Path(__file__).resolve().parent.parent/ "gds" / "final_P3_PILOSS_8x8.gds"
 
 chip = die_frame()
 OUT.parent.mkdir(exist_ok=True)
