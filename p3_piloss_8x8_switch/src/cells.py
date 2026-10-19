@@ -79,7 +79,7 @@ def column() -> gf.Component:
 
 # Cell 4 
 @gf.cell
-def matrix() -> gf.Component:
+def matrix(column_gap:float=100.0) -> gf.Component:
     c = gf.Component()
 
     c1 = c << column()
@@ -94,7 +94,7 @@ def matrix() -> gf.Component:
     columns = [c1, c2, c3, c4, c5, c6, c7]
 
     for i in range(len(columns)):
-        columns[i].xmin = columns[i-1].xmax + 50
+        columns[i].xmin = columns[i-1].xmax + column_gap
         columns[i].y = 0
 
     for k in range(6):
@@ -126,7 +126,7 @@ def matrix() -> gf.Component:
     only_switches = []
     for i in range(8):
         s = c << switch_element()
-        s.xmin = columns[6].xmax + 50
+        s.xmin = columns[6].xmax + column_gap
         s.ymin = columns[6].ymin + i*100
         only_switches.append(s)
 
@@ -383,5 +383,31 @@ def metal_routing(fanout_length=300.0, pad_gap=50.0) -> gf.Component:
         on_collision = "error"
         )
 
-    c.add_ports([p for p in base.ports if p.port_type=="optical"])
+    c.add_ports(base.ports)
+    c.add_ports(south.ports, prefix="ps_")
+    c.add_ports(north.ports, prefix="pn_")
+    return c
+
+
+# cell 11 die_frame
+@gf.cell
+def die_frame(
+    fanout_length: float = 300.0,
+    margin_y: float = 250.0,
+    street_width: float = 100.0,
+    die_name: str = "P3_PILOSS_8x8",
+    text_size: float = 100.0,
+) -> gf.Component:
+    c = gf.Component()
+    core = c << metal_routing(fanout_length=fanout_length)
+    c.add_ports(core.ports)
+    frame = c << gf.components.die(
+        size=(core.xsize + 2 * street_width, core.ysize + 2 * margin_y),
+        street_width=street_width,
+        die_name=die_name,
+        text_size=text_size,
+        text_location="SW",
+        text_layer=(35,0),
+    )
+    frame.dmove((core.x - frame.x, core.y - frame.y))
     return c
