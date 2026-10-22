@@ -217,11 +217,11 @@ def optical_assembly(fanout_length: float = 300.0) -> gf.Component:
 
     gf.routing.route_bundle(
         component=c, ports1=west_in, ports2=west_ec,
-        cross_section="strip", separation=5.0, sort_ports=True, raise_on_error="True",
+        cross_section="strip", separation=5.0, sort_ports=True, raise_on_error=True,
     )
     gf.routing.route_bundle(
         component=c, ports1=east_out, ports2=east_ec,
-        cross_section="strip", separation=5.0, sort_ports=True, raise_on_error="True",
+        cross_section="strip", separation=5.0, sort_ports=True, raise_on_error=True,
     )
 
     c.add_ports([p for p in main_.ports if p.port_type == "electrical"])
@@ -339,7 +339,7 @@ def die_frame(
         die_name=die_name,
         text_size=text_size,
         text_location="SW",
-        text_layer=(35,0),
+        text_layer=(66,0),
     )
     frame.dmove((core.x - frame.x, core.y - frame.y))
     return c
