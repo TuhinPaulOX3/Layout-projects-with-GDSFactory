@@ -447,13 +447,41 @@ print("verify chunk 7: 8 elements on every path - OK;",
       "crossings per path match the measured fingerprint (NOT path-independent: see note)")
 
 
-# ---- Chunk 8: top-cell summary and final line ----
-# A GDS file stores no port objects, so the 624 ports are not checked here;
-# export_final.py checked them before writing.
+# ---- Chunk 8: top-cell summary, stored ports, final line ----
 cell_count = layout.cells()
 bbox = top.bbox()
 print("cells in file:", cell_count)
 print("top cell size um:", round(bbox.width() * layout.dbu, 2), "x", round(bbox.height() * layout.dbu, 2))
 assert cell_count == 84, "cell count changed"
+
+# kfactory stores each port of the top cell as meta info inside the GDS
+port_names = []
+for meta in top.each_meta_info():
+    if meta.name.startswith("kfactory:ports:"):
+        port_names.append(meta.value["name"])
+electrical_matrix = []
+optical_west = []
+optical_east = []
+pad_north = []
+pad_south = []
+for name in port_names:
+    if name.startswith("w_"):
+        optical_west.append(name)
+    elif name.startswith("e_"):
+        optical_east.append(name)
+    elif name.startswith("pn_"):
+        pad_north.append(name)
+    elif name.startswith("ps_"):
+        pad_south.append(name)
+    else:
+        electrical_matrix.append(name)
+print("ports stored in the file:", len(port_names))
+print("matrix electrical:", len(electrical_matrix), " optical west/east:",
+      len(optical_west), len(optical_east), " pads north/south:", len(pad_north), len(pad_south))
+assert len(port_names) == len(set(port_names)), "duplicate port names"
+assert len(electrical_matrix) == 64 * 8, "expected 8 electrical ports on each of 64 elements"
+assert (len(optical_west), len(optical_east)) == (16, 16)
+assert (len(pad_north), len(pad_south)) == (40, 40)
+assert len(port_names) == 624
 print("verify: all written checks passed. Not checked: DRC rules, LVS, loss, "
       "crossings-per-path uniformity (see chunk 7).")
