@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>p3_generic_drc DRC</description>
+ <original-file/>
+ <generator>drc: script='C:\\Users\\tuhin\\Layout-Portfolio-with-GDSFactory\\photonic-layout-portfolio\\p3_piloss_8x8_switch\\src\\p3_generic_drc.lydrc'</generator>
+ <top-cell>die_frame_FL300_MY250_SW100_DNP3_PILOSS_8x8_TS100</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>WG width 0.15um</name>
+   <description>WG width 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>WG space 0.15um</name>
+   <description>WG space 0.15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 width 1.0um</name>
+   <description>M3 width 1.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M3 space 1.5um</name>
+   <description>M3 space 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M2 width 1.0um</name>
+   <description>M2 width 1.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M2 space 1.5um</name>
+   <description>M2 space 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>die_frame_FL300_MY250_SW100_DNP3_PILOSS_8x8_TS100</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+ </items>
+</report-database>
