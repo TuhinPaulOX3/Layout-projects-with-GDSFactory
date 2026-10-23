@@ -9,6 +9,7 @@ reproducing published circuit architectures at layout level.
 |---|---------|--------|--------|
 | 1 | Dual-polarization IQ coherent transceiver front-end | Telecom | Complete |
 | 2 | 4-channel O-band WDM transceiver (400GBASE-FR4), full die | Telecom | Complete |
+| 3 | 8 x 8 thermo-optic PILOSS switch matrix, full die | Telecom (Switching) | Complete |
 
 ## Running
 
@@ -17,6 +18,7 @@ conda env create -f environment.yml
 conda activate photonics
 python p1_coherent_txrx_frontend/src/assembly.py
 python p2_wdm4_transceiver/src/export_final.py
+python p3_piloss_8x8_switch/src/export_final.py
 ```
 
 ## Structure
@@ -29,4 +31,5 @@ Each project folder contains:
 - `docs/` — reference document (for example `p2_wdm4_transceiver/docs/P2_Reference_Document.docx`)
 
 P2 also has its own README with verification results and scope:
-[`p2_wdm4_transceiver/README.md`](p2_wdm4_transceiver/README.md).
+p2_wdm4_transceiver/README.md,
+p3_piloss_8x8_switch/README.md
