@@ -457,17 +457,4 @@ def die_frame(
     frame.dmove((core.x - frame.x, core.y - frame.y))
     return c
 
-if __name__ == "__main__":
-    from pathlib import Path
 
-    out_dir = Path(__file__).resolve().parent.parent / "gds"
-    out_dir.mkdir(exist_ok=True)
-    out_file = out_dir / "final_P4_Clements_8x8.gds"
-
-    top = die_frame()
-    top.write_gds(out_file)
-
-    print("written", out_file)
-    print("top cell", top.name)
-    print("size", round(top.xsize, 2), round(top.ysize, 2))
-    print("ports", len(top.ports))
