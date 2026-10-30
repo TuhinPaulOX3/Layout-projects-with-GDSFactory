@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+drc_run.txt
+drc_selftest*
+p5_klayout_tech/
+assembly.gds
+gds/smoke_*.gds
