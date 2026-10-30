@@ -8,3 +8,4 @@ gds/*.gds
 !gds/final_*.gds.~lock.*
 .~lock.*
 *.egg-info/
+p4_clements_mesh/src/p4_klayout_tech/
