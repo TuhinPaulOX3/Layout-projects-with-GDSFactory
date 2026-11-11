@@ -864,3 +864,31 @@ def metal_routing(y_spacing: float = 200, pad_pitch: float = 100) -> gf.Componen
         on_collision="error",
     )
     return c
+
+# Cell 12 Die Frame
+#=======================================================================================
+@gf.cell
+def die_frame(
+    margin_y:float = 250.0, # core to the OUTSIDE edge of the street, top and bottom (design choice).
+    # Clear gap inside the frame = margin_y - street_width = 150 um; the die label sits in the south band.
+    street_width:float = 100.0, # width of the frame ring on all four sides
+    die_name:str = "P5_Gaussian_Boson_Sampling_source",
+    text_size: float = 100.0, 
+) -> gf.Component:
+    # x: outer size = core width + 2 streets, so the frame opening equals the core width
+    # and the edge-coupler facets sit flush with the opening (no clear gap left and right).
+    # y: outer size = core height + 2 * margin_y, which leaves the 150 um clear gap above and below.
+    c = gf.Component()
+    core = c << metal_routing()
+    c.add_ports(core.ports)
+    frame = c << gf.components.die(
+        size = (core.xsize + 2*street_width, core.ysize + 2*margin_y),
+        street_width = street_width,
+        die_name = die_name,
+        text_size = text_size,
+        text_location = "SW",
+        text_layer = (66,0), # text layer
+        bbox_layer = None,
+    )
+    frame.dmove((core.x - frame.x, core.y - frame.y))
+    return c
