@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1120" height="790" fill="#ffffff"/>
+
+  <!-- ============ PANEL A : the state ============ -->
+  <text x="36" y="30" font-size="15" font-weight="bold">A — what one ring emits</text>
+  <text x="36" y="50" font-size="11.5" fill="#555">photons appear in pairs, never alone</text>
+
+  <!-- ladder -->
+  <text x="36" y="92" font-size="12.5" fill="#777">signal</text>
+  <text x="150" y="92" font-size="12.5" fill="#777">idler</text>
+  <text x="250" y="92" font-size="12.5" fill="#777">amplitude</text>
+
+  <text x="36" y="124" font-size="13">| 0 &#10217;</text>
+  <text x="150" y="124" font-size="13">| 0 &#10217;</text>
+  <rect x="250" y="112" width="110" height="14" fill="#2f6fb5" opacity="0.85"/>
+  <text x="368" y="124" font-size="11" fill="#555">1</text>
+
+  <text x="36" y="158" font-size="13">| 1 &#10217;</text>
+  <text x="150" y="158" font-size="13">| 1 &#10217;</text>
+  <rect x="250" y="146" width="59" height="14" fill="#2f6fb5" opacity="0.85"/>
+  <text x="368" y="158" font-size="11" fill="#555">tanh r</text>
+
+  <text x="36" y="192" font-size="13">| 2 &#10217;</text>
+  <text x="150" y="192" font-size="13">| 2 &#10217;</text>
+  <rect x="250" y="180" width="32" height="14" fill="#2f6fb5" opacity="0.85"/>
+  <text x="368" y="192" font-size="11" fill="#555">tanh&#178; r</text>
+
+  <text x="36" y="226" font-size="13">| 3 &#10217;</text>
+  <text x="150" y="226" font-size="13">| 3 &#10217;</text>
+  <rect x="250" y="214" width="17" height="14" fill="#2f6fb5" opacity="0.85"/>
+  <text x="368" y="226" font-size="11" fill="#555">tanh&#179; r</text>
+
+  <text x="36" y="252" font-size="13" fill="#999">&#8942;</text>
+  <text x="150" y="252" font-size="13" fill="#999">&#8942;</text>
+
+  <rect x="36" y="268" width="330" height="56" rx="4" fill="#fafafa" stroke="#ccc"/>
+  <text x="48" y="290" font-size="12">|TMSV&#10217; = (1/cosh r) &#931;&#8345; (tanh r)&#8319; |n&#10217;&#8347; |n&#10217;&#7522;</text>
+  <text x="48" y="312" font-size="11.5" fill="#555">&#10216;n&#10217; = sinh&#178; r   per mode</text>
+
+  <!-- ============ PANEL B : the two views ============ -->
+  <text x="420" y="30" font-size="15" font-weight="bold">B — one arm alone, and the two arms together</text>
+
+  <!-- bar chart -->
+  <line x1="430" y1="90" x2="430" y2="300" stroke="#333" stroke-width="1.1"/>
+  <line x1="430" y1="300" x2="650" y2="300" stroke="#333" stroke-width="1.1"/>
+  <rect x="444" y="120" width="28" height="180" fill="#c0392b" opacity="0.75"/>
+  <rect x="484" y="248" width="28" height="52"  fill="#c0392b" opacity="0.75"/>
+  <rect x="524" y="285" width="28" height="15"  fill="#c0392b" opacity="0.75"/>
+  <rect x="564" y="296" width="28" height="4"   fill="#c0392b" opacity="0.75"/>
+  <rect x="604" y="299" width="28" height="1"   fill="#c0392b" opacity="0.75"/>
+  <text x="458" y="316" font-size="11" text-anchor="middle">0</text>
+  <text x="498" y="316" font-size="11" text-anchor="middle">1</text>
+  <text x="538" y="316" font-size="11" text-anchor="middle">2</text>
+  <text x="578" y="316" font-size="11" text-anchor="middle">3</text>
+  <text x="618" y="316" font-size="11" text-anchor="middle">4</text>
+  <text x="540" y="336" font-size="11.5" text-anchor="middle">n on the signal arm</text>
+  <text x="430" y="78" font-size="12" font-weight="bold" fill="#c0392b">idler ignored &#8594; THERMAL</text>
+  <text x="430" y="358" font-size="11" fill="#555">P(n) = (1 &#8722; &#955;) &#955;&#8319;,  &#955; = tanh&#178; r</text>
+  <text x="430" y="374" font-size="11" fill="#555">g&#8317;&#178;&#8318;(0) = 2  &#8212; twice a laser&#8217;s variance</text>
+
+  <!-- joint grid -->
+  <text x="810" y="78" font-size="12" font-weight="bold" fill="#2e8b57">both arms &#8594; PERFECTLY CORRELATED</text>
+  <g stroke="#ccc" stroke-width="1" fill="none">
+    <rect x="820" y="90" width="42" height="42"/><rect x="862" y="90" width="42" height="42"/><rect x="904" y="90" width="42" height="42"/><rect x="946" y="90" width="42" height="42"/><rect x="988" y="90" width="42" height="42"/>
+    <rect x="820" y="132" width="42" height="42"/><rect x="862" y="132" width="42" height="42"/><rect x="904" y="132" width="42" height="42"/><rect x="946" y="132" width="42" height="42"/><rect x="988" y="132" width="42" height="42"/>
+    <rect x="820" y="174" width="42" height="42"/><rect x="862" y="174" width="42" height="42"/><rect x="904" y="174" width="42" height="42"/><rect x="946" y="174" width="42" height="42"/><rect x="988" y="174" width="42" height="42"/>
+    <rect x="820" y="216" width="42" height="42"/><rect x="862" y="216" width="42" height="42"/><rect x="904" y="216" width="42" height="42"/><rect x="946" y="216" width="42" height="42"/><rect x="988" y="216" width="42" height="42"/>
+    <rect x="820" y="258" width="42" height="42"/><rect x="862" y="258" width="42" height="42"/><rect x="904" y="258" width="42" height="42"/><rect x="946" y="258" width="42" height="42"/><rect x="988" y="258" width="42" height="42"/>
+  </g>
+  <rect x="820" y="90"  width="42" height="42" fill="#2e8b57" opacity="0.80"/>
+  <rect x="862" y="132" width="42" height="42" fill="#2e8b57" opacity="0.55"/>
+  <rect x="904" y="174" width="42" height="42" fill="#2e8b57" opacity="0.34"/>
+  <rect x="946" y="216" width="42" height="42" fill="#2e8b57" opacity="0.18"/>
+  <rect x="988" y="258" width="42" height="42" fill="#2e8b57" opacity="0.08"/>
+  <text x="841" y="320" font-size="11" text-anchor="middle">0</text>
+  <text x="883" y="320" font-size="11" text-anchor="middle">1</text>
+  <text x="925" y="320" font-size="11" text-anchor="middle">2</text>
+  <text x="967" y="320" font-size="11" text-anchor="middle">3</text>
+  <text x="1009" y="320" font-size="11" text-anchor="middle">4</text>
+  <text x="925" y="340" font-size="11.5" text-anchor="middle">n&#8347;</text>
+  <text x="806" y="195" font-size="11.5" text-anchor="middle" transform="rotate(-90 806 195)">n&#7522;</text>
+  <text x="820" y="366" font-size="11" fill="#555">strictly diagonal: n&#8347; = n&#7522;, always.</text>
+  <text x="820" y="382" font-size="11" fill="#555">Lose one photon and the correlation breaks &#8212;</text>
+  <text x="820" y="398" font-size="11" fill="#555">unlike a laser, which just gets dimmer.</text>
+
+  <!-- ============ PANEL C : the sampling problem ============ -->
+  <line x1="36" y1="430" x2="1084" y2="430" stroke="#ddd"/>
+  <text x="36" y="458" font-size="15" font-weight="bold">C — what the machine computes</text>
+
+  <!-- squeezers -->
+  <g>
+    <rect x="60" y="490" width="84" height="30" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.3"/>
+    <text x="102" y="510" font-size="10.5" text-anchor="middle">TMSV  r&#8321;</text>
+    <rect x="60" y="530" width="84" height="30" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.3"/>
+    <text x="102" y="550" font-size="10.5" text-anchor="middle">TMSV  r&#8322;</text>
+    <rect x="60" y="570" width="84" height="30" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.3"/>
+    <text x="102" y="590" font-size="10.5" text-anchor="middle">TMSV  r&#8323;</text>
+    <rect x="60" y="610" width="84" height="30" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.3"/>
+    <text x="102" y="630" font-size="10.5" text-anchor="middle">TMSV  r&#8324;</text>
+  </g>
+
+  <line x1="144" y1="505" x2="196" y2="505" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="144" y1="545" x2="196" y2="545" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="144" y1="585" x2="196" y2="585" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="144" y1="625" x2="196" y2="625" stroke="#2f6fb5" stroke-width="2"/>
+
+  <!-- mesh -->
+  <rect x="196" y="484" width="110" height="162" rx="4" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.4"/>
+  <text x="251" y="558" font-size="15" text-anchor="middle" font-style="italic">U</text>
+  <text x="251" y="578" font-size="10.5" text-anchor="middle" fill="#777">the mesh (T5)</text>
+
+  <line x1="306" y1="505" x2="358" y2="505" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="306" y1="545" x2="358" y2="545" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="306" y1="585" x2="358" y2="585" stroke="#2f6fb5" stroke-width="2"/>
+  <line x1="306" y1="625" x2="358" y2="625" stroke="#2f6fb5" stroke-width="2"/>
+
+  <!-- detectors -->
+  <g>
+    <rect x="358" y="490" width="78" height="30" rx="3" fill="#f0f0f0" stroke="#555" stroke-width="1.2"/>
+    <text x="397" y="510" font-size="10.5" text-anchor="middle">SNSPD</text>
+    <rect x="358" y="530" width="78" height="30" rx="3" fill="#f0f0f0" stroke="#555" stroke-width="1.2"/>
+    <text x="397" y="550" font-size="10.5" text-anchor="middle">SNSPD</text>
+    <rect x="358" y="570" width="78" height="30" rx="3" fill="#f0f0f0" stroke="#555" stroke-width="1.2"/>
+    <text x="397" y="590" font-size="10.5" text-anchor="middle">SNSPD</text>
+    <rect x="358" y="610" width="78" height="30" rx="3" fill="#f0f0f0" stroke="#555" stroke-width="1.2"/>
+    <text x="397" y="630" font-size="10.5" text-anchor="middle">SNSPD</text>
+  </g>
+  <text x="397" y="474" font-size="10.5" text-anchor="middle" fill="#777">off-chip, cryostat</text>
+  <text x="397" y="664" font-size="11" text-anchor="middle">click / no click</text>
+
+  <!-- formula box -->
+  <rect x="490" y="484" width="560" height="162" rx="4" fill="#fafafa" stroke="#ccc"/>
+  <text x="508" y="512" font-size="12.5" font-weight="bold">the sampling problem</text>
+  <text x="508" y="542" font-size="12.5">photon counting:    P(pattern)  &#8733;  | Haf( A ) |&#178;</text>
+  <text x="508" y="568" font-size="12.5">threshold clicks:    P(pattern)  &#8733;  Tor( O )</text>
+  <text x="508" y="596" font-size="11" fill="#555">A is built from U and the squeezing parameters. Both functions are #P-hard.</text>
+  <text x="508" y="616" font-size="11" fill="#555">The state stays Gaussian through the whole chip. Detection is the only</text>
+  <text x="508" y="632" font-size="11" fill="#555">non-Gaussian step &#8212; which is why the hardness lives at the detector.</text>
+
+  <rect x="490" y="664" width="560" height="60" rx="4" fill="#fff8f0" stroke="#e08c1a"/>
+  <text x="508" y="686" font-size="12" font-weight="bold" fill="#b5700f">two layout consequences</text>
+  <text x="508" y="704" font-size="11" fill="#555">1. No local oscillator anywhere &#8594; a global output phase is unobservable (T5).</text>
+  <text x="508" y="720" font-size="11" fill="#555">2. A leaked pump photon is just a click &#8594; rejection is not optional (T4, T7).</text>
+</svg>

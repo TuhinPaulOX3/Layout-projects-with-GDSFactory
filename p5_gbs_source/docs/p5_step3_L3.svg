@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="790" fill="#ffffff"/>
+
+<text x="36" y="28" font-size="15" font-weight="bold">A — element-count fingerprint of the architecture reference</text>
+<text x="36" y="48" font-size="11.5" fill="#c0392b">REDRAWN by Claude from the counts stated in Arrazola et al. 2021. This is NOT the paper&#8217;s figure.</text>
+
+<!-- module chain -->
+<g>
+<rect x="36" y="84" width="66" height="52" rx="3" fill="#fff3e0" stroke="#e08c1a" stroke-width="1.4"/>
+<text x="69" y="106" font-size="10.5" text-anchor="middle">pump in</text>
+<text x="69" y="122" font-size="13" text-anchor="middle" font-weight="bold">1</text>
+
+<rect x="118" y="84" width="104" height="52" rx="3" fill="#fdf6ec" stroke="#e08c1a" stroke-width="1.4"/>
+<text x="170" y="102" font-size="10.5" text-anchor="middle">MMI tree 1&#8594;4</text>
+<text x="170" y="120" font-size="13" text-anchor="middle" font-weight="bold">3</text>
+<text x="170" y="132" font-size="9" text-anchor="middle" fill="#c0392b">derived</text>
+
+<rect x="238" y="84" width="92" height="52" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="284" y="102" font-size="10.5" text-anchor="middle">ring squeezers</text>
+<text x="284" y="122" font-size="13" text-anchor="middle" font-weight="bold">4</text>
+
+<rect x="346" y="84" width="92" height="52" rx="3" fill="#eaf6ec" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="392" y="102" font-size="10.5" text-anchor="middle">AMZI filters</text>
+<text x="392" y="122" font-size="13" text-anchor="middle" font-weight="bold">4</text>
+
+<rect x="454" y="84" width="104" height="52" rx="3" fill="#f3eafa" stroke="#7d4fa8" stroke-width="1.4"/>
+<text x="506" y="102" font-size="10.5" text-anchor="middle">input phases</text>
+<text x="506" y="122" font-size="13" text-anchor="middle" font-weight="bold">3</text>
+<text x="506" y="133" font-size="9" text-anchor="middle" fill="#777">modes 0,1,2</text>
+
+<rect x="574" y="84" width="112" height="52" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="630" y="102" font-size="10.5" text-anchor="middle">mesh MZIs</text>
+<text x="630" y="122" font-size="13" text-anchor="middle" font-weight="bold">6</text>
+<text x="630" y="133" font-size="9" text-anchor="middle" fill="#777">&#8220;six SU(2)&#8221;</text>
+
+<rect x="702" y="84" width="104" height="52" rx="3" fill="#f0f0f0" stroke="#aaa" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="754" y="102" font-size="10.5" text-anchor="middle" fill="#999">output phases</text>
+<text x="754" y="122" font-size="13" text-anchor="middle" font-weight="bold" fill="#999">0</text>
+
+<rect x="822" y="84" width="96" height="52" rx="3" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.4"/>
+<text x="870" y="102" font-size="10.5" text-anchor="middle">edge couplers</text>
+<text x="870" y="122" font-size="13" text-anchor="middle" font-weight="bold">4</text>
+
+<rect x="934" y="84" width="150" height="52" rx="3" fill="#fafafa" stroke="#ccc" stroke-width="1.4"/>
+<text x="1009" y="102" font-size="10.5" text-anchor="middle">off-chip: filter stack</text>
+<text x="1009" y="120" font-size="10.5" text-anchor="middle">+ 8 TES detectors</text>
+</g>
+<g stroke="#999" stroke-width="1.6">
+<line x1="102" y1="110" x2="116" y2="110"/><line x1="222" y1="110" x2="236" y2="110"/>
+<line x1="330" y1="110" x2="344" y2="110"/><line x1="438" y1="110" x2="452" y2="110"/>
+<line x1="558" y1="110" x2="572" y2="110"/><line x1="686" y1="110" x2="700" y2="110"/>
+<line x1="806" y1="110" x2="820" y2="110"/><line x1="918" y1="110" x2="932" y2="110"/>
+</g>
+
+<!-- the parameter reconciliation -->
+<rect x="36" y="162" width="516" height="186" rx="4" fill="#eaf6ec" stroke="#2e8b57"/>
+<text x="52" y="186" font-size="12.5" font-weight="bold">the phase count closes &#8212; but not the way T6 said</text>
+<text x="52" y="210" font-size="11.5">6 MZIs &#215; 2 phases = 12   (derived; the paper never states 12)</text>
+<text x="52" y="230" font-size="11.5">+ 3 input phase shifters = 15 = dim SU(4)</text>
+<text x="52" y="256" font-size="11" fill="#555" font-style="italic">&#8220;the SU(4) transformation has three extra free parameters</text>
+<text x="52" y="272" font-size="11" fill="#555" font-style="italic">that correspond to irrelevant output phases&#8221;</text>
+<text x="52" y="298" font-size="11.5" fill="#c0392b">So the 12 mesh phases are ALREADY complete for U: the 3 they</text>
+<text x="52" y="314" font-size="11.5" fill="#c0392b">lack are exactly the unobservable ones. The input bank is not</text>
+<text x="52" y="330" font-size="11.5" fill="#c0392b">completing U &#8212; it sets the 4 squeezers&#8217; 3 relative phases.</text>
+
+<rect x="568" y="162" width="516" height="186" rx="4" fill="#fafafa" stroke="#ccc"/>
+<text x="584" y="186" font-size="12.5" font-weight="bold">internal arithmetic on A1 &#8212; all four checks pass</text>
+<text x="584" y="212" font-size="11.5">R = 113 &#181;m &#215; 2&#960; = 710.0 &#181;m,  FSR 200 GHz  &#8594;  n_g = 2.111</text>
+<text x="584" y="234" font-size="11.5">Q = &#957;/&#948;&#957; = 192.81 THz / 275 MHz = 7.01 &#215; 10&#8309;   vs stated 7 &#215; 10&#8309;</text>
+<text x="584" y="256" font-size="11.5">F = FSR/&#948;&#957; = 727   vs  Q &#183; FSR/&#957; = 726</text>
+<text x="584" y="278" font-size="11.5">m = 3 &#215; 200 GHz = 600 GHz   vs stated &#8220;approximately 600 GHz&#8221;</text>
+<text x="584" y="304" font-size="11" fill="#555">&#951; = 0.75 with Q_L = 7&#215;10&#8309; implies Q_c = 9.3&#215;10&#8309;, Q_i = 2.8&#215;10&#8310;</text>
+<text x="584" y="322" font-size="11" fill="#555">ring FSR 200 GHz = 2 &#215; the 100 GHz DWDM grid they cite</text>
+<text x="584" y="340" font-size="11" fill="#2e8b57" font-weight="bold">Nothing in A1 contradicts anything else in A1.</text>
+
+<!-- PANEL B -->
+<line x1="36" y1="384" x2="1084" y2="384" stroke="#ddd"/>
+<text x="36" y="412" font-size="15" font-weight="bold">B &#8212; the frequency plan this fixes:  m = 3,  FSR_ring = 200 GHz,  FSR_filter = 1200 GHz</text>
+
+<line x1="360" y1="440" x2="360" y2="660" stroke="#333" stroke-width="1.1"/>
+<line x1="360" y1="660" x2="1070" y2="660" stroke="#333" stroke-width="1.1"/>
+<text x="348" y="446" font-size="11" text-anchor="end">1</text>
+<text x="348" y="664" font-size="11" text-anchor="end">0</text>
+<text x="1070" y="684" font-size="11" text-anchor="end" fill="#777">optical frequency</text>
+  <line x1="380" y1="660" x2="380" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="420" y1="660" x2="420" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="460" y1="660" x2="460" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="500" y1="660" x2="500" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="540" y1="660" x2="540" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="580" y1="660" x2="580" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="620" y1="660" x2="620" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="660" y1="660" x2="660" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="700" y1="660" x2="700" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="740" y1="660" x2="740" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="780" y1="660" x2="780" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="820" y1="660" x2="820" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="860" y1="660" x2="860" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="900" y1="660" x2="900" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="940" y1="660" x2="940" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="980" y1="660" x2="980" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="1020" y1="660" x2="1020" y2="648" stroke="#bbb" stroke-width="1.8"/>
+  <line x1="1060" y1="660" x2="1060" y2="648" stroke="#bbb" stroke-width="1.8"/>
+<polyline points="360.0,473.4 364.0,479.1 368.0,485.7 372.0,493.1 376.0,501.2 380.0,510.0 384.0,519.3 388.0,529.1 392.0,539.2 396.0,549.5 400.0,560.0 404.0,570.5 408.0,580.8 412.0,590.9 416.0,600.7 420.0,610.0 424.0,618.8 428.0,626.9 432.0,634.3 436.0,640.9 440.0,646.6 444.0,651.4 448.0,655.1 452.0,657.8 456.0,659.5 460.0,660.0 464.0,659.5 468.0,657.8 472.0,655.1 476.0,651.4 480.0,646.6 484.0,640.9 488.0,634.3 492.0,626.9 496.0,618.8 500.0,610.0 504.0,600.7 508.0,590.9 512.0,580.8 516.0,570.5 520.0,560.0 524.0,549.5 528.0,539.2 532.0,529.1 536.0,519.3 540.0,510.0 544.0,501.2 548.0,493.1 552.0,485.7 556.0,479.1 560.0,473.4 564.0,468.6 568.0,464.9 572.0,462.2 576.0,460.5 580.0,460.0 584.0,460.5 588.0,462.2 592.0,464.9 596.0,468.6 600.0,473.4 604.0,479.1 608.0,485.7 612.0,493.1 616.0,501.2 620.0,510.0 624.0,519.3 628.0,529.1 632.0,539.2 636.0,549.5 640.0,560.0 644.0,570.5 648.0,580.8 652.0,590.9 656.0,600.7 660.0,610.0 664.0,618.8 668.0,626.9 672.0,634.3 676.0,640.9 680.0,646.6 684.0,651.4 688.0,655.1 692.0,657.8 696.0,659.5 700.0,660.0 704.0,659.5 708.0,657.8 712.0,655.1 716.0,651.4 720.0,646.6 724.0,640.9 728.0,634.3 732.0,626.9 736.0,618.8 740.0,610.0 744.0,600.7 748.0,590.9 752.0,580.8 756.0,570.5 760.0,560.0 764.0,549.5 768.0,539.2 772.0,529.1 776.0,519.3 780.0,510.0 784.0,501.2 788.0,493.1 792.0,485.7 796.0,479.1 800.0,473.4 804.0,468.6 808.0,464.9 812.0,462.2 816.0,460.5 820.0,460.0 824.0,460.5 828.0,462.2 832.0,464.9 836.0,468.6 840.0,473.4 844.0,479.1 848.0,485.7 852.0,493.1 856.0,501.2 860.0,510.0 864.0,519.3 868.0,529.1 872.0,539.2 876.0,549.5 880.0,560.0 884.0,570.5 888.0,580.8 892.0,590.9 896.0,600.7 900.0,610.0 904.0,618.8 908.0,626.9 912.0,634.3 916.0,640.9 920.0,646.6 924.0,651.4 928.0,655.1 932.0,657.8 936.0,659.5 940.0,660.0 944.0,659.5 948.0,657.8 952.0,655.1 956.0,651.4 960.0,646.6 964.0,640.9 968.0,634.3 972.0,626.9 976.0,618.8 980.0,610.0 984.0,600.7 988.0,590.9 992.0,580.8 996.0,570.5 1000.0,560.0 1004.0,549.5 1008.0,539.2 1012.0,529.1 1016.0,519.3 1020.0,510.0 1024.0,501.2 1028.0,493.1 1032.0,485.7 1036.0,479.1 1040.0,473.4 1044.0,468.6 1048.0,464.9 1052.0,462.2 1056.0,460.5 1060.0,460.0" fill="none" stroke="#2e8b57" stroke-width="2.2"/>
+<text x="372" y="470" font-size="11.5" fill="#2e8b57">AMZI transmission</text>
+
+<line x1="700" y1="660" x2="700" y2="690" stroke="#e08c1a" stroke-width="2.6"/>
+<circle cx="700" cy="660" r="4.5" fill="#e08c1a"/>
+<text x="700" y="708" font-size="12" text-anchor="middle" fill="#e08c1a">&#957;&#8346;</text>
+<text x="700" y="724" font-size="10" text-anchor="middle" fill="#777">1554.9 nm</text>
+
+<line x1="580" y1="660" x2="580" y2="690" stroke="#2f6fb5" stroke-width="2.6"/>
+<circle cx="580" cy="460" r="4.5" fill="#2f6fb5"/>
+<text x="580" y="708" font-size="12" text-anchor="middle" fill="#2f6fb5">&#957;&#8347;</text>
+<line x1="820" y1="660" x2="820" y2="690" stroke="#2f6fb5" stroke-width="2.6"/>
+<circle cx="820" cy="460" r="4.5" fill="#2f6fb5"/>
+<text x="820" y="708" font-size="12" text-anchor="middle" fill="#2f6fb5">&#957;&#7522;</text>
+
+<line x1="580" y1="430" x2="700" y2="430" stroke="#2f6fb5" stroke-width="1"/>
+<line x1="580" y1="426" x2="580" y2="434" stroke="#2f6fb5" stroke-width="1"/>
+<line x1="700" y1="426" x2="700" y2="434" stroke="#2f6fb5" stroke-width="1"/>
+<line x1="700" y1="430" x2="820" y2="430" stroke="#2f6fb5" stroke-width="1"/>
+<line x1="820" y1="426" x2="820" y2="434" stroke="#2f6fb5" stroke-width="1"/>
+<text x="640" y="422" font-size="11" fill="#2f6fb5" text-anchor="middle">3 FSR = 600 GHz</text>
+<text x="760" y="422" font-size="11" fill="#2f6fb5" text-anchor="middle">3 FSR = 600 GHz</text>
+
+<line x1="940" y1="648" x2="980" y2="648" stroke="#555" stroke-width="1"/>
+<line x1="940" y1="644" x2="940" y2="652" stroke="#555" stroke-width="1"/>
+<line x1="980" y1="644" x2="980" y2="652" stroke="#555" stroke-width="1"/>
+<text x="960" y="640" font-size="10" fill="#555" text-anchor="middle">200 GHz</text>
+
+<rect x="36" y="440" width="300" height="130" rx="4" fill="#fff8f0" stroke="#e08c1a"/>
+<text x="52" y="464" font-size="12" font-weight="bold" fill="#b5700f">what L3 fixes</text>
+<text x="52" y="488" font-size="12">m = 3</text>
+<text x="52" y="508" font-size="12">FSR_ring = 200 GHz</text>
+<text x="52" y="528" font-size="12">FSR_filter = 2m &#183; FSR_ring = 1200 GHz</text>
+<text x="52" y="548" font-size="12">&#916;L = L_ring / 6      (j = 0)</text>
+<text x="52" y="564" font-size="10.5" fill="#777">all four are n_g-free</text>
+
+<rect x="36" y="586" width="300" height="140" rx="4" fill="#fdeaea" stroke="#c0392b"/>
+<text x="52" y="610" font-size="12" font-weight="bold">m is a CHOICE, not a constant</text>
+<text x="52" y="632" font-size="11.5">Arrazola  m = 3</text>
+<text x="52" y="652" font-size="11.5">Borghi     m = 4</text>
+<text x="52" y="672" font-size="11.5">Piekarek  m = 1</text>
+<text x="52" y="692" font-size="11.5">Lei            m = 1</text>
+<text x="52" y="716" font-size="10.5" fill="#555">We take Role A&#8217;s, because the comb plan is Role A&#8217;s standing.</text>
+
+<text x="360" y="750" font-size="11" fill="#555">Ring radius is NOT fixed here. R = c / (2&#960; &#183; n_g &#183; FSR) needs n_g, which is L4&#8217;s job.</text>
+<text x="360" y="768" font-size="11" fill="#c0392b">Our film is 300 nm, not 800 nm &#8212; weaker confinement, different n_g, different radius.</text>
+</svg>

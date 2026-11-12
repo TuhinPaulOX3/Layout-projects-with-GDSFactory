@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="450" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">L5 — Substitutions and declared choices</text>
+  <text x="450" y="50" font-size="13" text-anchor="middle" fill="#555555">Two different kinds of "not from a source". They are recorded differently.</text>
+
+  <!-- LEFT column -->
+  <rect x="30" y="66" width="415" height="410" rx="8" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="237" y="90" font-size="15" font-weight="bold" text-anchor="middle" fill="#d9480f">Substitutions</text>
+  <text x="237" y="108" font-size="12" text-anchor="middle" fill="#333">the real design needs it, we cannot get it,</text>
+  <text x="237" y="123" font-size="12" text-anchor="middle" fill="#333">we use a stand-in whose error is unknown</text>
+
+  <text x="48" y="152" font-size="12.5" fill="#1a1a1a">1. Film is 300 nm, the literature is 800 nm</text>
+  <text x="48" y="178" font-size="12.5" fill="#1a1a1a">2. Si₃N₄ index from a literature fit</text>
+  <text x="48" y="204" font-size="12.5" fill="#1a1a1a">3. One fused-silica fit for every oxide</text>
+  <text x="48" y="230" font-size="12.5" fill="#1a1a1a">4. No silicon substrate in the solve window</text>
+  <text x="48" y="256" font-size="12.5" fill="#1a1a1a">5. Bend: effective-ε model and our own PML</text>
+  <text x="48" y="282" font-size="12.5" fill="#1a1a1a">6. Coupler: straight-pair model for a ring</text>
+  <text x="48" y="308" font-size="12.5" fill="#1a1a1a">7. Fibre: Gaussian at the facet, no gap or angle</text>
+  <text x="48" y="334" font-size="12.5" fill="#1a1a1a">8. Ring loss: the 0.6 dB/cm target as stand-in</text>
+  <text x="48" y="360" font-size="12.5" fill="#1a1a1a">9. No heater or thermo-optic model</text>
+  <text x="48" y="386" font-size="12.5" fill="#1a1a1a">10. No nonlinear (SFWM) performance computed</text>
+  <text x="48" y="420" font-size="12" fill="#d9480f">Each one gets a check, or a stated size of the risk.</text>
+  <text x="48" y="438" font-size="12" fill="#d9480f">Item 1 is the headline: it makes a weaker squeezer.</text>
+  <text x="48" y="456" font-size="12" fill="#d9480f">Item 2 is to be replaced by CORNERSTONE's own table.</text>
+
+  <!-- RIGHT column -->
+  <rect x="455" y="66" width="415" height="410" rx="8" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="662" y="90" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f5fbf">Declared choices</text>
+  <text x="662" y="108" font-size="12" text-anchor="middle" fill="#333">we set it by decision: nothing to be wrong about,</text>
+  <text x="662" y="123" font-size="12" text-anchor="middle" fill="#333">only consequences to accept</text>
+
+  <text x="473" y="152" font-size="12.5" fill="#1a1a1a">1. Four spatial modes</text>
+  <text x="473" y="178" font-size="12.5" fill="#1a1a1a">2. m = 3, signal and idler three FSRs out</text>
+  <text x="473" y="204" font-size="12.5" fill="#1a1a1a">3. Ring FSR 200 GHz</text>
+  <text x="473" y="230" font-size="12.5" fill="#1a1a1a">4. Filter period 1200 GHz, ΔL = L_ring / 6</text>
+  <text x="473" y="256" font-size="12.5" fill="#1a1a1a">5. Over-coupled, escape efficiency about 0.75</text>
+  <text x="473" y="282" font-size="12.5" fill="#1a1a1a">6. TE polarisation, C-band, near 1550 nm</text>
+  <text x="473" y="308" font-size="12.5" fill="#1a1a1a">7. CORNERSTONE 300 nm SiN as the platform</text>
+  <text x="473" y="334" font-size="12.5" fill="#1a1a1a">8. The fibre MFD value, once chosen</text>
+  <text x="473" y="360" font-size="12.5" fill="#1a1a1a">9. Waveguide width, backed off from cutoff</text>
+  <text x="473" y="386" font-size="12.5" fill="#1a1a1a">10. Filter stage count S, still open</text>
+  <text x="473" y="420" font-size="12" fill="#1f5fbf">Each one gets a reason in the file.</text>
+  <text x="473" y="438" font-size="12" fill="#1f5fbf">The same item can split: the fibre model is</text>
+  <text x="473" y="456" font-size="12" fill="#1f5fbf">substitution 7, the MFD number is choice 8.</text>
+
+  <!-- test box -->
+  <rect x="30" y="492" width="840" height="92" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="450" y="514" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a1a">The sorting test</text>
+  <text x="450" y="538" font-size="13" text-anchor="middle" fill="#333">Suppose someone proves the entry wrong. Is the chip then wrong, or only different from what we meant?</text>
+  <text x="450" y="560" font-size="13" text-anchor="middle" fill="#d9480f">Wrong → substitution.</text>
+  <text x="450" y="578" font-size="13" text-anchor="middle" fill="#1f5fbf">Only different → declared choice.</text>
+</svg>

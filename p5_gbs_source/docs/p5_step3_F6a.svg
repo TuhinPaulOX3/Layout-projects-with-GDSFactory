@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="640" fill="#ffffff"/>
+  <text x="450" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">F6a — Bends: radius, tilted index, and the PML</text>
+  <text x="450" y="50" font-size="13" text-anchor="middle" fill="#555555">Sketch of the method as femwell implements it. Nothing here is a computed value for our waveguide.</text>
+
+  <!-- PANEL A: plan view -->
+  <rect x="30" y="66" width="410" height="238" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="235" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Plan view: what R means</text>
+
+  <path d="M250,262 A160,160 0 0 0 90,102" fill="none" stroke="#1f5fbf" stroke-width="9"/>
+  <line x1="90" y1="262" x2="250" y2="262" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="90" cy="262" r="5" fill="#333"/>
+  <text x="78" y="282" font-size="13" fill="#1a1a1a">centre of the bend</text>
+  <text x="170" y="254" font-size="13" text-anchor="middle" fill="#1a1a1a">R</text>
+  <text x="256" y="278" font-size="12" fill="#1f5fbf">guide centre line</text>
+
+  <text x="112" y="215" font-size="13" fill="#444">inner side (x &lt; 0)</text>
+  <text x="262" y="150" font-size="13" fill="#d9480f">outer side (x &gt; 0)</text>
+  <line x1="214" y1="152" x2="258" y2="146" stroke="#d9480f" stroke-width="1.5"/>
+  <text x="235" y="298" font-size="12" text-anchor="middle" fill="#444">x = 0 must sit on the guide centre line</text>
+
+  <!-- PANEL B: cross-section -->
+  <rect x="460" y="66" width="410" height="238" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="665" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Cross-section the solver sees</text>
+  <text x="665" y="106" font-size="12" text-anchor="middle" fill="#333">ε → ε·(1 + x/R) across;  ε → ε/(1 + x/R) along z</text>
+
+  <rect x="480" y="116" width="370" height="108" fill="#e8eef7" stroke="#8aa0bf"/>
+  <rect x="740" y="116" width="110" height="108" fill="#ffd8d8" fill-opacity="0.75"/>
+  <line x1="740" y1="116" x2="740" y2="224" stroke="#c92a2a" stroke-dasharray="4 3"/>
+  <text x="795" y="136" font-size="13" font-weight="bold" text-anchor="middle" fill="#c92a2a">PML</text>
+  <text x="795" y="152" font-size="11" text-anchor="middle" fill="#c92a2a">outer side only</text>
+
+  <rect x="580" y="156" width="40" height="30" fill="#1f5fbf"/>
+  <text x="600" y="176" font-size="12" text-anchor="middle" fill="#ffffff">core</text>
+  <line x1="600" y1="116" x2="600" y2="224" stroke="#333" stroke-dasharray="3 3"/>
+  <text x="600" y="238" font-size="12" text-anchor="middle" fill="#1a1a1a">x = 0</text>
+  <text x="510" y="210" font-size="12" fill="#444">oxide, both sides</text>
+  <text x="498" y="238" font-size="12" fill="#444">x &lt; 0</text>
+  <text x="826" y="238" font-size="12" fill="#444">x &gt; 0</text>
+  <text x="740" y="238" font-size="12" text-anchor="middle" fill="#c92a2a">x₀</text>
+
+  <!-- ramp -->
+  <line x1="480" y1="290" x2="850" y2="290" stroke="#333"/>
+  <path d="M740,290 Q790,290 850,262" fill="none" stroke="#c92a2a" stroke-width="2.5"/>
+  <text x="474" y="268" font-size="12" fill="#c92a2a">|Im ε| ramps up</text>
+  <text x="474" y="284" font-size="12" fill="#c92a2a">from x₀, quadratically</text>
+
+  <!-- PANEL C: procedure -->
+  <text x="450" y="334" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Procedure for the bend-radius pass</text>
+
+  <rect x="40" y="346" width="185" height="150" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="132" y="368" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1. Straight reference</text>
+  <text x="132" y="392" font-size="12" text-anchor="middle" fill="#333">radius = inf, same</text>
+  <text x="132" y="408" font-size="12" text-anchor="middle" fill="#333">complex ε and basis</text>
+  <text x="132" y="430" font-size="12" text-anchor="middle" fill="#333">gives n_guess and the</text>
+  <text x="132" y="446" font-size="12" text-anchor="middle" fill="#333">straight mode for the</text>
+  <text x="132" y="462" font-size="12" text-anchor="middle" fill="#333">overlap test</text>
+
+  <rect x="255" y="346" width="185" height="150" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="347" y="368" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2. Sweep the radius</text>
+  <text x="347" y="392" font-size="12" text-anchor="middle" fill="#333">large R first, then smaller</text>
+  <text x="347" y="414" font-size="12" text-anchor="middle" fill="#333">each solve starts from the</text>
+  <text x="347" y="430" font-size="12" text-anchor="middle" fill="#333">previous n_eff (n_guess)</text>
+  <text x="347" y="452" font-size="12" text-anchor="middle" fill="#333">so one mode is tracked;</text>
+  <text x="347" y="468" font-size="12" text-anchor="middle" fill="#333">confirm it is still TE0</text>
+
+  <rect x="470" y="346" width="185" height="150" rx="6" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="562" y="368" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3. Read the loss</text>
+  <text x="562" y="392" font-size="12" text-anchor="middle" fill="#333">loss shows as Im(n_eff) &lt; 0</text>
+  <text x="562" y="414" font-size="12" text-anchor="middle" fill="#333">dB = −20/ln10 · k0 ·</text>
+  <text x="562" y="430" font-size="12" text-anchor="middle" fill="#333">Im(n_eff) · distance</text>
+  <text x="562" y="452" font-size="12" text-anchor="middle" fill="#333">90° bend: distance = R·π/2</text>
+  <text x="562" y="468" font-size="12" text-anchor="middle" fill="#333">ring round trip: 2πR</text>
+
+  <rect x="685" y="346" width="185" height="150" rx="6" fill="#ebfbee" stroke="#2b8a3e"/>
+  <text x="777" y="368" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4. Trust test</text>
+  <text x="777" y="392" font-size="12" text-anchor="middle" fill="#333">change the PML strength,</text>
+  <text x="777" y="408" font-size="12" text-anchor="middle" fill="#333">its thickness, and the</text>
+  <text x="777" y="424" font-size="12" text-anchor="middle" fill="#333">window size</text>
+  <text x="777" y="446" font-size="12" text-anchor="middle" fill="#333">the loss must not move,</text>
+  <text x="777" y="462" font-size="12" text-anchor="middle" fill="#333">or the PML, not the</text>
+  <text x="777" y="478" font-size="12" text-anchor="middle" fill="#333">physics, sets the number</text>
+
+  <line x1="225" y1="421" x2="251" y2="421" stroke="#333" stroke-width="2"/>
+  <polygon points="249,415 249,427 257,421" fill="#333"/>
+  <line x1="440" y1="421" x2="466" y2="421" stroke="#333" stroke-width="2"/>
+  <polygon points="464,415 464,427 472,421" fill="#333"/>
+  <line x1="655" y1="421" x2="681" y2="421" stroke="#333" stroke-width="2"/>
+  <polygon points="679,415 679,427 687,421" fill="#333"/>
+
+  <rect x="40" y="512" width="830" height="104" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="455" y="534" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Read before using femwell's own bend example</text>
+  <text x="56" y="558" font-size="12.5" fill="#333">• Its docs call the Python method an effective-epsilon approximation, with a more precise version in the Julia example.</text>
+  <text x="56" y="577" font-size="12.5" fill="#333">• Its PML strength, thickness and offset are set for a 220 nm silicon wire, not for our nitride guide.</text>
+  <text x="56" y="596" font-size="12.5" fill="#333">• Its plotted transmission uses the last loop value of radius, not the whole array. Use the loss formula above instead.</text>
+</svg>

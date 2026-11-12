@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="840" fill="#ffffff"/>
+
+<!-- ===== PANEL A : the budget ladder ===== -->
+<text x="36" y="30" font-size="15" font-weight="bold">A — the size of the problem</text>
+
+<line x1="150" y1="60" x2="150" y2="470" stroke="#333" stroke-width="1.2"/>
+<polygon points="150,470 145,460 155,460" fill="#333"/>
+
+<!-- decade ticks -->
+<g font-size="10.5" fill="#777">
+<line x1="144" y1="72"  x2="156" y2="72"  stroke="#bbb"/><text x="138" y="76"  text-anchor="end">10&#185;&#8310;</text>
+<line x1="144" y1="122" x2="156" y2="122" stroke="#bbb"/><text x="138" y="126" text-anchor="end">10&#185;&#179;</text>
+<line x1="144" y1="222" x2="156" y2="222" stroke="#bbb"/><text x="138" y="226" text-anchor="end">10&#8311;</text>
+<line x1="144" y1="272" x2="156" y2="272" stroke="#bbb"/><text x="138" y="276" text-anchor="end">10&#8309;</text>
+<line x1="144" y1="422" x2="156" y2="422" stroke="#bbb"/><text x="138" y="426" text-anchor="end">10&#178;</text>
+</g>
+<text x="92" y="265" font-size="11" text-anchor="middle" transform="rotate(-90 92 265)">photons per second</text>
+
+<!-- pump bar -->
+<rect x="170" y="66" width="120" height="12" fill="#e08c1a"/>
+<text x="300" y="76" font-size="11.5">pump, ~1 mW at 1550 nm</text>
+
+<!-- pair rate -->
+<rect x="170" y="266" width="120" height="12" fill="#2f6fb5"/>
+<text x="300" y="276" font-size="11.5">pairs we want to count</text>
+
+<!-- dark count floor -->
+<line x1="170" y1="428" x2="700" y2="428" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="300" y="422" font-size="11.5" fill="#c0392b">detector dark-count floor</text>
+<text x="300" y="444" font-size="10.5" fill="#777">leaked pump must land BELOW this line</text>
+
+<!-- the gap -->
+<line x1="740" y1="72" x2="740" y2="428" stroke="#555" stroke-width="1"/>
+<line x1="734" y1="72" x2="746" y2="72" stroke="#555" stroke-width="1"/>
+<line x1="734" y1="428" x2="746" y2="428" stroke="#555" stroke-width="1"/>
+<text x="756" y="240" font-size="13" font-weight="bold">~10&#185;&#8308;</text>
+<text x="756" y="260" font-size="12">&#8776; 140 dB of suppression</text>
+<text x="756" y="282" font-size="11" fill="#777">order of magnitude only</text>
+
+<rect x="810" y="60" width="274" height="200" rx="4" fill="#fafafa" stroke="#ccc"/>
+<text x="826" y="82" font-size="12" font-weight="bold">who supplies it</text>
+<text x="826" y="106" font-size="11.5">one AMZI stage</text><text x="1068" y="106" font-size="11.5" text-anchor="end">20&#8211;30 dB</text>
+<text x="826" y="126" font-size="10.5" fill="#777">limited by coupler imbalance,</text>
+<text x="826" y="140" font-size="10.5" fill="#777">not by the sinusoid</text>
+<text x="826" y="164" font-size="11.5">S stages cascaded</text><text x="1068" y="164" font-size="11.5" text-anchor="end">S &#215; that</text>
+<text x="826" y="188" font-size="11.5">off-chip filtering</text><text x="1068" y="188" font-size="11.5" text-anchor="end">the rest</text>
+<line x1="826" y1="200" x2="1068" y2="200" stroke="#999"/>
+<text x="826" y="222" font-size="11.5" font-weight="bold" fill="#b5700f">On-chip filtering is partial by design.</text>
+<text x="826" y="242" font-size="11" fill="#555">Its job is to get the pump low enough that</text>
+<text x="826" y="256" font-size="11" fill="#555">the off-chip stage is not saturated.</text>
+
+<rect x="810" y="276" width="274" height="168" rx="4" fill="#fff3e0" stroke="#e08c1a"/>
+<text x="826" y="298" font-size="12" font-weight="bold" fill="#b5700f">the governing statement</text>
+<text x="826" y="322" font-size="11.5" fill="#555">achieved isolation =</text>
+<text x="836" y="342" font-size="12" font-weight="bold">min( filter extinction,</text>
+<text x="884" y="360" font-size="12" font-weight="bold">bypass isolation )</text>
+<text x="826" y="386" font-size="11" fill="#555">A 60 dB filter delivers 60 dB only if there</text>
+<text x="826" y="402" font-size="11" fill="#555">is no path around it. Placement sets a</text>
+<text x="826" y="418" font-size="11" fill="#555">floor the filter cannot lift &#8212; which is why</text>
+<text x="826" y="434" font-size="11" fill="#555">this is a floorplan problem, not a device one.</text>
+
+<!-- ===== PANEL B : the bypass paths ===== -->
+<line x1="36" y1="496" x2="1084" y2="496" stroke="#ddd"/>
+<text x="36" y="524" font-size="15" font-weight="bold">B — four ways the pump gets there anyway, with the filter working perfectly</text>
+
+<!-- quantum rail -->
+<line x1="80" y1="580" x2="900" y2="580" stroke="#2f6fb5" stroke-width="3.4"/>
+<text x="80" y="568" font-size="11" fill="#2f6fb5">quantum path &#8212; the pair</text>
+
+<!-- reject rail -->
+<path d="M 80 640 L 300 640 L 360 640 L 520 640 L 620 640 L 740 640 C 800 640 820 580 900 580"
+      fill="none" stroke="#e08c1a" stroke-width="3.4"/>
+<text x="80" y="664" font-size="11" fill="#e08c1a">reject path &#8212; the pump</text>
+
+<!-- 1 parallel coupling -->
+<rect x="150" y="572" width="140" height="76" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="220" y="700" font-size="11.5" font-weight="bold" fill="#c0392b" text-anchor="middle">1  evanescent coupling</text>
+<text x="220" y="716" font-size="10.5" fill="#555" text-anchor="middle">exponential in the gap,</text>
+<text x="220" y="730" font-size="10.5" fill="#555" text-anchor="middle">linear in the parallel run</text>
+
+<!-- 2 crossing -->
+<line x1="420" y1="660" x2="470" y2="560" stroke="#e08c1a" stroke-width="3.4"/>
+<circle cx="445" cy="610" r="0"/>
+<circle cx="452" cy="580" r="9" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+<text x="445" y="700" font-size="11.5" font-weight="bold" fill="#c0392b" text-anchor="middle">2  crossing</text>
+<text x="445" y="716" font-size="10.5" fill="#555" text-anchor="middle">every crossing leaks</text>
+<text x="445" y="730" font-size="10.5" fill="#555" text-anchor="middle">a measurable fraction</text>
+
+<!-- 3 slab scatter -->
+<g stroke="#c0392b" stroke-width="1.1" opacity="0.75">
+<line x1="620" y1="640" x2="596" y2="600"/><line x1="620" y1="640" x2="620" y2="596"/>
+<line x1="620" y1="640" x2="644" y2="600"/><line x1="620" y1="640" x2="664" y2="614"/>
+<line x1="620" y1="640" x2="576" y2="614"/>
+</g>
+<text x="640" y="700" font-size="11.5" font-weight="bold" fill="#c0392b" text-anchor="middle">3  scatter into the slab</text>
+<text x="640" y="716" font-size="10.5" fill="#555" text-anchor="middle">ignores waveguides entirely;</text>
+<text x="640" y="730" font-size="10.5" fill="#555" text-anchor="middle">only distance and trenches help</text>
+
+<!-- 4 shared facet -->
+<rect x="898" y="548" width="26" height="64" fill="#fff3e0" stroke="#c0392b" stroke-width="2"/>
+<text x="960" y="700" font-size="11.5" font-weight="bold" fill="#c0392b" text-anchor="middle">4  shared facet</text>
+<text x="960" y="716" font-size="10.5" fill="#555" text-anchor="middle">reject terminating inside the</text>
+<text x="960" y="730" font-size="10.5" fill="#555" text-anchor="middle">output fibre array pitch</text>
+
+<!-- ===== PANEL C ===== -->
+<rect x="36" y="752" width="516" height="76" rx="4" fill="#eaf6ec" stroke="#2e8b57"/>
+<text x="52" y="774" font-size="12" font-weight="bold">placement rules that follow</text>
+<text x="52" y="792" font-size="11" fill="#555">&#8226; an isolation corridor as an explicit floorplan line item, not slack</text>
+<text x="52" y="808" font-size="11" fill="#555">&#8226; no parallel runs inside the coupling-free spacing, at any length</text>
+<text x="52" y="824" font-size="11" fill="#555">&#8226; terminate reject light away from the output facet; count any crossing</text>
+
+<rect x="568" y="752" width="516" height="76" rx="4" fill="#fafafa" stroke="#ccc"/>
+<text x="584" y="774" font-size="12" font-weight="bold">what our checks can and cannot prove</text>
+<text x="584" y="792" font-size="11" fill="#555">CAN: spacing between polygons, crossing counts, where a guide terminates</text>
+<text x="584" y="808" font-size="11" fill="#c0392b">CANNOT: scattered-light coupling, slab modes, achieved extinction in dB</text>
+<text x="584" y="824" font-size="11" fill="#555">So isolation is a recorded design rule plus a declared known gap.</text>
+</svg>

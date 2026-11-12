@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="650" fill="#ffffff"/>
+  <text x="450" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">F6c — The facet: matching the tip to a fibre mode</text>
+  <text x="450" y="50" font-size="13" text-anchor="middle" fill="#555555">Sketch of the method. Shapes are illustrative, not computed values for our waveguide.</text>
+
+  <!-- PANEL A: overlap picture -->
+  <rect x="30" y="66" width="410" height="266" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="235" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Two fields on one cross-section</text>
+
+  <rect x="60" y="102" width="350" height="200" fill="#e8eef7" stroke="#8aa0bf"/>
+  <text x="235" y="118" font-size="12" text-anchor="middle" fill="#333">oxide window, field must die before the edge</text>
+
+  <circle cx="235" cy="212" r="80" fill="none" stroke="#d9480f" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <ellipse cx="235" cy="212" rx="34" ry="24" fill="#1f5fbf" fill-opacity="0.25" stroke="#1f5fbf" stroke-width="2.5"/>
+  <rect x="223" y="206" width="24" height="12" fill="#1f5fbf"/>
+  <text x="235" y="236" font-size="11" text-anchor="middle" fill="#1f5fbf">tip core</text>
+
+  <line x1="155" y1="212" x2="315" y2="212" stroke="#d9480f" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="235" y="190" font-size="12" text-anchor="middle" fill="#d9480f">MFD</text>
+  <text x="318" y="160" font-size="12" fill="#d9480f">fibre mode</text>
+  <text x="318" y="175" font-size="11" fill="#d9480f">Gaussian, radius = MFD/2</text>
+  <text x="318" y="260" font-size="12" fill="#1f5fbf">tip mode</text>
+  <text x="318" y="275" font-size="11" fill="#1f5fbf">solved by FEM</text>
+  <text x="235" y="322" font-size="12" text-anchor="middle" fill="#333">overlap integral compares the two shapes</text>
+
+  <!-- PANEL B: curve -->
+  <rect x="460" y="66" width="410" height="266" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="665" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Overlap versus fibre MFD</text>
+
+  <line x1="500" y1="278" x2="500" y2="112" stroke="#333" stroke-width="2"/>
+  <line x1="500" y1="278" x2="850" y2="278" stroke="#333" stroke-width="2"/>
+  <path d="M500,274 C540,274 585,132 650,132 C720,132 775,218 850,250" fill="none" stroke="#1f5fbf" stroke-width="3"/>
+  <line x1="650" y1="132" x2="650" y2="278" stroke="#888" stroke-dasharray="3 3"/>
+  <circle cx="650" cy="132" r="6" fill="#c92a2a"/>
+  <text x="660" y="124" font-size="12" fill="#c92a2a">best match, below 1</text>
+  <text x="650" y="294" font-size="12" text-anchor="middle" fill="#333">MFD close to the tip mode's own size</text>
+  <text x="675" y="312" font-size="12" text-anchor="middle" fill="#1a1a1a">fibre MFD (µm)</text>
+  <text x="472" y="196" font-size="12" text-anchor="middle" fill="#1a1a1a" transform="rotate(-90 472 196)">overlap c (amplitude)</text>
+  <text x="494" y="136" font-size="12" text-anchor="end" fill="#1a1a1a">1</text>
+  <text x="494" y="282" font-size="12" text-anchor="end" fill="#1a1a1a">0</text>
+
+  <!-- PANEL C: chain -->
+  <text x="450" y="356" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Procedure for the tip pass</text>
+
+  <rect x="40" y="368" width="185" height="124" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="132" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1. Tip cross-section</text>
+  <text x="132" y="414" font-size="12" text-anchor="middle" fill="#333">width w_t, thickness 300 nm</text>
+  <text x="132" y="430" font-size="12" text-anchor="middle" fill="#333">centred at (0, 0)</text>
+  <text x="132" y="452" font-size="12" text-anchor="middle" fill="#333">large oxide window,</text>
+  <text x="132" y="468" font-size="12" text-anchor="middle" fill="#333">check the tip mode is bound</text>
+
+  <rect x="255" y="368" width="185" height="124" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="347" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2. Solve the tip mode</text>
+  <text x="347" y="414" font-size="12" text-anchor="middle" fill="#333">compute_modes, then the</text>
+  <text x="347" y="430" font-size="12" text-anchor="middle" fill="#333">F4 tests: bound, then the</text>
+  <text x="347" y="446" font-size="12" text-anchor="middle" fill="#333">x-polarised family, top n_eff</text>
+  <text x="347" y="468" font-size="12" text-anchor="middle" fill="#333">field gone at window edge?</text>
+
+  <rect x="470" y="368" width="185" height="124" rx="6" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="562" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3. Fibre mode</text>
+  <text x="562" y="414" font-size="12" text-anchor="middle" fill="#333">Gaussian at the facet only</text>
+  <text x="562" y="430" font-size="12" text-anchor="middle" fill="#333">(z = 0), radius = MFD / 2</text>
+  <text x="562" y="452" font-size="12" text-anchor="middle" fill="#333">the MFD is a declared</text>
+  <text x="562" y="468" font-size="12" text-anchor="middle" fill="#333">input, not a result</text>
+
+  <rect x="685" y="368" width="185" height="124" rx="6" fill="#ebfbee" stroke="#2b8a3e"/>
+  <text x="777" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4. Overlap and sweep</text>
+  <text x="777" y="414" font-size="12" text-anchor="middle" fill="#333">power ≈ c² × te_fraction</text>
+  <text x="777" y="430" font-size="12" text-anchor="middle" fill="#333">loss dB = −10·log10(power)</text>
+  <text x="777" y="452" font-size="12" text-anchor="middle" fill="#333">sweep w_t and the MFD,</text>
+  <text x="777" y="468" font-size="12" text-anchor="middle" fill="#333">within the rule minimum</text>
+
+  <line x1="225" y1="430" x2="251" y2="430" stroke="#333" stroke-width="2"/>
+  <polygon points="249,424 249,436 257,430" fill="#333"/>
+  <line x1="440" y1="430" x2="466" y2="430" stroke="#333" stroke-width="2"/>
+  <polygon points="464,424 464,436 472,430" fill="#333"/>
+  <line x1="655" y1="430" x2="681" y2="430" stroke="#333" stroke-width="2"/>
+  <polygon points="679,424 679,436 687,430" fill="#333"/>
+
+  <rect x="40" y="508" width="830" height="124" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="455" y="530" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Read before using femwell's own fibre example</text>
+  <text x="56" y="554" font-size="12.5" fill="#333">• overlap() returns an amplitude between 0 and 1. The example's axis calls it "efficiency". Power is its square.</text>
+  <text x="56" y="574" font-size="12.5" fill="#333">• The example passes the y component, because its tip is taller than wide. A TE mode of ours is x-polarised.</text>
+  <text x="56" y="594" font-size="12.5" fill="#333">• overlap() normalises by the one component you pass, so power in the other component is ignored.</text>
+  <text x="56" y="614" font-size="12.5" fill="#333">• Not in the number: reflection, air gap, angle, facet roughness, and the silicon under a 3 µm oxide.</text>
+</svg>

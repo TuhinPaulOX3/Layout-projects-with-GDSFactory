@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="600" fill="#ffffff"/>
+<text x="36" y="30" font-size="14.5" font-weight="bold">A &#8212; where the numbers live</text>
+<text x="36" y="50" font-size="11.5" fill="#555">Same mesh, two element types. Red dots are degrees of freedom. Blue triangles are &#8220;core&#8221;.</text>
+
+<text x="90" y="86" font-size="13" font-weight="bold">ElementTriP0</text>
+<text x="90" y="106" font-size="11.5" fill="#555">one value per TRIANGLE, constant inside it</text>
+  <polygon points="90.0,260.0 170.0,260.0 90.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="116.7" cy="233.3" r="4.5" fill="#c0392b"/>
+  <polygon points="170.0,260.0 170.0,180.0 90.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="143.3" cy="206.7" r="4.5" fill="#c0392b"/>
+  <polygon points="90.0,180.0 170.0,180.0 90.0,100.0" fill="#2f6fb5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="116.7" cy="153.3" r="4.5" fill="#c0392b"/>
+  <polygon points="170.0,180.0 170.0,100.0 90.0,100.0" fill="#2f6fb5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="143.3" cy="126.7" r="4.5" fill="#c0392b"/>
+  <polygon points="170.0,260.0 250.0,260.0 170.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="196.7" cy="233.3" r="4.5" fill="#c0392b"/>
+  <polygon points="250.0,260.0 250.0,180.0 170.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="223.3" cy="206.7" r="4.5" fill="#c0392b"/>
+  <polygon points="170.0,180.0 250.0,180.0 170.0,100.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="196.7" cy="153.3" r="4.5" fill="#c0392b"/>
+  <polygon points="250.0,180.0 250.0,100.0 170.0,100.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="223.3" cy="126.7" r="4.5" fill="#c0392b"/>
+<text x="90" y="310" font-size="11.5">dofs = number of elements</text>
+<text x="90" y="330" font-size="11.5" fill="#2e8b57">the index step falls on triangle edges &#8212; exact</text>
+
+<text x="560" y="86" font-size="13" font-weight="bold">ElementTriP1</text>
+<text x="560" y="106" font-size="11.5" fill="#555">one value per VERTEX, linear in between</text>
+  <polygon points="560.0,260.0 640.0,260.0 560.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="640.0,260.0 640.0,180.0 560.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="560.0,180.0 640.0,180.0 560.0,100.0" fill="#2f6fb5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="640.0,180.0 640.0,100.0 560.0,100.0" fill="#2f6fb5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="640.0,260.0 720.0,260.0 640.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="720.0,260.0 720.0,180.0 640.0,180.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="640.0,180.0 720.0,180.0 640.0,100.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <polygon points="720.0,180.0 720.0,100.0 640.0,100.0" fill="#dce8f5" stroke="#9bb8d8" stroke-width="1.2"/>
+  <circle cx="560" cy="100" r="4.5" fill="#c0392b"/>
+  <circle cx="560" cy="180" r="4.5" fill="#c0392b"/>
+  <circle cx="560" cy="260" r="4.5" fill="#c0392b"/>
+  <circle cx="640" cy="100" r="4.5" fill="#c0392b"/>
+  <circle cx="640" cy="180" r="4.5" fill="#c0392b"/>
+  <circle cx="640" cy="260" r="4.5" fill="#c0392b"/>
+  <circle cx="720" cy="100" r="4.5" fill="#c0392b"/>
+  <circle cx="720" cy="180" r="4.5" fill="#c0392b"/>
+  <circle cx="720" cy="260" r="4.5" fill="#c0392b"/>
+<text x="560" y="310" font-size="11.5">dofs = number of vertices</text>
+<text x="560" y="330" font-size="11.5" fill="#c0392b">a vertex on the boundary would need TWO values</text>
+<text x="560" y="350" font-size="11.5" fill="#c0392b">&#8212; the step gets smeared across a triangle</text>
+
+<rect x="90" y="372" width="420" height="80" rx="4" fill="#fafafa" stroke="#ccc"/>
+<text x="106" y="394" font-size="12" font-weight="bold">on our actual mesh</text>
+<text x="106" y="416" font-size="11.5">3944 triangles, 2011 vertices</text>
+<text x="106" y="436" font-size="11.5">P0 &#8594; 3944 dofs      P1 &#8594; 2011 dofs</text>
+
+<rect x="560" y="372" width="494" height="80" rx="4" fill="#eaf6ec" stroke="#2e8b57"/>
+<text x="576" y="394" font-size="12" font-weight="bold">&#949; is a material property, so it belongs on P0</text>
+<text x="576" y="416" font-size="11.5">and it is n&#178;, not n. Easy slip, no error message.</text>
+<text x="576" y="436" font-size="11.5" fill="#555">The FIELD is solved on a richer basis. &#949; is not the field.</text>
+
+<line x1="36" y1="478" x2="1084" y2="478" stroke="#ddd"/>
+<rect x="36" y="498" width="1048" height="84" rx="4" fill="#fdeaea" stroke="#c0392b"/>
+<text x="52" y="520" font-size="12.5" font-weight="bold">the failure this chunk exists to prevent</text>
+<text x="52" y="542" font-size="11.5">A region you never assigned keeps the value basis.zeros() gave it: &#949; = 0.</text>
+<text x="52" y="562" font-size="11.5" fill="#c0392b">Nothing raises. The solve succeeds. You get effective indices back. They are meaningless.</text>
+<text x="52" y="578" font-size="11" fill="#555">Hence: assert not (epsilon == 0).any() &#8212; one line, immediately after assignment, every time.</text>
+</svg>

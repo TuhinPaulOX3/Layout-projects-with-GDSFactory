@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="660" fill="#ffffff"/>
+  <text x="450" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">F6b — From an escape-efficiency target to a coupling gap</text>
+  <text x="450" y="50" font-size="13" text-anchor="middle" fill="#555555">Sketch of the method. Curves are illustrative shapes, not computed values for our waveguide.</text>
+
+  <!-- PANEL A: supermodes -->
+  <rect x="30" y="66" width="410" height="258" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="235" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Two guides, two supermodes</text>
+
+  <rect x="45" y="120" width="180" height="96" fill="#e8eef7" stroke="#8aa0bf"/>
+  <rect x="80" y="150" width="30" height="30" fill="#1f5fbf"/>
+  <rect x="160" y="150" width="30" height="30" fill="#1f5fbf"/>
+  <text x="95" y="143" font-size="12" text-anchor="middle" fill="#1f5fbf">core</text>
+  <text x="175" y="143" font-size="12" text-anchor="middle" fill="#1f5fbf">core</text>
+  <line x1="110" y1="198" x2="160" y2="198" stroke="#c92a2a" stroke-width="2"/>
+  <line x1="110" y1="192" x2="110" y2="204" stroke="#c92a2a" stroke-width="2"/>
+  <line x1="160" y1="192" x2="160" y2="204" stroke="#c92a2a" stroke-width="2"/>
+  <text x="135" y="236" font-size="13" text-anchor="middle" fill="#c92a2a">gap g</text>
+  <text x="135" y="112" font-size="12" text-anchor="middle" fill="#333">identical guides, one window</text>
+
+  <text x="340" y="112" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">field across the pair</text>
+  <line x1="250" y1="165" x2="430" y2="165" stroke="#999"/>
+  <path d="M265,165 Q295,112 325,165" fill="none" stroke="#1f5fbf" stroke-width="2.5"/>
+  <path d="M355,165 Q385,112 415,165" fill="none" stroke="#1f5fbf" stroke-width="2.5"/>
+  <text x="340" y="190" font-size="12" text-anchor="middle" fill="#1f5fbf">even: same sign, index n_e (higher)</text>
+
+  <line x1="250" y1="255" x2="430" y2="255" stroke="#999"/>
+  <path d="M265,255 Q295,202 325,255" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+  <path d="M355,255 Q385,308 415,255" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+  <text x="340" y="298" font-size="12" text-anchor="middle" fill="#d9480f">odd: opposite sign, index n_o (lower)</text>
+  <text x="235" y="316" font-size="12" text-anchor="middle" fill="#333">Δn = n_e − n_o shrinks as g grows</text>
+
+  <!-- PANEL B: coupling vs length -->
+  <rect x="460" y="66" width="410" height="258" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="665" y="88" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Power coupled versus length</text>
+  <text x="665" y="108" font-size="12" text-anchor="middle" fill="#333">κ² = sin²(π L / 2L_x),   L_x = λ / (2 Δn)</text>
+
+  <line x1="500" y1="270" x2="500" y2="122" stroke="#333" stroke-width="2"/>
+  <line x1="500" y1="270" x2="850" y2="270" stroke="#333" stroke-width="2"/>
+  <path d="M500,270 C560,270 620,120 675,120 C730,120 790,270 850,270" fill="none" stroke="#1f5fbf" stroke-width="3"/>
+  <line x1="500" y1="250" x2="850" y2="250" stroke="#c92a2a" stroke-dasharray="6 4"/>
+  <circle cx="541" cy="250" r="6" fill="#c92a2a"/>
+  <line x1="541" y1="250" x2="541" y2="270" stroke="#c92a2a" stroke-dasharray="3 3"/>
+  <text x="505" y="244" font-size="12" fill="#c92a2a">target</text>
+  <text x="541" y="286" font-size="12" text-anchor="middle" fill="#c92a2a">L_c</text>
+  <text x="675" y="286" font-size="12" text-anchor="middle" fill="#1a1a1a">L_x</text>
+  <text x="850" y="286" font-size="12" text-anchor="middle" fill="#1a1a1a">2L_x</text>
+  <text x="494" y="126" font-size="12" text-anchor="end" fill="#1a1a1a">1</text>
+  <text x="494" y="274" font-size="12" text-anchor="end" fill="#1a1a1a">0</text>
+  <text x="675" y="304" font-size="12" text-anchor="middle" fill="#333">interaction length L</text>
+  <text x="728" y="144" font-size="12" fill="#1f5fbf">full transfer at L_x</text>
+  <text x="520" y="318" font-size="11" fill="#555">our target is a few percent, far down the first rise</text>
+
+  <!-- PANEL C: chain -->
+  <text x="450" y="348" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">The chain from target to gap</text>
+
+  <rect x="40" y="360" width="155" height="150" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="117" y="382" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1. The target</text>
+  <text x="117" y="406" font-size="12" text-anchor="middle" fill="#333">escape efficiency η</text>
+  <text x="117" y="422" font-size="12" text-anchor="middle" fill="#333">≈ 0.75, over-coupled</text>
+  <text x="117" y="444" font-size="12" text-anchor="middle" fill="#333">taken from the papers,</text>
+  <text x="117" y="460" font-size="12" text-anchor="middle" fill="#333">a dimensionless number</text>
+
+  <rect x="208" y="360" width="155" height="150" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="285" y="382" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2. Required κ²</text>
+  <text x="285" y="406" font-size="12" text-anchor="middle" fill="#333">κ² = η/(1 − η) · αL</text>
+  <text x="285" y="428" font-size="12" text-anchor="middle" fill="#333">α: power loss per length</text>
+  <text x="285" y="444" font-size="12" text-anchor="middle" fill="#333">L: ring length</text>
+  <text x="285" y="466" font-size="12" text-anchor="middle" fill="#333">weak-coupling form</text>
+
+  <rect x="376" y="360" width="155" height="150" rx="6" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="453" y="382" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3. Supermode sweep</text>
+  <text x="453" y="406" font-size="12" text-anchor="middle" fill="#333">two-guide cross-section</text>
+  <text x="453" y="422" font-size="12" text-anchor="middle" fill="#333">at several gaps g</text>
+  <text x="453" y="444" font-size="12" text-anchor="middle" fill="#333">pick the two TE modes</text>
+  <text x="453" y="460" font-size="12" text-anchor="middle" fill="#333">tabulate Δn(g)</text>
+
+  <rect x="544" y="360" width="155" height="150" rx="6" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="621" y="382" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4. Match the length</text>
+  <text x="621" y="406" font-size="12" text-anchor="middle" fill="#333">choose a length L_c</text>
+  <text x="621" y="422" font-size="12" text-anchor="middle" fill="#333">find the Δn that gives</text>
+  <text x="621" y="438" font-size="12" text-anchor="middle" fill="#333">the required κ²</text>
+  <text x="621" y="460" font-size="12" text-anchor="middle" fill="#333">read g off the table</text>
+
+  <rect x="712" y="360" width="155" height="150" rx="6" fill="#ebfbee" stroke="#2b8a3e"/>
+  <text x="789" y="382" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">5. Checks</text>
+  <text x="789" y="406" font-size="12" text-anchor="middle" fill="#333">g above the rule minimum</text>
+  <text x="789" y="428" font-size="12" text-anchor="middle" fill="#333">Δn converged against</text>
+  <text x="789" y="444" font-size="12" text-anchor="middle" fill="#333">mesh and window</text>
+  <text x="789" y="466" font-size="12" text-anchor="middle" fill="#333">how far κ² moves for a</text>
+  <text x="789" y="482" font-size="12" text-anchor="middle" fill="#333">gap error</text>
+
+  <line x1="195" y1="435" x2="204" y2="435" stroke="#333" stroke-width="2"/>
+  <polygon points="202,429 202,441 210,435" fill="#333"/>
+  <line x1="363" y1="435" x2="372" y2="435" stroke="#333" stroke-width="2"/>
+  <polygon points="370,429 370,441 378,435" fill="#333"/>
+  <line x1="531" y1="435" x2="540" y2="435" stroke="#333" stroke-width="2"/>
+  <polygon points="538,429 538,441 546,435" fill="#333"/>
+  <line x1="699" y1="435" x2="708" y2="435" stroke="#333" stroke-width="2"/>
+  <polygon points="706,429 706,441 714,435" fill="#333"/>
+
+  <rect x="40" y="526" width="827" height="118" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="453" y="548" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Keep in mind</text>
+  <text x="56" y="572" font-size="12.5" fill="#333">• Δn is a difference of two nearly equal numbers, so numerical noise matters here just as it did for n_g.</text>
+  <text x="56" y="592" font-size="12.5" fill="#333">• femwell's own coupled-mode example is marked "under construction, results are not yet all correct".</text>
+  <text x="56" y="610" font-size="12.5" fill="#333">  We use only compute_modes on the two-guide cross-section, plus the textbook formula above.</text>
+  <text x="56" y="630" font-size="12.5" fill="#333">• A straight-coupler model is an approximation for a curved ring. That is recorded as an approximation.</text>
+</svg>

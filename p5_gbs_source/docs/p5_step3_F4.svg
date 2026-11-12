@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="720" fill="#ffffff"/>
+
+<text x="36" y="30" font-size="14.5" font-weight="bold">A &#8212; every argument, and which ones you will actually touch</text>
+
+<rect x="36" y="48" width="1048" height="40" rx="4" fill="#f4f8fd" stroke="#9bb8d8"/>
+<text x="52" y="74" font-size="12" font-family="monospace">compute_modes(basis_epsilon_r, epsilon_r, wavelength, *, mu_r=1, num_modes=1, order=1,</text>
+<text x="52" y="90" font-size="12" font-family="monospace">              metallic_boundaries=False, radius=inf, n_guess=None, solver='scipy')</text>
+
+<g font-size="11.5">
+<rect x="36" y="110" width="516" height="26" fill="#eaf6ec" stroke="#2e8b57" stroke-width="0.8"/>
+<text x="48" y="128" font-family="monospace">basis_epsilon_r</text><text x="212" y="128">the P0 basis from F3</text>
+<rect x="36" y="140" width="516" height="26" fill="#eaf6ec" stroke="#2e8b57" stroke-width="0.8"/>
+<text x="48" y="158" font-family="monospace">epsilon_r</text><text x="212" y="158">the array you filled and asserted</text>
+<rect x="36" y="170" width="516" height="26" fill="#eaf6ec" stroke="#2e8b57" stroke-width="0.8"/>
+<text x="48" y="188" font-family="monospace">wavelength</text><text x="212" y="188">in &#181;m, because the geometry is in &#181;m</text>
+<rect x="36" y="200" width="516" height="26" fill="#eaf6ec" stroke="#2e8b57" stroke-width="0.8"/>
+<text x="48" y="218" font-family="monospace">num_modes</text><text x="212" y="218">how many eigenvalues to return</text>
+<rect x="36" y="230" width="516" height="26" fill="#fff8f0" stroke="#e08c1a" stroke-width="0.8"/>
+<text x="48" y="248" font-family="monospace">order</text><text x="212" y="248">polynomial order of the FIELD basis, not &#949;</text>
+<rect x="36" y="260" width="516" height="26" fill="#fff8f0" stroke="#e08c1a" stroke-width="0.8"/>
+<text x="48" y="278" font-family="monospace">n_guess</text><text x="212" y="278">where in the spectrum to look</text>
+<rect x="36" y="290" width="516" height="26" fill="#fdeaea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="48" y="308" font-family="monospace">radius</text><text x="212" y="308" font-weight="bold">inf = straight. Finite = a BEND. (F6)</text>
+<rect x="36" y="320" width="516" height="26" fill="#f0f0f0" stroke="#aaa" stroke-width="0.8"/>
+<text x="48" y="338" font-family="monospace">mu_r</text><text x="212" y="338" fill="#777">1 for everything we build</text>
+<rect x="36" y="350" width="516" height="26" fill="#f0f0f0" stroke="#aaa" stroke-width="0.8"/>
+<text x="48" y="368" font-family="monospace">metallic_boundaries</text><text x="212" y="368" fill="#777">window edge condition</text>
+<rect x="36" y="380" width="516" height="26" fill="#f0f0f0" stroke="#aaa" stroke-width="0.8"/>
+<text x="48" y="398" font-family="monospace">solver</text><text x="212" y="398" fill="#777">leave at 'scipy'</text>
+</g>
+
+<rect x="580" y="110" width="504" height="140" rx="4" fill="#fff8f0" stroke="#e08c1a"/>
+<text x="596" y="132" font-size="12" font-weight="bold" fill="#b5700f">two that are easy to confuse</text>
+<text x="596" y="156" font-size="11.5"><tspan font-family="monospace">order</tspan> is the FIELD basis, built inside femwell.</text>
+<text x="596" y="174" font-size="11.5">It has nothing to do with the P0 basis you made for &#949;.</text>
+<text x="596" y="196" font-size="11.5">order=1 is cheap; order=2 is more accurate and slower.</text>
+<text x="596" y="220" font-size="11.5" fill="#c0392b"><tspan font-family="monospace">radius</tspan> defaults to infinity. That default is the only</text>
+<text x="596" y="238" font-size="11.5" fill="#c0392b">reason your guide is straight.</text>
+
+<rect x="580" y="264" width="504" height="142" rx="4" fill="#fafafa" stroke="#ccc"/>
+<text x="596" y="286" font-size="12" font-weight="bold">what comes back: a Modes object</text>
+<text x="596" y="308" font-size="11.5">iterable and indexable. Each Mode carries:</text>
+<text x="608" y="330" font-size="11.5"><tspan font-family="monospace">n_eff</tspan>  complex</text>
+<text x="608" y="348" font-size="11.5"><tspan font-family="monospace">te_fraction</tspan> / <tspan font-family="monospace">tm_fraction</tspan></text>
+<text x="608" y="366" font-size="11.5"><tspan font-family="monospace">calculate_effective_area()</tspan></text>
+<text x="608" y="384" font-size="11.5"><tspan font-family="monospace">calculate_propagation_loss()</tspan>, <tspan font-family="monospace">plot()</tspan></text>
+<text x="596" y="402" font-size="11" fill="#c0392b">Ordered by descending n_eff &#8212; NOT by polarisation.</text>
+
+<line x1="36" y1="432" x2="1084" y2="432" stroke="#ddd"/>
+<text x="36" y="460" font-size="14.5" font-weight="bold">B &#8212; n_eff is complex, and the imaginary part is not decoration</text>
+
+<line x1="140" y1="520" x2="620" y2="520" stroke="#333" stroke-width="1.2"/>
+<line x1="380" y1="480" x2="380" y2="650" stroke="#333" stroke-width="1.2"/>
+<text x="628" y="524" font-size="11.5">Re(n_eff)  &#8212; phase</text>
+<text x="380" y="470" font-size="11.5" text-anchor="middle">Im(n_eff)  &#8212; loss</text>
+
+<circle cx="500" cy="520" r="6" fill="#2e8b57"/>
+<text x="512" y="516" font-size="11" fill="#2e8b57">straight, real &#949;</text>
+<text x="512" y="532" font-size="10.5" fill="#777">Im = 0, lossless</text>
+
+<circle cx="470" cy="572" r="6" fill="#c0392b"/>
+<text x="482" y="568" font-size="11" fill="#c0392b">bend with a PML</text>
+<text x="482" y="584" font-size="10.5" fill="#777">Im &#62; 0, radiating</text>
+
+<rect x="700" y="480" width="384" height="112" rx="4" fill="#eaf6ec" stroke="#2e8b57"/>
+<text x="716" y="502" font-size="12" font-weight="bold">turning Im(n_eff) into dB/cm</text>
+<text x="716" y="526" font-size="12.5">&#945; = 2 k&#8320; Im(n_eff)       [nepers per length]</text>
+<text x="716" y="550" font-size="12.5">dB/cm = &#945; &#183; 10/ln(10) &#183; 10&#8308;   for &#945; in 1/&#181;m</text>
+<text x="716" y="576" font-size="11" fill="#555">femwell will do this for you: calculate_propagation_loss()</text>
+
+<rect x="700" y="604" width="384" height="78" rx="4" fill="#fdeaea" stroke="#c0392b"/>
+<text x="716" y="626" font-size="12" font-weight="bold">why a bend can report ZERO loss</text>
+<text x="716" y="646" font-size="11">Real &#949; everywhere &#8594; the matrices are real &#8594; Im(n_eff) = 0</text>
+<text x="716" y="664" font-size="11">by construction, bend or no bend. A radiating mode cannot</text>
+<text x="716" y="678" font-size="11">be seen until the model can absorb radiation. That is F6.</text>
+</svg>

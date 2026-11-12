@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="450" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">F5 — From n_eff to group index to ring radius</text>
+  <text x="450" y="50" font-size="13" text-anchor="middle" fill="#555555">Illustrative sketch of the method. Nothing here is a computed value for our waveguide.</text>
+
+  <!-- LEFT PANEL: plot -->
+  <rect x="30" y="66" width="440" height="376" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="250" y="90" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">n_eff falls as wavelength grows</text>
+
+  <!-- axes -->
+  <line x1="80" y1="380" x2="80" y2="110" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="380" x2="450" y2="380" stroke="#333" stroke-width="2"/>
+  <text x="250" y="412" font-size="14" text-anchor="middle" fill="#1a1a1a">wavelength λ (µm)</text>
+  <text x="46" y="245" font-size="14" text-anchor="middle" fill="#1a1a1a" transform="rotate(-90 46 245)">n_eff</text>
+
+  <!-- curve -->
+  <path d="M110,130 C250,200 410,250 410,250" fill="none" stroke="none"/>
+  <path d="M110,130 Q250,200 410,250" fill="none" stroke="#1f5fbf" stroke-width="3"/>
+
+  <!-- secant through outer points, drawn slightly extended -->
+  <line x1="170" y1="161" x2="345" y2="231" stroke="#d9480f" stroke-width="2" stroke-dasharray="7 4"/>
+
+  <!-- drop lines -->
+  <line x1="181" y1="164" x2="181" y2="380" stroke="#888" stroke-dasharray="3 3"/>
+  <line x1="255" y1="195" x2="255" y2="380" stroke="#888" stroke-dasharray="3 3"/>
+  <line x1="331" y1="224" x2="331" y2="380" stroke="#888" stroke-dasharray="3 3"/>
+  <line x1="80" y1="195" x2="255" y2="195" stroke="#888" stroke-dasharray="3 3"/>
+
+  <!-- points -->
+  <circle cx="181" cy="164" r="6" fill="#1f5fbf"/>
+  <circle cx="255" cy="195" r="7" fill="#c92a2a"/>
+  <circle cx="331" cy="224" r="6" fill="#1f5fbf"/>
+
+  <!-- tick labels -->
+  <text x="181" y="398" font-size="13" text-anchor="middle" fill="#1a1a1a">λ₀ − h</text>
+  <text x="255" y="398" font-size="13" text-anchor="middle" fill="#1a1a1a">λ₀</text>
+  <text x="331" y="398" font-size="13" text-anchor="middle" fill="#1a1a1a">λ₀ + h</text>
+  <text x="76" y="199" font-size="13" text-anchor="end" fill="#c92a2a">n_eff(λ₀)</text>
+
+  <!-- annotations -->
+  <text x="130" y="146" font-size="13" fill="#1f5fbf">n₋</text>
+  <text x="344" y="216" font-size="13" fill="#1f5fbf">n₊</text>
+  <text x="352" y="254" font-size="13" fill="#d9480f">secant slope</text>
+  <text x="352" y="270" font-size="13" fill="#d9480f">= (n₊ − n₋) / 2h</text>
+  <text x="352" y="286" font-size="13" fill="#d9480f">negative number</text>
+  <text x="100" y="430" font-size="13" fill="#1a1a1a">Three solves, same mesh, same window, same order.</text>
+
+  <!-- RIGHT PANEL: pipeline -->
+  <text x="680" y="90" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">The procedure</text>
+
+  <rect x="500" y="102" width="360" height="44" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="680" y="120" font-size="13" text-anchor="middle" fill="#1a1a1a">1. Pick λ₀ and a small step h</text>
+  <text x="680" y="137" font-size="12" text-anchor="middle" fill="#444">three wavelengths: λ₀ − h, λ₀, λ₀ + h</text>
+
+  <line x1="680" y1="146" x2="680" y2="162" stroke="#333" stroke-width="2"/>
+  <polygon points="674,160 686,160 680,170" fill="#333"/>
+
+  <rect x="500" y="170" width="360" height="52" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="680" y="190" font-size="13" text-anchor="middle" fill="#1a1a1a">2. At each λ, rebuild ε from the Sellmeier curves</text>
+  <text x="680" y="207" font-size="12" text-anchor="middle" fill="#444">n_core(λ)² and n_clad(λ)² on the SAME mesh</text>
+
+  <line x1="680" y1="222" x2="680" y2="238" stroke="#333" stroke-width="2"/>
+  <polygon points="674,236 686,236 680,246" fill="#333"/>
+
+  <rect x="500" y="246" width="360" height="52" rx="6" fill="#e8f1ff" stroke="#1f5fbf"/>
+  <text x="680" y="266" font-size="13" text-anchor="middle" fill="#1a1a1a">3. compute_modes, then pick TE0</text>
+  <text x="680" y="283" font-size="12" text-anchor="middle" fill="#444">bound, te_fraction &gt; 0.5, highest n_eff of that family</text>
+
+  <line x1="680" y1="298" x2="680" y2="314" stroke="#333" stroke-width="2"/>
+  <polygon points="674,312 686,312 680,322" fill="#333"/>
+
+  <rect x="500" y="322" width="360" height="52" rx="6" fill="#fff4e6" stroke="#d9480f"/>
+  <text x="680" y="342" font-size="13" text-anchor="middle" fill="#1a1a1a">4. Central difference</text>
+  <text x="680" y="360" font-size="13" text-anchor="middle" fill="#1a1a1a">n_g = n_eff(λ₀) − λ₀ · (n₊ − n₋) / (2h)</text>
+
+  <line x1="680" y1="374" x2="680" y2="390" stroke="#333" stroke-width="2"/>
+  <polygon points="674,388 686,388 680,398" fill="#333"/>
+
+  <rect x="500" y="398" width="360" height="36" rx="6" fill="#ebfbee" stroke="#2b8a3e"/>
+  <text x="680" y="421" font-size="13" text-anchor="middle" fill="#1a1a1a">5. Ring: R = c / (2π · n_g · FSR)</text>
+
+  <!-- BOTTOM PANEL -->
+  <rect x="30" y="458" width="840" height="124" rx="8" fill="#f7f9fc" stroke="#9aa7b8"/>
+  <text x="450" y="482" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Where the slope comes from — both parts must be in the solve</text>
+
+  <rect x="50" y="494" width="390" height="74" rx="6" fill="#ffffff" stroke="#1f5fbf"/>
+  <text x="245" y="514" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f5fbf">Material dispersion</text>
+  <text x="245" y="533" font-size="12" text-anchor="middle" fill="#333">The index of nitride and of silica both fall with λ.</text>
+  <text x="245" y="550" font-size="12" text-anchor="middle" fill="#333">Enters through the Sellmeier functions, step 2.</text>
+
+  <rect x="460" y="494" width="390" height="74" rx="6" fill="#ffffff" stroke="#d9480f"/>
+  <text x="655" y="514" font-size="13" font-weight="bold" text-anchor="middle" fill="#d9480f">Geometric (waveguide) dispersion</text>
+  <text x="655" y="533" font-size="12" text-anchor="middle" fill="#333">At longer λ the mode spreads further into the oxide.</text>
+  <text x="655" y="550" font-size="12" text-anchor="middle" fill="#333">Enters through the solve itself, step 3. Large on 300 nm.</text>
+</svg>
