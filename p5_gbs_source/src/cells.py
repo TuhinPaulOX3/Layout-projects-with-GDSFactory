@@ -538,7 +538,7 @@ def die_assembly()->gf.Component:
     ring_4 = c << ring
     ring_4.connect('o1', tree.ports['o4'])
 
-    amzi = amzi_filter(fsr = FSR_TARGET, n_g = N_G, m = M_ORDER, k = K_ORDER, heater_length = HEATER_LENGTH, bend_dx=100, drop=40, taper_length=100,l_sep=220)
+    amzi = amzi_filter(fsr = FSR_TARGET, n_g = N_G, m = M_ORDER, k = K_ORDER, heater_length = HEATER_LENGTH, bend_dx=100, drop=40, taper_length=70,l_sep=220)
     amzi_1 = c << amzi
     amzi_1.connect('in', ring_1.ports['o2'])
     amzi_2 = c << amzi
@@ -548,7 +548,7 @@ def die_assembly()->gf.Component:
     amzi_4 = c << amzi
     amzi_4.connect('in', ring_4.ports['o2'])
 
-    length = reject_with_terminator(bend_dx=100, drop=40, taper_length=100).xsize
+    length = reject_with_terminator(bend_dx=100, drop=40, taper_length=70).xsize
 
     phase = phase_bank(HEATER_LENGTH)
     phase_1 = c << phase
