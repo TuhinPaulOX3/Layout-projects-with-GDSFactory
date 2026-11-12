@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 import kfactory as kf
 import math
+import time
 
 C = 299792458.0   # m/s
 N_G = 1.93398     # Step 3 design values
@@ -28,7 +29,7 @@ LAYERS = {
     "LABEL" : (66, 0),
 }
 
-DIE_W, DIE_H = 8008.7, 2304.9   # um, from export_final.py
+DIE_W, DIE_H = 7978.7, 2304.9   # um, from export_final.py
 
 failures = []
 
@@ -110,8 +111,10 @@ def chunk4(layout, top):
     check("every heater touches exactly 2 M3 regions (bad: x, y, count)",
           bad if bad else "none", not bad)
 
-    hist = Counter(heaters.interacting(kdb.Region(p)).count() for p in m3.each())
-    print(f"INFO  heaters per M3 region, {{heaters: regions}}: {dict(sorted(hist.items()))}")
+    hist = dict(sorted(Counter(
+        heaters.interacting(kdb.Region(p)).count() for p in m3.each()).items()))
+    check("heaters per M3 region (expected {0: 32, 1: 36, 2: 4, 4: 5})",
+          hist, hist == {0: 32, 1: 36, 2: 4, 4: 5})
 
 def chunk5(layout, top):
     print("--- chunk 5: rings ---")
@@ -151,14 +154,25 @@ def chunk5(layout, top):
 def main():
     layout = load()
     top = list(layout.top_cells())[0]
+
     chunk1(layout, top)
     chunk2(layout, top)
     chunk3(layout, top)
     chunk4(layout, top)
     chunk5(layout, top)
+
+    
     print()
     print("FAILED: " + ", ".join(failures) if failures else "all checks passed")
+    print("NOT CHECKED: AMZI delta-L (needs a reference build), terminator scatter, "
+          "reject/quantum isolation spacing (drc.py), optical performance, "
+          "gap value against real coupling (Step 3 estimate), port names (not stored in the GDS)")
     sys.exit(1 if failures else 0)
+
+    for fn in (chunk1, chunk2, chunk3, chunk4, chunk5):
+        t0 = time.perf_counter()
+        fn(layout, top)
+        print(f"      [{fn.__name__}: {time.perf_counter() - t0:.1f} s]")
 
 if __name__ == "__main__":
     main()
