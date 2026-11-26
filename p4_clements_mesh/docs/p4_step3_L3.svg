@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="sans-serif" font-size="12">
+<rect width="760" height="570" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">Step 3 — L3: C2 circuit read against the fingerprint (N = 12)</text>
+<text x="20" y="48" fill="#444">Each box = one MZI (blue bar in C2 Fig. 1(b)) on wires k and k+1. Count per column below.</text>
+<line x1="70" y1="70" x2="628" y2="70" stroke="#bbb"/>
+<text x="40" y="74">1</text>
+<line x1="70" y1="96" x2="628" y2="96" stroke="#bbb"/>
+<text x="40" y="100">2</text>
+<line x1="70" y1="122" x2="628" y2="122" stroke="#bbb"/>
+<text x="40" y="126">3</text>
+<line x1="70" y1="148" x2="628" y2="148" stroke="#bbb"/>
+<text x="40" y="152">4</text>
+<line x1="70" y1="174" x2="628" y2="174" stroke="#bbb"/>
+<text x="40" y="178">5</text>
+<line x1="70" y1="200" x2="628" y2="200" stroke="#bbb"/>
+<text x="40" y="204">6</text>
+<line x1="70" y1="226" x2="628" y2="226" stroke="#bbb"/>
+<text x="40" y="230">7</text>
+<line x1="70" y1="252" x2="628" y2="252" stroke="#bbb"/>
+<text x="40" y="256">8</text>
+<line x1="70" y1="278" x2="628" y2="278" stroke="#bbb"/>
+<text x="40" y="282">9</text>
+<line x1="70" y1="304" x2="628" y2="304" stroke="#bbb"/>
+<text x="40" y="308">10</text>
+<line x1="70" y1="330" x2="628" y2="330" stroke="#bbb"/>
+<text x="40" y="334">11</text>
+<line x1="70" y1="356" x2="628" y2="356" stroke="#bbb"/>
+<text x="40" y="360">12</text>
+<rect x="96" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="96" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="96" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="96" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="96" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="96" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="108.0" y="394">6</text>
+<text x="108.0" y="60" fill="#666">1</text>
+<rect x="140" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="140" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="140" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="140" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="140" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="152.0" y="394">5</text>
+<text x="152.0" y="60" fill="#666">2</text>
+<rect x="184" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="184" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="184" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="184" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="184" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="184" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="196.0" y="394">6</text>
+<text x="196.0" y="60" fill="#666">3</text>
+<rect x="228" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="228" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="228" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="228" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="228" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="240.0" y="394">5</text>
+<text x="240.0" y="60" fill="#666">4</text>
+<rect x="272" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="272" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="272" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="272" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="272" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="272" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="284.0" y="394">6</text>
+<text x="284.0" y="60" fill="#666">5</text>
+<rect x="316" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="316" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="316" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="316" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="316" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="328.0" y="394">5</text>
+<text x="328.0" y="60" fill="#666">6</text>
+<rect x="360" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="360" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="360" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="360" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="360" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="360" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="372.0" y="394">6</text>
+<text x="372.0" y="60" fill="#666">7</text>
+<rect x="404" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="404" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="404" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="404" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="404" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="416.0" y="394">5</text>
+<text x="416.0" y="60" fill="#666">8</text>
+<rect x="448" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="448" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="448" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="448" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="448" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="448" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="460.0" y="394">6</text>
+<text x="460.0" y="60" fill="#666">9</text>
+<rect x="492" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="492" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="492" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="492" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="492" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="504.0" y="394">5</text>
+<text x="504.0" y="60" fill="#666">10</text>
+<rect x="536" y="72" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="536" y="124" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="536" y="176" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="536" y="228" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="536" y="280" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="536" y="332" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="548.0" y="394">6</text>
+<text x="548.0" y="60" fill="#666">11</text>
+<rect x="580" y="98" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="580" y="150" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="580" y="202" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="580" y="254" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<rect x="580" y="306" width="32" height="28" fill="#2a4aa8" opacity="0.85"/>
+<text x="592.0" y="394">5</text>
+<text x="592.0" y="60" fill="#666">12</text>
+<text x="30" y="394">per col</text>
+<text x="30" y="60" fill="#666">col</text>
+<text x="20" y="422" font-weight="bold">MZIs  N(N−1)/2</text><text x="230" y="422">66</text><text x="280" y="422" fill="#333">6×6 + 6×5 = 66 (count from figure)</text>
+<text x="20" y="442" font-weight="bold">depth  N</text><text x="230" y="442">12</text><text x="280" y="442" fill="#333">12 columns (paper: circuit depth 12)</text>
+<text x="20" y="462" font-weight="bold">crossings</text><text x="230" y="462">0</text><text x="280" y="462" fill="#333">every box sits on adjacent wires</text>
+<text x="20" y="482" font-weight="bold">phases in MZIs  N(N−1)</text><text x="230" y="482">132</text><text x="280" y="482" fill="#333">66 θ (inside blue bar) + 66 φ (red, bottom output)</text>
+<text x="20" y="502" font-weight="bold">extra input/output PSs</text><text x="230" y="502">24</text><text x="280" y="502" fill="#333">12 left + 12 right red marks</text>
+<text x="20" y="522" font-weight="bold">total phase shifters</text><text x="230" y="522">156</text><text x="280" y="522" fill="#333">132 + 24 (paper: 156); drivers 132</text>
+</svg>

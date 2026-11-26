@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 816" width="1020" height="816" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="816" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 2 — T2: the 2×2 MZI as a tunable beam splitter</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · the circuit (one MZI, left to right)</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<g stroke="#1f6fb4" stroke-width="2.4" fill="none">
+<line x1="44" y1="120" x2="150" y2="120"/>
+<line x1="44" y1="200" x2="150" y2="200"/>
+</g>
+<text x="44" y="110" font-size="12" fill="#333">1 (in)</text>
+<text x="44" y="222" font-size="12" fill="#333">2 (in)</text>
+<rect x="150" y="102" width="70" height="116" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="185" y="158" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">C</text>
+<text x="185" y="174" text-anchor="middle" font-size="10.5" fill="#666">50:50</text>
+<g stroke="#1f6fb4" stroke-width="2.4" fill="none">
+<line x1="220" y1="120" x2="440" y2="120"/>
+<line x1="220" y1="200" x2="440" y2="200"/>
+</g>
+<rect x="270" y="108" width="110" height="24" rx="4" fill="#d9534f" opacity="0.88"/>
+<text x="325" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">θ</text>
+<text x="325" y="100" text-anchor="middle" font-size="11.5" fill="#9c2a24">internal phase</text>
+<rect x="440" y="102" width="70" height="116" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="475" y="158" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">C</text>
+<text x="475" y="174" text-anchor="middle" font-size="10.5" fill="#666">50:50</text>
+<g stroke="#1f6fb4" stroke-width="2.4" fill="none">
+<line x1="510" y1="120" x2="650" y2="120"/>
+<line x1="510" y1="200" x2="650" y2="200"/>
+</g>
+<rect x="540" y="188" width="80" height="24" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="580" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">φ</text>
+<text x="580" y="232" text-anchor="middle" font-size="11.5" fill="#8a5d06">external phase</text>
+<text x="656" y="124" font-size="12" fill="#333">1 (out)</text>
+<text x="656" y="204" font-size="12" fill="#333">2 (out)</text>
+<path d="M 150 254 L 150 262 L 510 262 L 510 254" stroke="#555" fill="none" stroke-width="1.3"/>
+<text x="330" y="280" text-anchor="middle" font-size="12" fill="#555">interferometer: sets how the power splits</text>
+<text x="580" y="280" text-anchor="middle" font-size="12" fill="#555"> </text>
+<rect x="730" y="86" width="256" height="156" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.3"/>
+<text x="744" y="108" font-size="12.5" font-weight="bold" fill="#1a1a1a">words used from here on</text>
+<text x="744" y="130" font-size="12" fill="#444"><tspan font-weight="bold">bar</tspan>: light stays in its waveguide</text>
+<text x="744" y="146" font-size="12" fill="#444">   (in 1 → out 1,  in 2 → out 2)</text>
+<text x="744" y="168" font-size="12" fill="#444"><tspan font-weight="bold">cross</tspan>: light switches waveguide</text>
+<text x="744" y="184" font-size="12" fill="#444">   (in 1 → out 2,  in 2 → out 1)</text>
+<text x="744" y="208" font-size="11.5" font-style="italic" fill="#777">top waveguide = 1, bottom = 2.</text>
+<text x="744" y="224" font-size="11.5" font-style="italic" fill="#777">θ sits on the top arm, φ after C₂.</text>
+<text x="34" y="360" font-size="14" font-weight="bold" fill="#8a5d06">B · the transfer matrix</text>
+<line x1="34" y1="366" x2="986" y2="366" stroke="#ddd8d0" stroke-width="1.2"/>
+<text x="34" y="388" font-size="12.5" fill="#444">Each coupler C and each phase shifter is a 2×2 matrix. Multiply them in the order the light meets them:</text>
+<rect x="34" y="400" width="952" height="102" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.6"/>
+<text x="52" y="428" font-size="14" fill="#1a1a1a" font-family="Georgia, serif">T(θ, φ)  =  diag(1, e<tspan font-size="10" dy="-5">iφ</tspan><tspan dy="5">)  ·  C  ·  diag(e</tspan><tspan font-size="10" dy="-5">iθ</tspan><tspan dy="5">, 1)  ·  C</tspan></text>
+<text x="52" y="456" font-size="14" fill="#1a1a1a" font-family="Georgia, serif">The interferometer part, C · diag(e<tspan font-size="10" dy="-5">iθ</tspan><tspan dy="5">, 1) · C, works out to</tspan></text>
+<text x="52" y="486" font-size="14" font-weight="bold" fill="#1a1a1a" font-family="Georgia, serif">i · e<tspan font-size="10" dy="-5">iθ/2</tspan><tspan dy="5">  ·  [ [ sin(θ/2),  cos(θ/2) ] , [ cos(θ/2),  −sin(θ/2) ] ]</tspan></text>
+<text x="34" y="536" font-size="14" font-weight="bold" fill="#8a5d06">C · what θ does to the power  (φ does not appear here)</text>
+<line x1="34" y1="542" x2="986" y2="542" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="70" y="586" width="400" height="128" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<line x1="70" y1="714" x2="470" y2="714" stroke="#eee" stroke-width="1"/>
+<text x="62" y="718" text-anchor="end" font-size="11" fill="#666">0</text>
+<line x1="70" y1="650.0" x2="470" y2="650.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="654.0" text-anchor="end" font-size="11" fill="#666">0.5</text>
+<line x1="70" y1="586" x2="470" y2="586" stroke="#eee" stroke-width="1"/>
+<text x="62" y="590" text-anchor="end" font-size="11" fill="#666">1</text>
+<line x1="70.0" y1="714" x2="70.0" y2="719" stroke="#666" stroke-width="1"/>
+<text x="70.0" y="733" text-anchor="middle" font-size="11.5" fill="#444">0</text>
+<line x1="170.0" y1="714" x2="170.0" y2="719" stroke="#666" stroke-width="1"/>
+<text x="170.0" y="733" text-anchor="middle" font-size="11.5" fill="#444">π/2</text>
+<line x1="270.0" y1="714" x2="270.0" y2="719" stroke="#666" stroke-width="1"/>
+<text x="270.0" y="733" text-anchor="middle" font-size="11.5" fill="#444">π</text>
+<line x1="370.0" y1="714" x2="370.0" y2="719" stroke="#666" stroke-width="1"/>
+<text x="370.0" y="733" text-anchor="middle" font-size="11.5" fill="#444">3π/2</text>
+<line x1="470.0" y1="714" x2="470.0" y2="719" stroke="#666" stroke-width="1"/>
+<text x="470.0" y="733" text-anchor="middle" font-size="11.5" fill="#444">2π</text>
+<text x="270.0" y="752" text-anchor="middle" font-size="12" fill="#333">θ</text>
+<polyline points="70.0,586.0 72.0,586.0 74.0,586.1 76.0,586.3 78.0,586.5 80.0,586.8 82.0,587.1 84.0,587.5 86.0,588.0 88.0,588.5 90.0,589.1 92.0,589.8 94.0,590.5 96.0,591.3 98.0,592.1 100.0,593.0 102.0,593.9 104.0,594.9 106.0,596.0 108.0,597.1 110.0,598.2 112.0,599.4 114.0,600.7 116.0,602.0 118.0,603.3 120.0,604.7 122.0,606.2 124.0,607.7 126.0,609.2 128.0,610.8 130.0,612.4 132.0,614.0 134.0,615.7 136.0,617.4 138.0,619.2 140.0,620.9 142.0,622.8 144.0,624.6 146.0,626.4 148.0,628.3 150.0,630.2 152.0,632.1 154.0,634.1 156.0,636.0 158.0,638.0 160.0,640.0 162.0,642.0 164.0,644.0 166.0,646.0 168.0,648.0 170.0,650.0 172.0,652.0 174.0,654.0 176.0,656.0 178.0,658.0 180.0,660.0 182.0,662.0 184.0,664.0 186.0,665.9 188.0,667.9 190.0,669.8 192.0,671.7 194.0,673.6 196.0,675.4 198.0,677.2 200.0,679.1 202.0,680.8 204.0,682.6 206.0,684.3 208.0,686.0 210.0,687.6 212.0,689.2 214.0,690.8 216.0,692.3 218.0,693.8 220.0,695.3 222.0,696.7 224.0,698.0 226.0,699.3 228.0,700.6 230.0,701.8 232.0,702.9 234.0,704.0 236.0,705.1 238.0,706.1 240.0,707.0 242.0,707.9 244.0,708.7 246.0,709.5 248.0,710.2 250.0,710.9 252.0,711.5 254.0,712.0 256.0,712.5 258.0,712.9 260.0,713.2 262.0,713.5 264.0,713.7 266.0,713.9 268.0,714.0 270.0,714.0 272.0,714.0 274.0,713.9 276.0,713.7 278.0,713.5 280.0,713.2 282.0,712.9 284.0,712.5 286.0,712.0 288.0,711.5 290.0,710.9 292.0,710.2 294.0,709.5 296.0,708.7 298.0,707.9 300.0,707.0 302.0,706.1 304.0,705.1 306.0,704.0 308.0,702.9 310.0,701.8 312.0,700.6 314.0,699.3 316.0,698.0 318.0,696.7 320.0,695.3 322.0,693.8 324.0,692.3 326.0,690.8 328.0,689.2 330.0,687.6 332.0,686.0 334.0,684.3 336.0,682.6 338.0,680.8 340.0,679.1 342.0,677.2 344.0,675.4 346.0,673.6 348.0,671.7 350.0,669.8 352.0,667.9 354.0,665.9 356.0,664.0 358.0,662.0 360.0,660.0 362.0,658.0 364.0,656.0 366.0,654.0 368.0,652.0 370.0,650.0 372.0,648.0 374.0,646.0 376.0,644.0 378.0,642.0 380.0,640.0 382.0,638.0 384.0,636.0 386.0,634.1 388.0,632.1 390.0,630.2 392.0,628.3 394.0,626.4 396.0,624.6 398.0,622.8 400.0,620.9 402.0,619.2 404.0,617.4 406.0,615.7 408.0,614.0 410.0,612.4 412.0,610.8 414.0,609.2 416.0,607.7 418.0,606.2 420.0,604.7 422.0,603.3 424.0,602.0 426.0,600.7 428.0,599.4 430.0,598.2 432.0,597.1 434.0,596.0 436.0,594.9 438.0,593.9 440.0,593.0 442.0,592.1 444.0,591.3 446.0,590.5 448.0,589.8 450.0,589.1 452.0,588.5 454.0,588.0 456.0,587.5 458.0,587.1 460.0,586.8 462.0,586.5 464.0,586.3 466.0,586.1 468.0,586.0 470.0,586.0" fill="none" stroke="#1f6fb4" stroke-width="2.4"/>
+<polyline points="70.0,714.0 72.0,714.0 74.0,713.9 76.0,713.7 78.0,713.5 80.0,713.2 82.0,712.9 84.0,712.5 86.0,712.0 88.0,711.5 90.0,710.9 92.0,710.2 94.0,709.5 96.0,708.7 98.0,707.9 100.0,707.0 102.0,706.1 104.0,705.1 106.0,704.0 108.0,702.9 110.0,701.8 112.0,700.6 114.0,699.3 116.0,698.0 118.0,696.7 120.0,695.3 122.0,693.8 124.0,692.3 126.0,690.8 128.0,689.2 130.0,687.6 132.0,686.0 134.0,684.3 136.0,682.6 138.0,680.8 140.0,679.1 142.0,677.2 144.0,675.4 146.0,673.6 148.0,671.7 150.0,669.8 152.0,667.9 154.0,665.9 156.0,664.0 158.0,662.0 160.0,660.0 162.0,658.0 164.0,656.0 166.0,654.0 168.0,652.0 170.0,650.0 172.0,648.0 174.0,646.0 176.0,644.0 178.0,642.0 180.0,640.0 182.0,638.0 184.0,636.0 186.0,634.1 188.0,632.1 190.0,630.2 192.0,628.3 194.0,626.4 196.0,624.6 198.0,622.8 200.0,620.9 202.0,619.2 204.0,617.4 206.0,615.7 208.0,614.0 210.0,612.4 212.0,610.8 214.0,609.2 216.0,607.7 218.0,606.2 220.0,604.7 222.0,603.3 224.0,602.0 226.0,600.7 228.0,599.4 230.0,598.2 232.0,597.1 234.0,596.0 236.0,594.9 238.0,593.9 240.0,593.0 242.0,592.1 244.0,591.3 246.0,590.5 248.0,589.8 250.0,589.1 252.0,588.5 254.0,588.0 256.0,587.5 258.0,587.1 260.0,586.8 262.0,586.5 264.0,586.3 266.0,586.1 268.0,586.0 270.0,586.0 272.0,586.0 274.0,586.1 276.0,586.3 278.0,586.5 280.0,586.8 282.0,587.1 284.0,587.5 286.0,588.0 288.0,588.5 290.0,589.1 292.0,589.8 294.0,590.5 296.0,591.3 298.0,592.1 300.0,593.0 302.0,593.9 304.0,594.9 306.0,596.0 308.0,597.1 310.0,598.2 312.0,599.4 314.0,600.7 316.0,602.0 318.0,603.3 320.0,604.7 322.0,606.2 324.0,607.7 326.0,609.2 328.0,610.8 330.0,612.4 332.0,614.0 334.0,615.7 336.0,617.4 338.0,619.2 340.0,620.9 342.0,622.8 344.0,624.6 346.0,626.4 348.0,628.3 350.0,630.2 352.0,632.1 354.0,634.1 356.0,636.0 358.0,638.0 360.0,640.0 362.0,642.0 364.0,644.0 366.0,646.0 368.0,648.0 370.0,650.0 372.0,652.0 374.0,654.0 376.0,656.0 378.0,658.0 380.0,660.0 382.0,662.0 384.0,664.0 386.0,665.9 388.0,667.9 390.0,669.8 392.0,671.7 394.0,673.6 396.0,675.4 398.0,677.2 400.0,679.1 402.0,680.8 404.0,682.6 406.0,684.3 408.0,686.0 410.0,687.6 412.0,689.2 414.0,690.8 416.0,692.3 418.0,693.8 420.0,695.3 422.0,696.7 424.0,698.0 426.0,699.3 428.0,700.6 430.0,701.8 432.0,702.9 434.0,704.0 436.0,705.1 438.0,706.1 440.0,707.0 442.0,707.9 444.0,708.7 446.0,709.5 448.0,710.2 450.0,710.9 452.0,711.5 454.0,712.0 456.0,712.5 458.0,712.9 460.0,713.2 462.0,713.5 464.0,713.7 466.0,713.9 468.0,714.0 470.0,714.0" fill="none" stroke="#d9534f" stroke-width="2.4"/>
+<text x="480" y="602" font-size="12.5" font-weight="bold" fill="#1f6fb4">cross = cos²(θ/2)</text>
+<text x="480" y="708" font-size="12.5" font-weight="bold" fill="#d9534f">bar = sin²(θ/2)</text>
+<text x="480" y="638" font-size="11.5" fill="#555">the two always sum to 1</text>
+<circle cx="70.0" cy="586.0" r="4.5" fill="#1a1a1a"/>
+<circle cx="170.0" cy="650.0" r="4.5" fill="#1a1a1a"/>
+<circle cx="270.0" cy="714.0" r="4.5" fill="#1a1a1a"/>
+<text x="80" y="614" font-size="11.5" fill="#1a1a1a">θ=0: all cross</text>
+<text x="170.0" y="640.0" text-anchor="middle" font-size="11.5" fill="#1a1a1a">θ=π/2: 50:50</text>
+<text x="280.0" y="704" font-size="11.5" fill="#1a1a1a">θ=π: all bar</text>
+<rect x="740" y="586" width="246" height="136" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+<text x="756" y="607" font-size="13" font-weight="bold" fill="#1a1a1a">What φ does</text>
+<text x="756" y="628" font-size="12" fill="#444">It multiplies output 2 by e<tspan font-size="9" dy="-4">iφ</tspan><tspan dy="4">.</tspan></text>
+<text x="756" y="647" font-size="12" fill="#444">A multiplication by a phase</text>
+<text x="756" y="663" font-size="12" fill="#444">changes no power, so the</text>
+<text x="756" y="679" font-size="12" fill="#444">split is untouched.</text>
+<text x="756" y="700" font-size="12" font-weight="bold" fill="#1f6fb4">It only matters when this</text>
+<text x="756" y="714" font-size="12" font-weight="bold" fill="#1f6fb4">light meets other light.</text>
+<rect x="34" y="758" width="952" height="44" rx="6" fill="#f3f1ec" stroke="#c9c4ba" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="52" y="778" font-size="12" fill="#555"><tspan font-weight="bold">Not drawn, covered later:</tspan> real couplers are never exactly 50:50 (T6) · θ and φ are heaters with a length and a power cost (T7) ·</text>
+<text x="52" y="794" font-size="12" fill="#555">how 28 of these blocks are stacked into a mesh, and where the extra phases of a full 2×2 unitary go (T3, T4)</text>
+</svg>

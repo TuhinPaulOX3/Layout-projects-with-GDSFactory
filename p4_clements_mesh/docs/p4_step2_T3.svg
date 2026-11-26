@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 800" width="1020" height="800" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="800" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 2 — T3: counting the degrees of freedom</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · the ledger: what the mesh must supply, and what it has</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="82" width="760" height="44" fill="#eef4fa" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="60" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">N</text>
+<text x="150" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZIs</text>
+<text x="150" y="117" text-anchor="middle" font-size="11" fill="#555">N(N−1)/2</text>
+<text x="330" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">phases inside MZIs</text>
+<text x="330" y="117" text-anchor="middle" font-size="11" fill="#555">2 × MZIs = N(N−1)</text>
+<text x="520" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">D column</text>
+<text x="520" y="117" text-anchor="middle" font-size="11" fill="#555">N</text>
+<text x="640" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">total</text>
+<text x="760" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">needed</text>
+<text x="760" y="117" text-anchor="middle" font-size="11" fill="#555">N²</text>
+<rect x="34" y="126" width="760" height="30" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="60" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">2</text>
+<text x="150" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">1</text>
+<text x="330" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">2</text>
+<text x="520" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">2</text>
+<text x="640" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">4</text>
+<text x="760" y="146" text-anchor="middle" font-size="13" fill="#1a1a1a">4</text>
+<rect x="34" y="156" width="760" height="30" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="60" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">3</text>
+<text x="150" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">3</text>
+<text x="330" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">6</text>
+<text x="520" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">3</text>
+<text x="640" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">9</text>
+<text x="760" y="176" text-anchor="middle" font-size="13" fill="#1a1a1a">9</text>
+<rect x="34" y="186" width="760" height="30" fill="#fdf3e3" stroke="#d6d1c8" stroke-width="1"/>
+<text x="60" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a">4</text>
+<text x="150" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a">6</text>
+<text x="330" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a">12</text>
+<text x="520" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a">4</text>
+<text x="640" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a" font-weight="bold">16</text>
+<text x="760" y="206" text-anchor="middle" font-size="13" fill="#1a1a1a" font-weight="bold">16</text>
+<rect x="34" y="216" width="760" height="30" fill="#fdf3e3" stroke="#d6d1c8" stroke-width="1"/>
+<text x="60" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a">8</text>
+<text x="150" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a">28</text>
+<text x="330" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a">56</text>
+<text x="520" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a">8</text>
+<text x="640" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a" font-weight="bold">64</text>
+<text x="760" y="236" text-anchor="middle" font-size="13" fill="#1a1a1a" font-weight="bold">64</text>
+<text x="814" y="196" font-size="12" fill="#1f6fb4" font-weight="bold">total = needed</text>
+<text x="814" y="214" font-size="12" fill="#444">in every row</text>
+<text x="814" y="238" font-size="11.5" font-style="italic" fill="#777">the mesh alone gives N(N−1);</text>
+<text x="814" y="254" font-size="11.5" font-style="italic" fill="#777">the last N must come from D</text>
+<text x="34" y="300" font-size="14" font-weight="bold" fill="#8a5d06">B · the same count, drawn for N = 4  (arrangement of the blocks: covered in T4)</text>
+<line x1="34" y1="306" x2="986" y2="306" stroke="#ddd8d0" stroke-width="1.2"/>
+<g stroke="#1f6fb4" stroke-width="2.2" fill="none">
+<line x1="50" y1="352" x2="680" y2="352"/>
+<line x1="50" y1="402" x2="680" y2="402"/>
+<line x1="50" y1="452" x2="680" y2="452"/>
+<line x1="50" y1="502" x2="680" y2="502"/>
+</g>
+<text x="44" y="356" text-anchor="end" font-size="11.5" fill="#333">1</text>
+<text x="44" y="406" text-anchor="end" font-size="11.5" fill="#333">2</text>
+<text x="44" y="456" text-anchor="end" font-size="11.5" fill="#333">3</text>
+<text x="44" y="506" text-anchor="end" font-size="11.5" fill="#333">4</text>
+<rect x="130" y="336" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="162" y="375.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="162" y="391.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="130" y="436" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="162" y="475.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="162" y="491.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="230" y="386" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="262" y="425.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="262" y="441.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="330" y="336" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="362" y="375.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="362" y="391.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="330" y="436" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="362" y="475.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="362" y="491.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="430" y="386" width="64" height="82" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="462" y="425.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="462" y="441.0" text-anchor="middle" font-size="11" fill="#9c2a24">θ  φ</text>
+<rect x="560" y="341" width="46" height="22" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="583" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">D</text>
+<rect x="560" y="391" width="46" height="22" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="583" y="406" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">D</text>
+<rect x="560" y="441" width="46" height="22" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="583" y="456" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">D</text>
+<rect x="560" y="491" width="46" height="22" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="583" y="506" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">D</text>
+<text x="583" y="324" text-anchor="middle" font-size="12" font-weight="bold" fill="#8a5d06">output phases</text>
+<text x="583" y="338" text-anchor="middle" font-size="11" fill="#8a5d06">one per mode</text>
+<text x="50" y="548" font-size="13" fill="#1a1a1a">6 MZIs × 2 phases = <tspan font-weight="bold">12</tspan>      +      4 in D = <tspan font-weight="bold">4</tspan>      →      <tspan font-weight="bold" fill="#1f6fb4">16 = 4²</tspan></text>
+<rect x="716" y="318" width="270" height="232" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.3"/>
+<text x="731" y="340" font-size="12.5" font-weight="bold" fill="#1a1a1a">why 2 per MZI, not 4</text>
+<g stroke="#1f6fb4" stroke-width="2.2" fill="none"><line x1="726" y1="400" x2="976" y2="400"/></g>
+<rect x="738" y="374" width="52" height="52" rx="5" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.5"/>
+<text x="764" y="404" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="764" y="418" text-anchor="middle" font-size="10.5" fill="#555">A</text>
+<rect x="912" y="374" width="52" height="52" rx="5" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.5"/>
+<text x="938" y="404" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="938" y="418" text-anchor="middle" font-size="10.5" fill="#555">B</text>
+<rect x="832" y="390" width="28" height="20" rx="4" fill="#c98a16" opacity="0.9"/>
+<text x="846" y="440" text-anchor="middle" font-size="11" fill="#8a5d06">one phase on</text>
+<text x="846" y="454" text-anchor="middle" font-size="11" fill="#8a5d06">the shared wire</text>
+<text x="731" y="480" font-size="11.5" fill="#444">It is A's output phase and B's input</text>
+<text x="731" y="496" font-size="11.5" fill="#444">phase at once. Count it once.</text>
+<text x="731" y="520" font-size="11.5" fill="#9c2a24">4 per block would give 6 × 4 = 24 &gt; 16</text>
+<text x="731" y="536" font-size="11.5" fill="#9c2a24">for N = 4: every shared phase counted twice.</text>
+<rect x="34" y="582" width="952" height="92" rx="6" fill="#fdecea" stroke="#d9534f" stroke-width="1.6"/>
+<text x="52" y="606" font-size="13" font-weight="bold" fill="#9c2a24">What the count proves, and what it does not</text>
+<text x="52" y="628" font-size="12" fill="#7a211c">Necessary:  fewer than N² phases can never reach every unitary, so the mesh needs at least this many.</text>
+<text x="52" y="647" font-size="12" fill="#7a211c">Not sufficient:  N² phases could still be placed so that some unitaries stay out of reach. Reaching all of them is shown by a</text>
+<text x="52" y="664" font-size="12" fill="#7a211c">construction (a step-by-step recipe that produces θ and φ for any target U). That recipe comes from the literature, Step 3.</text>
+<rect x="34" y="696" width="952" height="76" rx="6" fill="#f3f1ec" stroke="#c9c4ba" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="52" y="718" font-size="12" fill="#555"><tspan font-weight="bold">Not drawn, covered later:</tspan> which wire each block sits on, and how deep the mesh is (T4) · the exact position of φ inside a block and the recipe that</text>
+<text x="52" y="736" font-size="12" fill="#555">sets every θ and φ (Step 3, primary reference) · what each phase costs in heater area and routing (T7) · whether D is built at all in this</text>
+<text x="52" y="754" font-size="12" fill="#555">chip, which is a floor-plan decision in Step 4</text>
+</svg>

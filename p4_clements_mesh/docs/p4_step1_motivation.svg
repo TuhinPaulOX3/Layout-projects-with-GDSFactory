@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="600" fill="#fbfaf8"/>
+
+  <text x="500" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">Step 1 — What a universal linear optical processor is, and what it is for</text>
+
+  <!-- ===== input modes ===== -->
+  <text x="88" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">input modes</text>
+  <text x="88" y="108" text-anchor="middle" font-size="12" fill="#666">a₁ … a₈</text>
+  <g stroke="#1f6fb4" stroke-width="2.2" fill="none">
+    <line x1="52" y1="140" x2="300" y2="140"/>
+    <line x1="52" y1="168" x2="300" y2="168"/>
+    <line x1="52" y1="196" x2="300" y2="196"/>
+    <line x1="52" y1="224" x2="300" y2="224"/>
+    <line x1="52" y1="252" x2="300" y2="252"/>
+    <line x1="52" y1="280" x2="300" y2="280"/>
+    <line x1="52" y1="308" x2="300" y2="308"/>
+    <line x1="52" y1="336" x2="300" y2="336"/>
+  </g>
+  <g fill="#1f6fb4">
+    <polygon points="300,140 292,136 292,144"/>
+    <polygon points="300,168 292,164 292,172"/>
+    <polygon points="300,196 292,192 292,200"/>
+    <polygon points="300,224 292,220 292,228"/>
+    <polygon points="300,252 292,248 292,256"/>
+    <polygon points="300,280 292,276 292,284"/>
+    <polygon points="300,308 292,304 292,312"/>
+    <polygon points="300,336 292,332 292,340"/>
+  </g>
+
+  <!-- ===== the processor box ===== -->
+  <rect x="300" y="112" width="400" height="252" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.4"/>
+  <text x="500" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">U  —  any 8 × 8 unitary</text>
+  <text x="500" y="160" text-anchor="middle" font-size="12.5" fill="#555">one chip, reprogrammed by phase alone</text>
+
+  <!-- tiny mesh sketch inside -->
+  <g stroke="#9aa5ad" stroke-width="1.3" fill="none">
+    <line x1="330" y1="200" x2="670" y2="200"/>
+    <line x1="330" y1="228" x2="670" y2="228"/>
+    <line x1="330" y1="256" x2="670" y2="256"/>
+    <line x1="330" y1="284" x2="670" y2="284"/>
+  </g>
+  <g fill="#d9534f" opacity="0.85">
+    <rect x="348" y="193" width="26" height="14" rx="3"/>
+    <rect x="348" y="249" width="26" height="14" rx="3"/>
+    <rect x="396" y="221" width="26" height="14" rx="3"/>
+    <rect x="396" y="277" width="26" height="14" rx="3"/>
+    <rect x="444" y="193" width="26" height="14" rx="3"/>
+    <rect x="444" y="249" width="26" height="14" rx="3"/>
+    <rect x="492" y="221" width="26" height="14" rx="3"/>
+    <rect x="492" y="277" width="26" height="14" rx="3"/>
+    <rect x="540" y="193" width="26" height="14" rx="3"/>
+    <rect x="540" y="249" width="26" height="14" rx="3"/>
+    <rect x="588" y="221" width="26" height="14" rx="3"/>
+    <rect x="588" y="277" width="26" height="14" rx="3"/>
+  </g>
+  <text x="500" y="320" text-anchor="middle" font-size="11.5" fill="#777">a lattice of tunable 2×2 blocks — the architecture is settled in Step 2</text>
+  <text x="500" y="344" text-anchor="middle" font-size="12.5" font-style="italic" fill="#333">passive and lossless ⇒ U is unitary: nothing is added, nothing is thrown away</text>
+
+  <!-- ===== output modes ===== -->
+  <g stroke="#1f6fb4" stroke-width="2.2" fill="none">
+    <line x1="700" y1="140" x2="948" y2="140"/>
+    <line x1="700" y1="168" x2="948" y2="168"/>
+    <line x1="700" y1="196" x2="948" y2="196"/>
+    <line x1="700" y1="224" x2="948" y2="224"/>
+    <line x1="700" y1="252" x2="948" y2="252"/>
+    <line x1="700" y1="280" x2="948" y2="280"/>
+    <line x1="700" y1="308" x2="948" y2="308"/>
+    <line x1="700" y1="336" x2="948" y2="336"/>
+  </g>
+  <g fill="#1f6fb4">
+    <polygon points="948,140 940,136 940,144"/>
+    <polygon points="948,168 940,164 940,172"/>
+    <polygon points="948,196 940,192 940,200"/>
+    <polygon points="948,224 940,220 940,228"/>
+    <polygon points="948,252 940,248 940,256"/>
+    <polygon points="948,280 940,276 940,284"/>
+    <polygon points="948,308 940,304 940,312"/>
+    <polygon points="948,336 940,332 940,340"/>
+  </g>
+  <text x="912" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">output modes</text>
+  <text x="912" y="108" text-anchor="middle" font-size="12" fill="#666">b = U a</text>
+
+  <!-- ===== four uses ===== -->
+  <text x="500" y="404" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a1a">the same chip, four jobs</text>
+
+  <g font-size="12.5">
+    <rect x="28" y="420" width="222" height="86" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+    <text x="139" y="442" text-anchor="middle" font-weight="bold" fill="#1a1a1a">boson sampling / GBS</text>
+    <text x="139" y="462" text-anchor="middle" fill="#444">U mixes indistinguishable</text>
+    <text x="139" y="479" text-anchor="middle" fill="#444">photons; the output statistics</text>
+    <text x="139" y="496" text-anchor="middle" fill="#444">are the computation</text>
+
+    <rect x="266" y="420" width="222" height="86" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+    <text x="377" y="442" text-anchor="middle" font-weight="bold" fill="#1a1a1a">matrix–vector multiply</text>
+    <text x="377" y="462" text-anchor="middle" fill="#444">U is half of an SVD, so two</text>
+    <text x="377" y="479" text-anchor="middle" fill="#444">meshes plus attenuators give</text>
+    <text x="377" y="496" text-anchor="middle" fill="#444">an arbitrary matrix</text>
+
+    <rect x="504" y="420" width="222" height="86" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+    <text x="615" y="442" text-anchor="middle" font-weight="bold" fill="#1a1a1a">programmable photonics</text>
+    <text x="615" y="462" text-anchor="middle" fill="#444">one fabric, configured after</text>
+    <text x="615" y="479" text-anchor="middle" fill="#444">fabrication into filters,</text>
+    <text x="615" y="496" text-anchor="middle" fill="#444">switches, routers</text>
+
+    <rect x="742" y="420" width="230" height="86" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+    <text x="857" y="442" text-anchor="middle" font-weight="bold" fill="#1a1a1a">MIMO descrambling</text>
+    <text x="857" y="462" text-anchor="middle" fill="#444">undo the mixing a multimode</text>
+    <text x="857" y="479" text-anchor="middle" fill="#444">or multicore fibre applied —</text>
+    <text x="857" y="496" text-anchor="middle" fill="#444">the telecom use</text>
+  </g>
+
+  <!-- ===== the layout hook ===== -->
+  <rect x="28" y="524" width="944" height="56" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.6"/>
+  <text x="46" y="546" font-size="13" font-weight="bold" fill="#8a5d06">The layout problem, stated once:</text>
+  <text x="46" y="566" font-size="12.5" fill="#5e4206">the optics is 28 identical blocks on a regular grid. The hard part is 56 independent heaters, two per block, brought out to pads on ONE routing metal. Which of the two sets the die is measured in Step 4, not assumed.</text>
+</svg>

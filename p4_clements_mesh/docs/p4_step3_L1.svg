@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 740" width="1020" height="740" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="740" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 3 — L1: selection criteria, fixed before any paper is fetched</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · how a paper moves through the selection</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="84" width="150" height="96" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.5"/>
+<text x="109.0" y="104" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">candidate paper</text>
+<text x="109.0" y="122" text-anchor="middle" font-size="11" fill="#444">from my search, plus</text>
+<text x="109.0" y="137" text-anchor="middle" font-size="11" fill="#444">any you nominate;</text>
+<text x="109.0" y="152" text-anchor="middle" font-size="11" fill="#444">all judged the same way</text>
+<line x1="184" y1="132" x2="208" y2="132" stroke="#8a5d06" stroke-width="2"/>
+<polygon points="214,132 206,127 206,137" fill="#8a5d06"/>
+<rect x="214" y="84" width="220" height="96" rx="6" fill="#fdecea" stroke="#d9534f" stroke-width="1.5"/>
+<text x="324.0" y="104" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9c2a24">3 gates (pass or fail)</text>
+<text x="324.0" y="122" text-anchor="middle" font-size="11" fill="#444">G1 architecture</text>
+<text x="324.0" y="137" text-anchor="middle" font-size="11" fill="#444">G2 peer-reviewed</text>
+<text x="324.0" y="152" text-anchor="middle" font-size="11" fill="#444">G3 I can read the full text</text>
+<line x1="434" y1="132" x2="458" y2="132" stroke="#8a5d06" stroke-width="2"/>
+<polygon points="464,132 456,127 456,137" fill="#8a5d06"/>
+<rect x="464" y="84" width="230" height="96" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.5"/>
+<text x="579.0" y="104" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">6 scores, 0 to 3 each</text>
+<text x="579.0" y="122" text-anchor="middle" font-size="11" fill="#444">S1 to S6, each times its weight</text>
+<text x="579.0" y="137" text-anchor="middle" font-size="11" fill="#444">every score cites a figure</text>
+<text x="579.0" y="152" text-anchor="middle" font-size="11" fill="#444">or section; unread = 0</text>
+<line x1="694" y1="132" x2="718" y2="132" stroke="#8a5d06" stroke-width="2"/>
+<polygon points="724,132 716,127 716,137" fill="#8a5d06"/>
+<rect x="724" y="84" width="262" height="96" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.5"/>
+<text x="855.0" y="104" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#8a5d06">total out of 33, then a role</text>
+<text x="855.0" y="122" text-anchor="middle" font-size="11" fill="#444">≥ 20 and top: primary</text>
+<text x="855.0" y="137" text-anchor="middle" font-size="11" fill="#444">fails G1 only: secondary</text>
+<text x="855.0" y="152" text-anchor="middle" font-size="11" fill="#444">for one named topic</text>
+<text x="34" y="206" font-size="12" fill="#444"><tspan font-weight="bold" fill="#9c2a24">Safeguard:</tspan> if no paper that passes all three gates reaches 20 of 33, I say so and ask you. No primary is forced.  <tspan font-weight="bold">Ties:</tspan> higher S1, then S5, then S2.</text>
+<text x="34" y="236" font-size="14" font-weight="bold" fill="#8a5d06">B · the rubric, frozen</text>
+<line x1="34" y1="242" x2="986" y2="242" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="252" width="952" height="24" fill="#eef4fa" stroke="#9aa5ad" stroke-width="1"/>
+<text x="42" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">criterion</text>
+<text x="198" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">weight</text>
+<text x="254" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="440" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="626" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="812" y="268" font-size="11.5" font-weight="bold" fill="#1a1a1a">0</text>
+<rect x="34" y="276" width="952" height="26" fill="#fdecea" stroke="#e6b8b4" stroke-width="1"/>
+<text x="42" y="293" font-size="11.5" font-weight="bold" fill="#9c2a24">G1  architecture</text>
+<text x="198" y="293" font-size="11.5" fill="#7a211c">Rectangular nearest-neighbour MZI mesh, θ and φ in every MZI</text>
+<rect x="34" y="302" width="952" height="26" fill="#fdecea" stroke="#e6b8b4" stroke-width="1"/>
+<text x="42" y="319" font-size="11.5" font-weight="bold" fill="#9c2a24">G2  peer-reviewed</text>
+<text x="198" y="319" font-size="11.5" fill="#7a211c">Journal article or conference proceedings, not preprint only</text>
+<rect x="34" y="328" width="952" height="26" fill="#fdecea" stroke="#e6b8b4" stroke-width="1"/>
+<text x="42" y="345" font-size="11.5" font-weight="bold" fill="#9c2a24">G3  readable</text>
+<text x="198" y="345" font-size="11.5" fill="#7a211c">I can retrieve and read the full text in this session</text>
+<rect x="34" y="354" width="952" height="34" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="375" font-size="11" fill="#1a1a1a" font-weight="bold">S1  circuit figure</text>
+<text x="198" y="375" font-size="11" fill="#1a1a1a" font-weight="bold">×3</text>
+<text x="254" y="375" font-size="11" fill="#1a1a1a">full mesh: every MZI and its heaters</text>
+<text x="440" y="375" font-size="11" fill="#1a1a1a">full mesh, no heaters</text>
+<text x="626" y="375" font-size="11" fill="#1a1a1a">one cell or a sub-mesh</text>
+<text x="812" y="375" font-size="11" fill="#1a1a1a">none</text>
+<rect x="34" y="388" width="952" height="34" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="409" font-size="11" fill="#1a1a1a" font-weight="bold">S2  mode count N</text>
+<text x="198" y="409" font-size="11" fill="#1a1a1a" font-weight="bold">×2</text>
+<text x="254" y="409" font-size="11" fill="#1a1a1a">N = 8</text>
+<text x="440" y="409" font-size="11" fill="#1a1a1a">6 to 12, not 8</text>
+<text x="626" y="409" font-size="11" fill="#1a1a1a">4 to 5, or 13 to 20</text>
+<text x="812" y="409" font-size="11" fill="#1a1a1a">anything else</text>
+<rect x="34" y="422" width="952" height="34" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="443" font-size="11" fill="#1a1a1a" font-weight="bold">S3  platform</text>
+<text x="198" y="443" font-size="11" fill="#1a1a1a" font-weight="bold">×2</text>
+<text x="254" y="443" font-size="11" fill="#1a1a1a">SOI + thermo-optic heaters</text>
+<text x="440" y="443" font-size="11" fill="#1a1a1a">SiN + thermo-optic heaters</text>
+<text x="626" y="443" font-size="11" fill="#1a1a1a">other + thermo-optic</text>
+<text x="812" y="443" font-size="11" fill="#1a1a1a">non-thermal tuning</text>
+<rect x="34" y="456" width="952" height="34" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="477" font-size="11" fill="#1a1a1a" font-weight="bold">S4  figures of merit</text>
+<text x="198" y="477" font-size="11" fill="#1a1a1a" font-weight="bold">×1</text>
+<text x="254" y="477" font-size="11" fill="#1a1a1a">3 or more reported</text>
+<text x="440" y="477" font-size="11" fill="#1a1a1a">two reported</text>
+<text x="626" y="477" font-size="11" fill="#1a1a1a">one reported</text>
+<text x="812" y="477" font-size="11" fill="#1a1a1a">none</text>
+<rect x="34" y="490" width="952" height="34" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="511" font-size="11" fill="#1a1a1a" font-weight="bold">S5  electrical interface</text>
+<text x="198" y="511" font-size="11" fill="#1a1a1a" font-weight="bold">×2</text>
+<text x="254" y="511" font-size="11" fill="#1a1a1a">channels AND packaging, shown</text>
+<text x="440" y="511" font-size="11" fill="#1a1a1a">one of the two</text>
+<text x="626" y="511" font-size="11" fill="#1a1a1a">mentioned only</text>
+<text x="812" y="511" font-size="11" fill="#1a1a1a">not mentioned</text>
+<rect x="34" y="524" width="952" height="34" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="42" y="545" font-size="11" fill="#1a1a1a" font-weight="bold">S6  coupler information</text>
+<text x="198" y="545" font-size="11" fill="#1a1a1a" font-weight="bold">×1</text>
+<text x="254" y="545" font-size="11" fill="#1a1a1a">type, ratio, imbalance or its effect</text>
+<text x="440" y="545" font-size="11" fill="#1a1a1a">type and design ratio</text>
+<text x="626" y="545" font-size="11" fill="#1a1a1a">type only</text>
+<text x="812" y="545" font-size="11" fill="#1a1a1a">none</text>
+<text x="34" y="576" font-size="11.5" fill="#444">S4 counts from: loss, fidelity or extinction, heater power, thermal crosstalk, bandwidth.   Maximum total = 3 × (3+2+2+1+2+1) = <tspan font-weight="bold">33</tspan>.</text>
+<text x="34" y="602" font-size="14" font-weight="bold" fill="#8a5d06">C · what each criterion is protecting</text>
+<line x1="34" y1="608" x2="986" y2="608" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="624" width="470" height="38" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="46" y="647" font-size="12" font-weight="bold" fill="#8a5d06">G1</text>
+<text x="96" y="647" font-size="11" fill="#444">The project is a Clements mesh; a Reck figure cannot be reproduced.</text>
+<rect x="516" y="624" width="470" height="38" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="528" y="647" font-size="12" font-weight="bold" fill="#8a5d06">S1</text>
+<text x="578" y="647" font-size="11" fill="#444">Weighted most: a figure on screen comes before any number (Step 3 rule).</text>
+<rect x="34" y="670" width="470" height="38" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="46" y="693" font-size="12" font-weight="bold" fill="#8a5d06">S5</text>
+<text x="96" y="693" font-size="11" fill="#444">The fan-out is the hard part of this chip; a paper that shows its pads is worth most.</text>
+<rect x="516" y="670" width="470" height="38" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="528" y="693" font-size="12" font-weight="bold" fill="#8a5d06">S2, S3</text>
+<text x="578" y="693" font-size="11" fill="#444">Closer to N = 8 and to silicon heaters means fewer substitutions in L4.</text>
+</svg>

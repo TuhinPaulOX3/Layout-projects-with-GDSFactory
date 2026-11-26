@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 836" width="1020" height="836" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="836" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 2 — T5: neighbours only, and why that means no crossings</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · a block on neighbouring wires, against a block on distant wires</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<text x="245" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">block on wires 3 and 4 (neighbours)</text>
+<g stroke="#1f6fb4" stroke-width="2.2" fill="none">
+<line x1="50" y1="110" x2="440" y2="110"/>
+<line x1="50" y1="146" x2="440" y2="146"/>
+<line x1="50" y1="182" x2="440" y2="182"/>
+<line x1="50" y1="218" x2="440" y2="218"/>
+</g>
+<text x="42" y="114" text-anchor="end" font-size="11" fill="#555">1</text>
+<text x="42" y="150" text-anchor="end" font-size="11" fill="#555">2</text>
+<text x="42" y="186" text-anchor="end" font-size="11" fill="#555">3</text>
+<text x="42" y="222" text-anchor="end" font-size="11" fill="#555">4</text>
+<rect x="215" y="170" width="60" height="60" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="245" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">MZI</text>
+<text x="245" y="256" text-anchor="middle" font-size="12" fill="#2e8b57" font-weight="bold">nothing in between: 0 crossings</text>
+<text x="760" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">block on wires 1 and 4 (distant), same single layer</text>
+<g stroke="#1f6fb4" stroke-width="2.2" fill="none">
+<line x1="540" y1="110" x2="980" y2="110"/>
+<line x1="540" y1="146" x2="980" y2="146"/>
+<line x1="540" y1="182" x2="980" y2="182"/>
+<polyline points="540,218 640,218 700,126 820,126 880,218 980,218"/>
+</g>
+<text x="532" y="114" text-anchor="end" font-size="11" fill="#555">1</text>
+<text x="532" y="150" text-anchor="end" font-size="11" fill="#555">2</text>
+<text x="532" y="186" text-anchor="end" font-size="11" fill="#555">3</text>
+<text x="532" y="222" text-anchor="end" font-size="11" fill="#555">4</text>
+<rect x="735" y="98" width="50" height="40" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.6"/>
+<text x="760" y="123" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a1a">MZI</text>
+<circle cx="663.5" cy="182" r="7" fill="#fdecea" stroke="#d9534f" stroke-width="1.8"/>
+<line x1="659.5" y1="178" x2="667.5" y2="186" stroke="#d9534f" stroke-width="1.6"/>
+<line x1="659.5" y1="186" x2="667.5" y2="178" stroke="#d9534f" stroke-width="1.6"/>
+<circle cx="856.5" cy="182" r="7" fill="#fdecea" stroke="#d9534f" stroke-width="1.8"/>
+<line x1="852.5" y1="178" x2="860.5" y2="186" stroke="#d9534f" stroke-width="1.6"/>
+<line x1="852.5" y1="186" x2="860.5" y2="178" stroke="#d9534f" stroke-width="1.6"/>
+<circle cx="687.0" cy="146" r="7" fill="#fdecea" stroke="#d9534f" stroke-width="1.8"/>
+<line x1="683.0" y1="142" x2="691.0" y2="150" stroke="#d9534f" stroke-width="1.6"/>
+<line x1="683.0" y1="150" x2="691.0" y2="142" stroke="#d9534f" stroke-width="1.6"/>
+<circle cx="833.0" cy="146" r="7" fill="#fdecea" stroke="#d9534f" stroke-width="1.8"/>
+<line x1="829.0" y1="142" x2="837.0" y2="150" stroke="#d9534f" stroke-width="1.6"/>
+<line x1="829.0" y1="150" x2="837.0" y2="142" stroke="#d9534f" stroke-width="1.6"/>
+<text x="760" y="256" text-anchor="middle" font-size="12" fill="#d9534f" font-weight="bold">wire 4 must cross wires 3 and 2 going in, and again coming back: 4 crossings</text>
+<text x="760" y="274" text-anchor="middle" font-size="11" fill="#777">(2 in + 2 back, if the wires have to return to their places)</text>
+<text x="34" y="318" font-size="14" font-weight="bold" fill="#8a5d06">B · why neighbours are enough: one block per entry below the diagonal</text>
+<line x1="34" y1="324" x2="986" y2="324" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="120" y="358" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="148" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="176" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="204" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="232" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="260" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="288" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="358" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="386" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="394" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="386" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="176" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="204" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="232" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="260" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="288" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="386" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="414" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="422" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="414" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="422" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="414" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="204" y="414" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="232" y="414" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="260" y="414" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="288" y="414" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="414" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="442" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="450" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="442" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="450" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="442" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="185" y="450" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="204" y="442" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="232" y="442" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="260" y="442" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="288" y="442" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="442" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="470" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="478" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="470" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="478" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="470" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="185" y="478" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="204" y="470" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="213" y="478" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="232" y="470" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="260" y="470" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="288" y="470" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="470" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="498" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="506" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="498" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="506" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="498" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="185" y="506" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="204" y="498" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="213" y="506" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="232" y="498" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="241" y="506" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="260" y="498" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="288" y="498" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="316" y="498" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="185" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="204" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="213" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="232" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="241" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="260" y="526" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="269" y="534" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="288" y="526" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<rect x="316" y="526" width="28" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<rect x="120" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="129" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="148" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="157" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="176" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="185" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="204" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="213" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="232" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="241" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="260" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="269" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="288" y="554" width="28" height="28" fill="#fdf3e3" stroke="#c98a16" stroke-width="1"/>
+<rect x="297" y="562" width="10" height="12" rx="2" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.1"/>
+<rect x="316" y="554" width="28" height="28" fill="#eceae5" stroke="#bdb8ae" stroke-width="1"/>
+<text x="232.0" y="350" text-anchor="middle" font-size="12" fill="#555">the matrix U  (8 × 8)</text>
+<text x="108" y="470.0" text-anchor="end" font-size="11" fill="#555">rows</text>
+<text x="384" y="372" font-size="13" font-weight="bold" fill="#1a1a1a">The recipe in one picture</text>
+<text x="384" y="396" font-size="12" fill="#444">An MZI on neighbouring wires k and k+1 mixes just two</text>
+<text x="384" y="414" font-size="12" fill="#444">rows of the matrix. So it can be tuned to turn one entry</text>
+<text x="384" y="432" font-size="12" fill="#444">of those two rows into zero.</text>
+<text x="384" y="450" font-size="12" fill="#444"></text>
+<text x="384" y="468" font-size="12" fill="#444">Zeroing every entry below the diagonal, one block each,</text>
+<text x="384" y="486" font-size="12" fill="#444">in a safe order, reduces U to a diagonal of phases.</text>
+<text x="384" y="504" font-size="12" fill="#444">That diagonal is the D column.</text>
+<text x="384" y="522" font-size="12" fill="#444"></text>
+<text x="384" y="540" font-size="12" fill="#1f6fb4" font-weight="bold">Entries below the diagonal:  N(N−1)/2  =  28  at N = 8</text>
+<text x="384" y="558" font-size="12" fill="#1f6fb4" font-weight="bold">MZIs in the mesh:                 N(N−1)/2  =  28</text>
+<text x="120" y="602" font-size="11.5" fill="#8a5d06"><tspan font-weight="bold">shaded cells</tspan> = the entries to zero; each carries a small block = one MZI</text>
+<text x="34" y="654" font-size="14" font-weight="bold" fill="#8a5d06">C · what neighbours-only buys on the mask</text>
+<line x1="34" y1="660" x2="986" y2="660" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="672" width="308" height="76" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<text x="48" y="694" font-size="13" font-weight="bold" fill="#1a1a1a">one waveguide layer</text>
+<text x="48" y="714" font-size="11.5" fill="#444">No crossing component anywhere in the optics.</text>
+<text x="48" y="732" font-size="11.5" fill="#444">Nothing to lose power or leak into a neighbour.</text>
+<rect x="356" y="672" width="308" height="76" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<text x="370" y="694" font-size="13" font-weight="bold" fill="#1a1a1a">a regular grid</text>
+<text x="370" y="714" font-size="11.5" fill="#444">Every block sits on two adjacent rails.</text>
+<text x="370" y="732" font-size="11.5" fill="#444">Floorplan = rows and columns (pitch: Step 4).</text>
+<rect x="678" y="672" width="308" height="76" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<text x="692" y="694" font-size="13" font-weight="bold" fill="#1a1a1a">a verifiable property</text>
+<text x="692" y="714" font-size="11.5" fill="#444">Crossings = 0 is a count you can check.</text>
+<text x="692" y="732" font-size="11.5" fill="#444">A count, not a proof (T3). Step 6 checks it on the file.</text>
+<rect x="34" y="764" width="952" height="56" rx="6" fill="#f3f1ec" stroke="#c9c4ba" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="52" y="786" font-size="12" fill="#555"><tspan font-weight="bold">Intuition, not proof.</tspan> That the recipe really zeroes every entry, and never undoes an earlier zero, is the construction in the literature (Step 3).</text>
+<text x="52" y="804" font-size="12" fill="#555"><tspan font-weight="bold">Not drawn, covered later:</tspan> the electrical leads. Crossing-free optics does not make the heater wiring crossing-free (T7).</text>
+</svg>

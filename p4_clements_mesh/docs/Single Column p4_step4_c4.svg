@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" font-family="sans-serif" font-size="12">
+<rect width="860" height="600" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">Step 4 — Cell 4: the odd column (4 units on wires 1–2, 3–4, 5–6, 7–8)</text>
+<text x="20" y="46" fill="#444">Not to scale. Wire pitch 127 µm. Unit inputs are 1.25 µm apart, unit outputs sit on the wires.</text>
+<text x="20" y="109">wire 1</text>
+<line x1="70" y1="105" x2="110" y2="105" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="105" r="4" fill="#2a4aa8"/>
+<text x="20" y="165">wire 2</text>
+<line x1="70" y1="161" x2="110" y2="161" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="161" r="4" fill="#2a4aa8"/>
+<text x="20" y="221">wire 3</text>
+<line x1="70" y1="217" x2="110" y2="217" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="217" r="4" fill="#2a4aa8"/>
+<text x="20" y="277">wire 4</text>
+<line x1="70" y1="273" x2="110" y2="273" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="273" r="4" fill="#2a4aa8"/>
+<text x="20" y="333">wire 5</text>
+<line x1="70" y1="329" x2="110" y2="329" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="329" r="4" fill="#2a4aa8"/>
+<text x="20" y="389">wire 6</text>
+<line x1="70" y1="385" x2="110" y2="385" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="385" r="4" fill="#2a4aa8"/>
+<text x="20" y="445">wire 7</text>
+<line x1="70" y1="441" x2="110" y2="441" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="441" r="4" fill="#2a4aa8"/>
+<text x="20" y="501">wire 8</text>
+<line x1="70" y1="497" x2="110" y2="497" stroke="#2a4aa8" stroke-width="4"/>
+<circle cx="70" cy="497" r="4" fill="#2a4aa8"/>
+<path d="M110,105 L182,105 Q190,105 190,115 L190,120.0 Q190,130.0 198,130.0 L260,130.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,161 L182,161 Q190,161 190,151 L190,146.0 Q190,136.0 198,136.0 L260,136.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<rect x="260" y="93" width="380" height="80" fill="#eef2fb" stroke="#2a4aa8" rx="4"/>
+<text x="416.0" y="137.0" fill="#2a4aa8">unit 1  (MZI)</text>
+<line x1="330" y1="105" x2="570" y2="105" stroke="#c0507a" stroke-width="2"/>
+<line x1="330" y1="161" x2="570" y2="161" stroke="#c0507a" stroke-width="2"/>
+<rect x="370" y="99" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="282" y="109" fill="#a35a00" font-size="11">θ heater</text>
+<rect x="380" y="155" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="538" y="151" fill="#a35a00" font-size="11">φ heater</text>
+<line x1="640" y1="105" x2="700" y2="105" stroke="#c0507a" stroke-width="2"/>
+<line x1="640" y1="161" x2="700" y2="161" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,217 L182,217 Q190,217 190,227 L190,232.0 Q190,242.0 198,242.0 L260,242.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,273 L182,273 Q190,273 190,263 L190,258.0 Q190,248.0 198,248.0 L260,248.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<rect x="260" y="205" width="380" height="80" fill="#eef2fb" stroke="#2a4aa8" rx="4"/>
+<text x="416.0" y="249.0" fill="#2a4aa8">unit 2  (MZI)</text>
+<line x1="330" y1="217" x2="570" y2="217" stroke="#c0507a" stroke-width="2"/>
+<line x1="330" y1="273" x2="570" y2="273" stroke="#c0507a" stroke-width="2"/>
+<rect x="370" y="211" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="282" y="221" fill="#a35a00" font-size="11">θ heater</text>
+<rect x="380" y="267" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="538" y="263" fill="#a35a00" font-size="11">φ heater</text>
+<line x1="640" y1="217" x2="700" y2="217" stroke="#c0507a" stroke-width="2"/>
+<line x1="640" y1="273" x2="700" y2="273" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,329 L182,329 Q190,329 190,339 L190,344.0 Q190,354.0 198,354.0 L260,354.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,385 L182,385 Q190,385 190,375 L190,370.0 Q190,360.0 198,360.0 L260,360.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<rect x="260" y="317" width="380" height="80" fill="#eef2fb" stroke="#2a4aa8" rx="4"/>
+<text x="416.0" y="361.0" fill="#2a4aa8">unit 3  (MZI)</text>
+<line x1="330" y1="329" x2="570" y2="329" stroke="#c0507a" stroke-width="2"/>
+<line x1="330" y1="385" x2="570" y2="385" stroke="#c0507a" stroke-width="2"/>
+<rect x="370" y="323" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="282" y="333" fill="#a35a00" font-size="11">θ heater</text>
+<rect x="380" y="379" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="538" y="375" fill="#a35a00" font-size="11">φ heater</text>
+<line x1="640" y1="329" x2="700" y2="329" stroke="#c0507a" stroke-width="2"/>
+<line x1="640" y1="385" x2="700" y2="385" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,441 L182,441 Q190,441 190,451 L190,456.0 Q190,466.0 198,466.0 L260,466.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<path d="M110,497 L182,497 Q190,497 190,487 L190,482.0 Q190,472.0 198,472.0 L260,472.0" fill="none" stroke="#c0507a" stroke-width="2"/>
+<rect x="260" y="429" width="380" height="80" fill="#eef2fb" stroke="#2a4aa8" rx="4"/>
+<text x="416.0" y="473.0" fill="#2a4aa8">unit 4  (MZI)</text>
+<line x1="330" y1="441" x2="570" y2="441" stroke="#c0507a" stroke-width="2"/>
+<line x1="330" y1="497" x2="570" y2="497" stroke="#c0507a" stroke-width="2"/>
+<rect x="370" y="435" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="282" y="445" fill="#a35a00" font-size="11">θ heater</text>
+<rect x="380" y="491" width="150" height="12" fill="#f0a030" opacity="0.8"/>
+<text x="538" y="487" fill="#a35a00" font-size="11">φ heater</text>
+<line x1="640" y1="441" x2="700" y2="441" stroke="#c0507a" stroke-width="2"/>
+<line x1="640" y1="497" x2="700" y2="497" stroke="#c0507a" stroke-width="2"/>
+<circle cx="700" cy="105" r="4" fill="#2a4aa8"/><text x="710" y="109">out1</text>
+<circle cx="700" cy="161" r="4" fill="#2a4aa8"/><text x="710" y="165">out2</text>
+<circle cx="700" cy="217" r="4" fill="#2a4aa8"/><text x="710" y="221">out3</text>
+<circle cx="700" cy="273" r="4" fill="#2a4aa8"/><text x="710" y="277">out4</text>
+<circle cx="700" cy="329" r="4" fill="#2a4aa8"/><text x="710" y="333">out5</text>
+<circle cx="700" cy="385" r="4" fill="#2a4aa8"/><text x="710" y="389">out6</text>
+<circle cx="700" cy="441" r="4" fill="#2a4aa8"/><text x="710" y="445">out7</text>
+<circle cx="700" cy="497" r="4" fill="#2a4aa8"/><text x="710" y="501">out8</text>
+<text x="64" y="71" fill="#2a4aa8">in1…in8</text>
+<text x="160" y="71" fill="#c0507a">convergence</text>
+<text x="160" y="85" fill="#c0507a" font-size="11">(4b: 127 → 1.25 µm)</text>
+<text x="670" y="71" fill="#2a4aa8">column outputs</text>
+<text x="20" y="531" font-weight="bold">Mesh = columns tiled port to port:</text>
+<text x="20" y="551" fill="#333">out(j) of this column meets in(j) of the next column. The next (even) column has units on wires 2–3, 4–5, 6–7, and plain straights on wires 1 and 8.</text>
+<text x="20" y="571" fill="#333">4b builds the left part: stubs at the wire positions, then routes that converge each wire pair into a unit input pair.</text>
+</svg>

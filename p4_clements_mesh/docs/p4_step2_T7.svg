@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 944" width="1020" height="944" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="944" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 2 — T7: the thermo-optic phase shifter, and why the wiring sets the die</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · the heater: how much heat for a 2π phase</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<text x="200" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">side view of one phase shifter</text>
+<rect x="60" y="116" width="280" height="14" rx="2" fill="#d9534f" opacity="0.88"/>
+<text x="200" y="110" text-anchor="middle" font-size="11" fill="#9c2a24">metal heater, length L</text>
+<rect x="30" y="152" width="340" height="9" fill="#1f6fb4"/>
+<text x="200" y="176" text-anchor="middle" font-size="11" fill="#1f6fb4">silicon waveguide, warmed by ΔT</text>
+<path d="M 100 134 L 100 148" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+<polygon points="100,150 97,144 103,144" fill="#d9534f"/>
+<path d="M 150 134 L 150 148" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+<polygon points="150,150 147,144 153,144" fill="#d9534f"/>
+<path d="M 200 134 L 200 148" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+<polygon points="200,150 197,144 203,144" fill="#d9534f"/>
+<path d="M 250 134 L 250 148" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+<polygon points="250,150 247,144 253,144" fill="#d9534f"/>
+<path d="M 300 134 L 300 148" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+<polygon points="300,150 297,144 303,144" fill="#d9534f"/>
+<line x1="60" y1="196" x2="340" y2="196" stroke="#555" stroke-width="1"/>
+<text x="200" y="210" text-anchor="middle" font-size="11" fill="#555">phase gained  =  2π · (dn/dT) · ΔT · L / λ</text>
+<rect x="400" y="80" width="586" height="144" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.6"/>
+<text x="416" y="102" font-size="13" font-weight="bold" fill="#8a5d06">The budget for a full 2π</text>
+<text x="416" y="126" font-size="13" fill="#1a1a1a">ΔT · L  =  λ / (dn/dT)  ≈  1.55 µm / 1.8×10⁻⁴ K⁻¹  ≈  <tspan font-weight="bold">8600 µm·K</tspan></text>
+<text x="416" y="148" font-size="11.5" fill="#444">The product is fixed. A longer heater needs a smaller temperature rise, a shorter one a larger rise.</text>
+<text x="416" y="168" font-size="11.5" fill="#444">dn/dT ≈ 1.8×10⁻⁴ K⁻¹ for silicon near 1550 nm is an approximate textbook value. The generic PDK</text>
+<text x="416" y="184" font-size="11.5" fill="#444">draws the heater but does not model heat, so this number is not in the GDS or the PDK.</text>
+<text x="416" y="200" font-size="11.5" font-weight="bold" fill="#1f6fb4">To first order the electrical power for a π shift does not depend on L:</text>
+<text x="416" y="215" font-size="11.5" font-weight="bold" fill="#1f6fb4">a longer heater needs a lower ΔT but loses more heat.</text>
+<text x="34" y="250" font-size="12.5" font-weight="bold" fill="#1a1a1a">temperature rise for 2π, from 8600 / L</text>
+<rect x="34" y="260" width="660" height="24" fill="#eef4fa" stroke="#9aa5ad" stroke-width="1"/>
+<text x="44" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">heater length L</text>
+<text x="200" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">100 µm</text>
+<text x="300" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">150 µm</text>
+<text x="400" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">200 µm</text>
+<text x="500" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">300 µm</text>
+<text x="600" y="276" font-size="11.5" font-weight="bold" fill="#1a1a1a">400 µm</text>
+<rect x="34" y="284" width="660" height="24" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="300" font-size="11.5" fill="#1a1a1a">ΔT for 2π</text>
+<text x="200" y="300" font-size="11.5" fill="#1a1a1a">86 K</text>
+<text x="300" y="300" font-size="11.5" fill="#1a1a1a">57 K</text>
+<text x="400" y="300" font-size="11.5" fill="#1a1a1a">43 K</text>
+<text x="500" y="300" font-size="11.5" fill="#1a1a1a">29 K</text>
+<text x="600" y="300" font-size="11.5" fill="#1a1a1a">22 K</text>
+<rect x="34" y="308" width="660" height="24" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="324" font-size="11.5" fill="#1a1a1a">ΔT for π</text>
+<text x="200" y="324" font-size="11.5" fill="#1a1a1a">43 K</text>
+<text x="300" y="324" font-size="11.5" fill="#1a1a1a">29 K</text>
+<text x="400" y="324" font-size="11.5" fill="#1a1a1a">22 K</text>
+<text x="500" y="324" font-size="11.5" fill="#1a1a1a">14 K</text>
+<text x="600" y="324" font-size="11.5" fill="#1a1a1a">11 K</text>
+<text x="716" y="278" font-size="11.5" fill="#555">the heater length is a Step 4</text>
+<text x="716" y="294" font-size="11.5" fill="#555">decision, not made here. Step 0</text>
+<text x="716" y="310" font-size="11.5" fill="#555">measured the PDK default at 320 µm</text>
+<text x="716" y="326" font-size="11.5" fill="#555">between optical ports.</text>
+<text x="34" y="358" font-size="14" font-weight="bold" fill="#8a5d06">B · thermal crosstalk: heat does not stop at the edge of the heater</text>
+<line x1="34" y1="364" x2="986" y2="364" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="40" y="450" width="560" height="9" fill="#1f6fb4"/>
+<rect x="40" y="486" width="560" height="9" fill="#1f6fb4"/>
+<rect x="200" y="436" width="160" height="12" rx="2" fill="#d9534f" opacity="0.88"/>
+<rect x="200" y="472" width="160" height="12" rx="2" fill="#bbb" opacity="0.9"/>
+<text x="190" y="446" text-anchor="end" font-size="11.5" font-weight="bold" fill="#9c2a24">heater A: ON</text>
+<text x="190" y="482" text-anchor="end" font-size="11.5" font-weight="bold" fill="#777">heater B: OFF</text>
+<text x="608" y="458" font-size="11" fill="#1f6fb4">waveguide A</text>
+<text x="608" y="494" font-size="11" fill="#1f6fb4">waveguide B</text>
+<text x="505" y="392" font-size="11.5" fill="#555">temperature rise,</text>
+<text x="505" y="406" font-size="11.5" fill="#555">across the two rows</text>
+<polyline points="440.0,372.0 440.0,374.6 440.0,377.2 440.0,379.8 440.0,382.4 440.1,385.0 440.1,387.6 440.2,390.2 440.3,392.8 440.6,395.4 440.9,398.0 441.4,400.6 442.2,403.2 443.3,405.8 444.9,408.4 446.9,411.0 449.4,413.6 452.6,416.2 456.4,418.8 460.8,421.4 465.6,424.0 470.6,426.6 475.6,429.2 480.3,431.8 484.4,434.4 487.5,437.0 489.4,439.6 490.0,442.2 489.2,444.8 487.1,447.4 483.8,450.0 479.6,452.6 474.9,455.2 469.9,457.8 464.8,460.4 460.1,463.0 455.8,465.6 452.1,468.2 449.0,470.8 446.5,473.4 444.6,476.0 443.1,478.6 442.1,481.2 441.4,483.8 440.9,486.4 440.5,489.0 440.3,491.6 440.2,494.2 440.1,496.8 440.1,499.4 440.0,502.0 440.0,504.6 440.0,507.2 440.0,509.8 440.0,512.4 440.0,515.0 440.0,517.6 440.0,520.2 440.0,522.8 440.0,525.4 440.0,528.0" fill="none" stroke="#d9534f" stroke-width="2.2"/>
+<line x1="440" y1="372" x2="440" y2="530" stroke="#bbb" stroke-width="1"/>
+<circle cx="440.4" cy="490" r="4" fill="#d9534f"/>
+<text x="505" y="520" font-size="11.5" fill="#9c2a24">the tail at B is not zero</text>
+<text x="40" y="540" font-size="11" font-style="italic" fill="#777">schematic of the idea, not a thermal simulation</text>
+<rect x="700" y="372" width="286" height="170" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.3"/>
+<text x="714" y="394" font-size="12.5" font-weight="bold" fill="#1a1a1a">what it does to the design</text>
+<text x="714" y="414.0" font-size="11" fill="#444">Heater B's phase moves though B was</text>
+<text x="714" y="428.5" font-size="11" fill="#444">not touched: phases interact.</text>
+<text x="714" y="443.0" font-size="11" fill="#444"></text>
+<text x="714" y="457.5" font-size="11" fill="#444">Closer rows: more crosstalk.</text>
+<text x="714" y="472.0" font-size="11" fill="#444">Farther rows: less crosstalk, more area.</text>
+<text x="714" y="486.5" font-size="11" fill="#444"></text>
+<text x="714" y="501.0" font-size="11" fill="#444">Crosstalk is linear, so it can be measured</text>
+<text x="714" y="515.5" font-size="11" fill="#444">as a matrix and corrected in software.</text>
+<text x="714" y="530.0" font-size="11" fill="#444">That is calibration, not layout.</text>
+<text x="34" y="572" font-size="14" font-weight="bold" fill="#8a5d06">C · the other limit: pads grow as N², the edge grows as N</text>
+<line x1="34" y1="578" x2="986" y2="578" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="70" y="596" width="330" height="160" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<polyline points="70.0,756.0 73.3,756.0 76.6,755.9 79.9,755.9 83.2,755.7 86.5,755.6 89.8,755.4 93.1,755.2 96.4,755.0 99.7,754.7 103.0,754.4 106.3,754.1 109.6,753.7 112.9,753.3 116.2,752.9 119.5,752.4 122.8,751.9 126.1,751.4 129.4,750.8 132.7,750.2 136.0,749.6 139.3,748.9 142.6,748.3 145.9,747.5 149.2,746.8 152.5,746.0 155.8,745.2 159.1,744.3 162.4,743.5 165.7,742.5 169.0,741.6 172.3,740.6 175.6,739.6 178.9,738.6 182.2,737.5 185.5,736.4 188.8,735.3 192.1,734.1 195.4,732.9 198.7,731.7 202.0,730.4 205.3,729.1 208.6,727.8 211.9,726.4 215.2,725.0 218.5,723.6 221.8,722.1 225.1,720.7 228.4,719.1 231.7,717.6 235.0,716.0 238.3,714.4 241.6,712.7 244.9,711.1 248.2,709.3 251.5,707.6 254.8,705.8 258.1,704.0 261.4,702.2 264.7,700.3 268.0,698.4 271.3,696.5 274.6,694.5 277.9,692.5 281.2,690.5 284.5,688.4 287.8,686.3 291.1,684.2 294.4,682.0 297.7,679.8 301.0,677.6 304.3,675.3 307.6,673.1 310.9,670.7 314.2,668.4 317.5,666.0 320.8,663.6 324.1,661.1 327.4,658.7 330.7,656.1 334.0,653.6 337.3,651.0 340.6,648.4 343.9,645.8 347.2,643.1 350.5,640.4 353.8,637.7 357.1,634.9 360.4,632.1 363.7,629.3 367.0,626.4 370.3,623.5 373.6,620.6 376.9,617.6 380.2,614.6 383.5,611.6 386.8,608.5 390.1,605.5 393.4,602.3 396.7,599.2 400.0,596.0" fill="none" stroke="#d9534f" stroke-width="2.6"/>
+<polyline points="70.0,756.0 73.3,755.2 76.6,754.4 79.9,753.6 83.2,752.8 86.5,752.0 89.8,751.2 93.1,750.4 96.4,749.6 99.7,748.8 103.0,748.0 106.3,747.2 109.6,746.4 112.9,745.6 116.2,744.8 119.5,744.0 122.8,743.2 126.1,742.4 129.4,741.6 132.7,740.8 136.0,740.0 139.3,739.2 142.6,738.4 145.9,737.6 149.2,736.8 152.5,736.0 155.8,735.2 159.1,734.4 162.4,733.6 165.7,732.8 169.0,732.0 172.3,731.2 175.6,730.4 178.9,729.6 182.2,728.8 185.5,728.0 188.8,727.2 192.1,726.4 195.4,725.6 198.7,724.8 202.0,724.0 205.3,723.2 208.6,722.4 211.9,721.6 215.2,720.8 218.5,720.0 221.8,719.2 225.1,718.4 228.4,717.6 231.7,716.8 235.0,716.0 238.3,715.2 241.6,714.4 244.9,713.6 248.2,712.8 251.5,712.0 254.8,711.2 258.1,710.4 261.4,709.6 264.7,708.8 268.0,708.0 271.3,707.2 274.6,706.4 277.9,705.6 281.2,704.8 284.5,704.0 287.8,703.2 291.1,702.4 294.4,701.6 297.7,700.8 301.0,700.0 304.3,699.2 307.6,698.4 310.9,697.6 314.2,696.8 317.5,696.0 320.8,695.2 324.1,694.4 327.4,693.6 330.7,692.8 334.0,692.0 337.3,691.2 340.6,690.4 343.9,689.6 347.2,688.8 350.5,688.0 353.8,687.2 357.1,686.4 360.4,685.6 363.7,684.8 367.0,684.0 370.3,683.2 373.6,682.4 376.9,681.6 380.2,680.8 383.5,680.0 386.8,679.2 390.1,678.4 393.4,677.6 396.7,676.8 400.0,676.0" fill="none" stroke="#1f6fb4" stroke-width="2.6"/>
+<text x="78" y="612" font-size="11.5" font-weight="bold" fill="#d9534f">pads needed ∝ N²</text>
+<text x="392" y="698.0" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1f6fb4">edge available for pads ∝ N</text>
+<circle cx="235.0" cy="716.0" r="5" fill="#1a1a1a"/>
+<text x="245.0" y="732.0" font-size="11.5" font-weight="bold" fill="#1a1a1a">crossover</text>
+<text x="235.0" y="774" text-anchor="middle" font-size="12" fill="#333">N (number of modes)</text>
+<text x="34" y="676.0" font-size="11.5" fill="#333" transform="rotate(-90 34 676.0)" text-anchor="middle">count (arbitrary units)</text>
+<text x="235.0" y="790" text-anchor="middle" font-size="11" font-style="italic" fill="#777">schematic: where N = 8 sits against the crossover is measured in Step 4</text>
+<rect x="430" y="596" width="556" height="160" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.6"/>
+<text x="446" y="618" font-size="13" font-weight="bold" fill="#8a5d06">the counts at N = 8</text>
+<text x="446" y="642" font-size="11.5" fill="#444">heaters (one per phase, T3):</text>
+<text x="660" y="642" font-size="11.5" font-weight="bold" fill="#1a1a1a">56 in the MZIs  +  8 in D  =  64</text>
+<text x="446" y="662" font-size="11.5" fill="#444">terminals if nothing is shared:</text>
+<text x="660" y="662" font-size="11.5" font-weight="bold" fill="#1a1a1a">2 × 64 = 128</text>
+<text x="446" y="682" font-size="11.5" fill="#444">pads if returns are shared:</text>
+<text x="660" y="682" font-size="11.5" font-weight="bold" fill="#1a1a1a">64 signals + at least 1 return = 65 or more</text>
+<text x="446" y="702" font-size="11.5" fill="#444">pads if D is not built:</text>
+<text x="660" y="702" font-size="11.5" font-weight="bold" fill="#1a1a1a">57 to 112</text>
+<text x="446" y="734" font-size="11.5" fill="#444">Sharing a return saves pads, but the shared path carries all the currents at once, and on one</text>
+<text x="446" y="750" font-size="11.5" fill="#444">metal layer it may only join heaters that it can reach without crossing a signal lead.</text>
+<text x="34" y="834" font-size="14" font-weight="bold" fill="#8a5d06">D · why the fan-out sets the die: the chain of consequences</text>
+<line x1="34" y1="840" x2="986" y2="840" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="850" width="164" height="56" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+<text x="116.0" y="871" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">two phases</text>
+<text x="116.0" y="885" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">per MZI</text>
+<polygon points="227,878 203,872 203,884" fill="#8a5d06"/>
+<rect x="231" y="850" width="164" height="56" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+<text x="313.0" y="871" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">every phase</text>
+<text x="313.0" y="885" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">is a heater</text>
+<polygon points="424,878 400,872 400,884" fill="#8a5d06"/>
+<rect x="428" y="850" width="164" height="56" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+<text x="510.0" y="864" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">every heater</text>
+<text x="510.0" y="878" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">needs its own</text>
+<text x="510.0" y="892" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">signal net</text>
+<polygon points="621,878 597,872 597,884" fill="#8a5d06"/>
+<rect x="625" y="850" width="164" height="56" rx="6" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.4"/>
+<text x="707.0" y="864" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">one metal layer:</text>
+<text x="707.0" y="878" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">nets cannot cross,</text>
+<text x="707.0" y="892" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1a1a1a">each gets a lane</text>
+<polygon points="818,878 794,872 794,884" fill="#8a5d06"/>
+<rect x="822" y="850" width="164" height="56" rx="6" fill="#fdf3e3" stroke="#c98a16" stroke-width="1.4"/>
+<text x="904.0" y="864" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1a1a">lanes widen the</text>
+<text x="904.0" y="878" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1a1a">columns, pads</text>
+<text x="904.0" y="892" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1a1a">fill the edge</text>
+<text x="34" y="930" font-size="11.5" fill="#555"><tspan font-weight="bold">Likely, not proven:</tspan> whether the wiring or the optics sets the die at N = 8 is a measurement. Pad pitch and column pitch are not chosen here.</text>
+</svg>

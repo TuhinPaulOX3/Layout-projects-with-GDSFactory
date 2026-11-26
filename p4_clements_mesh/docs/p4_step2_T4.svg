@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 860" width="1020" height="860" font-family="Helvetica, Arial, sans-serif">
+<rect width="1020" height="860" fill="#fbfaf8"/>
+<text x="510" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Step 2 — T4: Reck against Clements, both at N = 8</text>
+<text x="34" y="66" font-size="14" font-weight="bold" fill="#8a5d06">A · Reck (triangular):  a diagonal staircase of MZIs</text>
+<line x1="34" y1="72" x2="986" y2="72" stroke="#ddd8d0" stroke-width="1.2"/>
+<g stroke="#1f6fb4" stroke-width="1.6" fill="none">
+<line x1="70" y1="106" x2="686" y2="106"/>
+<line x1="70" y1="128" x2="686" y2="128"/>
+<line x1="70" y1="150" x2="686" y2="150"/>
+<line x1="70" y1="172" x2="686" y2="172"/>
+<line x1="70" y1="194" x2="686" y2="194"/>
+<line x1="70" y1="216" x2="686" y2="216"/>
+<line x1="70" y1="238" x2="686" y2="238"/>
+<line x1="70" y1="260" x2="686" y2="260"/>
+</g>
+<text x="62" y="110" text-anchor="end" font-size="10.5" fill="#555">1</text>
+<text x="62" y="132" text-anchor="end" font-size="10.5" fill="#555">2</text>
+<text x="62" y="154" text-anchor="end" font-size="10.5" fill="#555">3</text>
+<text x="62" y="176" text-anchor="end" font-size="10.5" fill="#555">4</text>
+<text x="62" y="198" text-anchor="end" font-size="10.5" fill="#555">5</text>
+<text x="62" y="220" text-anchor="end" font-size="10.5" fill="#555">6</text>
+<text x="62" y="242" text-anchor="end" font-size="10.5" fill="#555">7</text>
+<text x="62" y="264" text-anchor="end" font-size="10.5" fill="#555">8</text>
+<rect x="103" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="147" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="187" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="235" y="165" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="143" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="121" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="99" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="235" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="187" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="165" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="143" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="121" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="187" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="165" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="455" y="143" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="455" y="187" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="499" y="165" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="455" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="499" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="543" y="187" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="543" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="587" y="209" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="631" y="231" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<text x="114" y="282" text-anchor="middle" font-size="10" fill="#777">1</text>
+<text x="114" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="158" y="282" text-anchor="middle" font-size="10" fill="#777">2</text>
+<text x="158" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="202" y="282" text-anchor="middle" font-size="10" fill="#777">3</text>
+<text x="202" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="246" y="282" text-anchor="middle" font-size="10" fill="#777">4</text>
+<text x="246" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="290" y="282" text-anchor="middle" font-size="10" fill="#777">5</text>
+<text x="290" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="334" y="282" text-anchor="middle" font-size="10" fill="#777">6</text>
+<text x="334" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="378" y="282" text-anchor="middle" font-size="10" fill="#777">7</text>
+<text x="378" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="422" y="282" text-anchor="middle" font-size="10" fill="#777">8</text>
+<text x="422" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="466" y="282" text-anchor="middle" font-size="10" fill="#777">9</text>
+<text x="466" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="510" y="282" text-anchor="middle" font-size="10" fill="#777">10</text>
+<text x="510" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="554" y="282" text-anchor="middle" font-size="10" fill="#777">11</text>
+<text x="554" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="598" y="282" text-anchor="middle" font-size="10" fill="#777">12</text>
+<text x="598" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="642" y="282" text-anchor="middle" font-size="10" fill="#777">13</text>
+<text x="642" y="296" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="62" y="282" text-anchor="end" font-size="10" fill="#777">column</text>
+<text x="62" y="296" text-anchor="end" font-size="10" fill="#777">MZIs</text>
+<polyline points="70.0,238.0 103.0,238.0 125.0,238.0 147.0,238.0 169.0,216.0 191.0,216.0 213.0,194.0 235.0,194.0 257.0,172.0 279.0,172.0 301.0,150.0 323.0,150.0 345.0,128.0 367.0,128.0 389.0,128.0 411.0,128.0 433.0,150.0 455.0,150.0 477.0,172.0 499.0,172.0 521.0,194.0 543.0,194.0 565.0,216.0 587.0,216.0 609.0,238.0 631.0,238.0 653.0,238.0 686.0,238.0" fill="none" stroke="#d9534f" stroke-width="3.2" stroke-linejoin="round" opacity="0.9"/>
+<polyline points="70.0,106.0 367.0,106.0 389.0,106.0 686.0,106.0" fill="none" stroke="#2e8b57" stroke-width="3.2" stroke-linejoin="round" opacity="0.9"/>
+<rect x="710" y="88" width="276" height="186" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="722" y="112" font-size="12" fill="#1a1a1a" font-weight="bold">13 columns</text>
+<text x="722" y="131" font-size="12" fill="#444">28 MZIs</text>
+<text x="722" y="150" font-size="12" fill="#2e8b57" font-weight="bold">shortest route: 1 MZI</text>
+<text x="722" y="169" font-size="12" fill="#d9534f" font-weight="bold">longest route: 13 MZIs</text>
+<text x="722" y="188" font-size="12" fill="#1a1a1a" font-weight="bold">spread: 12 MZIs</text>
+<text x="722" y="207" font-size="12" fill="#444"></text>
+<text x="722" y="226" font-size="12" fill="#555">edge wires see almost</text>
+<text x="722" y="245" font-size="12" fill="#555">nothing; middle wires see</text>
+<text x="722" y="264" font-size="12" fill="#555">the whole depth</text>
+<text x="34" y="318" font-size="14" font-weight="bold" fill="#8a5d06">B · Clements (rectangular):  every column fills the width</text>
+<line x1="34" y1="324" x2="986" y2="324" stroke="#ddd8d0" stroke-width="1.2"/>
+<g stroke="#1f6fb4" stroke-width="1.6" fill="none">
+<line x1="70" y1="358" x2="466" y2="358"/>
+<line x1="70" y1="380" x2="466" y2="380"/>
+<line x1="70" y1="402" x2="466" y2="402"/>
+<line x1="70" y1="424" x2="466" y2="424"/>
+<line x1="70" y1="446" x2="466" y2="446"/>
+<line x1="70" y1="468" x2="466" y2="468"/>
+<line x1="70" y1="490" x2="466" y2="490"/>
+<line x1="70" y1="512" x2="466" y2="512"/>
+</g>
+<text x="62" y="362" text-anchor="end" font-size="10.5" fill="#555">1</text>
+<text x="62" y="384" text-anchor="end" font-size="10.5" fill="#555">2</text>
+<text x="62" y="406" text-anchor="end" font-size="10.5" fill="#555">3</text>
+<text x="62" y="428" text-anchor="end" font-size="10.5" fill="#555">4</text>
+<text x="62" y="450" text-anchor="end" font-size="10.5" fill="#555">5</text>
+<text x="62" y="472" text-anchor="end" font-size="10.5" fill="#555">6</text>
+<text x="62" y="494" text-anchor="end" font-size="10.5" fill="#555">7</text>
+<text x="62" y="516" text-anchor="end" font-size="10.5" fill="#555">8</text>
+<rect x="103" y="351" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="103" y="395" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="103" y="439" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="103" y="483" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="147" y="373" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="147" y="417" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="147" y="461" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="351" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="395" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="439" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="191" y="483" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="235" y="373" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="235" y="417" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="235" y="461" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="351" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="395" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="439" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="279" y="483" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="373" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="417" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="323" y="461" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="351" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="395" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="439" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="367" y="483" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="373" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="417" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<rect x="411" y="461" width="22" height="36" rx="4" fill="#eef4fa" stroke="#1f6fb4" stroke-width="1.3"/>
+<text x="114" y="534" text-anchor="middle" font-size="10" fill="#777">1</text>
+<text x="114" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="158" y="534" text-anchor="middle" font-size="10" fill="#777">2</text>
+<text x="158" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="202" y="534" text-anchor="middle" font-size="10" fill="#777">3</text>
+<text x="202" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="246" y="534" text-anchor="middle" font-size="10" fill="#777">4</text>
+<text x="246" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="290" y="534" text-anchor="middle" font-size="10" fill="#777">5</text>
+<text x="290" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="334" y="534" text-anchor="middle" font-size="10" fill="#777">6</text>
+<text x="334" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="378" y="534" text-anchor="middle" font-size="10" fill="#777">7</text>
+<text x="378" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="422" y="534" text-anchor="middle" font-size="10" fill="#777">8</text>
+<text x="422" y="548" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="62" y="534" text-anchor="end" font-size="10" fill="#777">column</text>
+<text x="62" y="548" text-anchor="end" font-size="10" fill="#777">MZIs</text>
+<polyline points="70.0,358.0 103.0,358.0 125.0,380.0 147.0,380.0 169.0,380.0 191.0,380.0 213.0,380.0 235.0,380.0 257.0,380.0 279.0,380.0 301.0,380.0 323.0,380.0 345.0,380.0 367.0,380.0 389.0,380.0 411.0,380.0 433.0,380.0 466.0,380.0" fill="none" stroke="#d9534f" stroke-width="3.2" stroke-linejoin="round" opacity="0.9"/>
+<polyline points="70.0,358.0 103.0,358.0 125.0,358.0 191.0,358.0 213.0,358.0 279.0,358.0 301.0,358.0 367.0,358.0 389.0,358.0 466.0,358.0" fill="none" stroke="#2e8b57" stroke-width="3.2" stroke-linejoin="round" opacity="0.9"/>
+<rect x="490" y="340" width="496" height="186" rx="6" fill="#ffffff" stroke="#9aa5ad" stroke-width="1.2"/>
+<text x="502" y="364" font-size="12" fill="#1a1a1a" font-weight="bold">8 columns</text>
+<text x="502" y="383" font-size="12" fill="#444">28 MZIs</text>
+<text x="502" y="402" font-size="12" fill="#2e8b57" font-weight="bold">shortest route: 4 MZIs</text>
+<text x="502" y="421" font-size="12" fill="#d9534f" font-weight="bold">longest route: 8 MZIs</text>
+<text x="502" y="440" font-size="12" fill="#1a1a1a" font-weight="bold">spread: 4 MZIs</text>
+<text x="502" y="459" font-size="12" fill="#444"></text>
+<text x="502" y="478" font-size="12" fill="#555">odd columns 4 MZIs, even</text>
+<text x="502" y="497" font-size="12" fill="#555">columns 3 (⌊N/2⌋ and</text>
+<text x="502" y="516" font-size="12" fill="#555">⌊(N−1)/2⌋ at N = 8)</text>
+<text x="34" y="570" font-size="14" font-weight="bold" fill="#8a5d06">C · what changes for the layout</text>
+<line x1="34" y1="576" x2="986" y2="576" stroke="#ddd8d0" stroke-width="1.2"/>
+<rect x="34" y="586" width="952" height="26" fill="#eef4fa" stroke="#9aa5ad" stroke-width="1"/>
+<text x="44" y="604" font-size="12" font-weight="bold" fill="#1a1a1a"></text>
+<text x="214" y="604" font-size="12" font-weight="bold" fill="#1a1a1a">Reck</text>
+<text x="324" y="604" font-size="12" font-weight="bold" fill="#1a1a1a">Clements</text>
+<text x="440" y="604" font-size="12" font-weight="bold" fill="#1a1a1a">what it costs you</text>
+<rect x="34" y="612" width="952" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="630" font-size="12" fill="#1a1a1a">depth (columns)</text>
+<text x="214" y="630" font-size="12" fill="#1a1a1a" font-weight="bold">13  (2N−3)</text>
+<text x="324" y="630" font-size="12" fill="#1a1a1a" font-weight="bold">8  (N)</text>
+<text x="440" y="630" font-size="12" fill="#1a1a1a">die length along the light</text>
+<rect x="34" y="640" width="952" height="28" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="658" font-size="12" fill="#1a1a1a">MZIs</text>
+<text x="214" y="658" font-size="12" fill="#1a1a1a" font-weight="bold">28</text>
+<text x="324" y="658" font-size="12" fill="#1a1a1a" font-weight="bold">28</text>
+<text x="440" y="658" font-size="12" fill="#1a1a1a">same optics, same heater count</text>
+<rect x="34" y="668" width="952" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="686" font-size="12" fill="#1a1a1a">shortest / longest route</text>
+<text x="214" y="686" font-size="12" fill="#1a1a1a" font-weight="bold">1 / 13</text>
+<text x="324" y="686" font-size="12" fill="#1a1a1a" font-weight="bold">4 / 8</text>
+<text x="440" y="686" font-size="12" fill="#1a1a1a">best and worst loss per route</text>
+<rect x="34" y="696" width="952" height="28" fill="#f8f6f2" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="714" font-size="12" fill="#1a1a1a">spread (longest − shortest)</text>
+<text x="214" y="714" font-size="12" fill="#1a1a1a" font-weight="bold">12 MZIs</text>
+<text x="324" y="714" font-size="12" fill="#1a1a1a" font-weight="bold">4 MZIs</text>
+<text x="440" y="714" font-size="12" fill="#1a1a1a">loss imbalance between modes</text>
+<rect x="34" y="724" width="952" height="28" fill="#ffffff" stroke="#d6d1c8" stroke-width="1"/>
+<text x="44" y="742" font-size="12" fill="#1a1a1a">worst-case route</text>
+<text x="214" y="742" font-size="12" fill="#1a1a1a" font-weight="bold">13 MZIs</text>
+<text x="324" y="742" font-size="12" fill="#1a1a1a" font-weight="bold">8 MZIs</text>
+<text x="440" y="742" font-size="12" fill="#1a1a1a">the weakest mode sets the budget</text>
+<rect x="34" y="758" width="952" height="82" rx="6" fill="#f3f1ec" stroke="#c9c4ba" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="52" y="780" font-size="12" fill="#555"><tspan font-weight="bold">Read this as topology, not as a measurement of a programmed chip.</tspan> The routes drawn are the ones the wiring ALLOWS; which route the</text>
+<text x="52" y="798" font-size="12" fill="#555">light takes depends on the θ values. Green and red are one shortest and one longest route, picked by a script that enumerated every route.</text>
+<text x="52" y="816" font-size="12" fill="#555"><tspan font-weight="bold">Not drawn, covered later:</tspan> why neighbours-only blocks are enough and why neither mesh needs crossings (T5) · the D column at the right of both</text>
+<text x="52" y="832" font-size="12" fill="#555">meshes (T3) · the exact triangle used by the published Reck layout, which Step 3 checks against the primary reference.</text>
+</svg>
